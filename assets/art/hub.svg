@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="480" viewBox="0 0 710 480" fill="none">
+  <title>Agent-Venus connects four work environments with a shared safety layer</title>
+  <defs>
+    <!-- The four stations sit at the ends of these paths. -->
+    <path pathLength="100" id="nw" d="M305 235 231 199Q222 195 222 186V182Q222 175 215 172L139 137"/>
+    <path pathLength="100" id="ne" d="M408 235 477 202Q487 197 487 188V185Q487 177 495 173L573 137"/>
+    <path pathLength="100" id="sw" d="M302 283 219 324Q208 330 208 340V342Q208 351 197 356L113 397"/>
+    <path pathLength="100" id="se" d="M411 284 488 323Q498 328 498 337V344Q498 351 508 356L599 399"/>
+    <g id="pipes">
+      <use href="#nw"/><use href="#ne"/><use href="#sw"/><use href="#se"/>
+    </g>
+    <path id="spark" d="M0-13C1-5 4-1.5 11 0 4 1.5 1 5 0 13-1 5-4 1.5-11 0-4-1.5-1-5 0-13Z"/>
+    <g id="pin" stroke-width="1.6"><circle r="6.8" fill="#fff"/><circle r="3.5" stroke="none"/></g>
+    <linearGradient id="crown" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e5f5ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#dbf0ff"/>
+    </linearGradient>
+    <linearGradient id="aura" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#34a1ff"/><stop offset="1" stop-color="#0a66c6"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#389f91"/><stop offset="1" stop-color="#06716b"/>
+    </linearGradient>
+    <g id="plate" stroke="#25455c" stroke-width="1.85" stroke-linejoin="round">
+      <path d="M-126 0V19Q-126 25-116 30L-17 78Q0 86 17 78L116 30Q126 25 126 19V0Z" fill="currentColor"/>
+      <path d="M-125 0V19Q-125 24-115 29L-17 77Q-8 81 0 81V48" fill="#fff" opacity=".29" stroke="none"/>
+      <path d="M0 61V81" stroke-opacity=".4"/>
+      <path d="M-116-10-17-58Q0-66 17-58L116-10Q136 0 116 10L17 58Q0 66-17 58L-116 10Q-136 0-116-10Z"/>
+      <path d="M-123 1Q-122 4-114 8L-16 55Q0 63 16 55L114 8Q122 4 123 1" fill="none" stroke="white" stroke-width="2.5"/>
+    </g>
+    <filter id="blur" x="-25%" y="-65%" width="150%" height="230%"><feGaussianBlur stdDeviation="10"/></filter>
+    <style>
+      .flow{stroke-dasharray:1 5.25;animation:flow 13s linear infinite}
+      .signal use{stroke-dasharray:10 90;animation:send 3s ease-in-out infinite}
+      @keyframes send{0%{opacity:0;stroke-dashoffset:12}18%,58%{opacity:1}86%,100%{opacity:0;stroke-dashoffset:-96}}
+      .stars use{animation:pulse 5s ease-in-out infinite}
+      .stars use:nth-child(even){animation-delay:-2.5s}
+      @keyframes flow{to{stroke-dashoffset:62.5}}
+      @keyframes pulse{50%{opacity:.44}}
+      @media(prefers-reduced-motion:reduce){.flow,.stars use{animation:none}.signal{display:none}}
+    </style>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- A faint isometric ground, with registration marks at the edge. -->
+    <g stroke="#80aaa8" stroke-width="1.3" opacity=".62" stroke-dasharray="3 7">
+      <path d="M41 238 323 100Q355 84 387 100L669 238Q691 249 669 260L387 399Q355 415 323 399L41 260Q19 249 41 238Z"/>
+      <path d="M94 253 332 138Q355 127 378 138L616 253Q629 260 616 267L378 382Q355 393 332 382L94 267Q81 260 94 253Z" opacity=".5"/>
+    </g>
+    <g stroke-width="1.5" stroke="#639b97">
+      <circle cx="34" cy="249" r="4" fill="#fff"/><circle cx="676" cy="249" r="4" fill="#fff"/>
+      <circle cx="355" cy="92" r="4" fill="#fff"/><circle cx="355" cy="407" r="4" fill="#fff"/>
+    </g>
+    <g stroke-linejoin="round">
+      <use href="#pipes" stroke="#437b80" stroke-width="10"/>
+      <use href="#pipes" stroke="#f9fffc" stroke-width="7.5"/>
+      <use href="#pipes" class="flow" stroke="#38958f" stroke-width="3.5"/>
+    </g>
+    <g stroke="#184e61" fill="#218b7e"><use href="#pin" x="222" y="185"/><use href="#pin" x="498" y="341"/></g>
+    <g stroke="#8b4e2a" fill="#f4a44d"><use href="#pin" x="487" y="186"/><use href="#pin" x="208" y="341"/></g>
+    <g class="signal" stroke-width="5">
+      <use href="#nw" stroke="#118c80"/>
+      <use href="#se" stroke="#397cae" style="animation-delay:-.75s"/>
+      <use href="#ne" stroke="#76469e" style="animation-delay:-1.5s"/>
+      <use href="#sw" stroke="#bb641e" style="animation-delay:-2.25s"/>
+    </g>
+    <g transform="translate(355 185)">
+      <path d="M-142 120 0 50 142 120 0 192Z" fill="#3b6175" opacity=".18" filter="url(#blur)"/>
+      <use href="#plate" y="87" fill="#fce8ce" color="#e19a58"/>
+      <use href="#plate" y="58" fill="#dcefe7" color="#5da28f"/>
+      <use href="#plate" y="29" fill="#e9e5f5" color="#a093c9"/>
+      <use href="#plate" fill="url(#crown)" color="#6caccf"/>
+      <path d="M-102-4-12-48Q0-54 12-48L102-4Q110 0 102 4L12 48Q0 54-12 48L-102 4Q-110 0-102-4Z" stroke="#76abcf" stroke-width="1.7" fill="#d6f3fc"/>
+      <g fill="#25455c" opacity=".75">
+        <path id="lights" d="M-111 19a2 2.5-18 1 0-.1 0M-103 23a2 2.5-18 1 0-.1 0M-95 27a2 2.5-18 1 0-.1 0"/>
+        <use href="#lights" y="29"/><use href="#lights" y="58"/><use href="#lights" y="87"/>
+      </g>
+      <g transform="translate(0 -1)">
+        <path d="M0-47 14-19 44-27 32-10 86 0 32 10 44 27 14 19 0 47-14 19-44 27-32 10-86 0-32-10-44-27-14-19Z" fill="#3881c6" stroke="#3881c6" stroke-width="4"/>
+        <path d="M0-47 14-19 44-27 32-10 86 0 32 10 44 27 14 19 0 47-14 19-44 27-32 10-86 0-32-10-44-27-14-19Z" fill="url(#aura)" stroke="#fff" stroke-width="4" transform="translate(0 -4)"/>
+      </g>
+      <!-- The shield rests on the front edge of the stack. -->
+      <g transform="translate(78 85) rotate(7)" stroke="#23495a" stroke-width="2.2">
+        <path d="M-42-23-6-42 3-42 42-23V0Q40 36 7 54H0Q-40 32-42 0Z" fill="#4b958c"/>
+        <path d="M-35-23Q-15-29 3-42Q20-30 42-23V0Q42 31 4 54Q-35 32-35 0Z" fill="#f8fffa"/>
+        <path d="M-28-18Q-10-24 3-34Q17-24 35-18V0Q35 25 4 46Q-28 25-28 0Z" stroke="#17685f" stroke-width="1.7" fill="url(#face)"/>
+        <path d="M3-33Q17-23 34-18V0Q34 25 4 45Z" fill="#105d5a" stroke="none" opacity=".34"/>
+        <path d="m-13 4 12 11L20-11" stroke="#fff" stroke-width="6.2"/>
+      </g>
+    </g>
+    <g class="stars">
+      <use href="#spark" x="282" y="87" fill="#f3a03e"/>
+      <use href="#spark" transform="translate(414 103) scale(1.17)" fill="#1c8d83"/>
+      <use href="#spark" transform="translate(34 80) scale(.75)" fill="#7dbdb3"/>
+      <use href="#spark" x="521" y="258" fill="#f6a445"/>
+      <use href="#spark" x="66" y="278" fill="#988ac1"/>
+      <use href="#spark" x="264" y="395" fill="#259283"/>
+      <use href="#spark" transform="translate(678 143) scale(.8)" fill="#e58f3b"/>
+    </g>
+    <path d="M306 64h8m-4-4v8m134 6h10m-5-5v10M151 234h12m-6-6v12m382 38h7m-3.5-3.5v7M429 385h10m-5-5v10" stroke="#699ca4" stroke-width="2"/>
+    <g fill="#84b5bf"><circle cx="512" cy="64" r="2.5"/><circle cx="480" cy="384" r="3"/><circle cx="203" cy="284" r="3"/><circle cx="310" cy="405" r="2.5"/></g>
+  </g>
+</svg>
