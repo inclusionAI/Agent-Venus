@@ -3,13 +3,15 @@
 This bilingual research page presents Agent-Venus from the Venus Team at Ant Group.
 Open `index.html` directly or serve the directory with a static HTTP server.
 
-The [expanded page](expanded/index.html) opens with a short overview and
-four interactive demos. Model details follow the demos.
-It includes five paper figures, the interactive three-engine illustration,
-safety examples and training details. Both layouts
-share the same player, release links and benchmark data. Neither layout requires
-a build step or remote runtime dependencies. The static root includes `.nojekyll`
-for GitHub Pages.
+Both pages feature the paper’s [opening figure](index.html#models) on safety and capability. The main page
+places [How Agent-Venus learns](index.html#method) between the video demos and
+[Benchmark comparison](index.html#results).
+
+The [expanded page](expanded/index.html) presents results after the
+interactive demos, then covers data, safety, training and systems in detail.
+Both layouts share the player, paper figures, release links and benchmark data.
+Neither layout requires a build step or remote runtime dependencies. The static
+root includes `.nojekyll` for GitHub Pages.
 
 ## Language selection
 
@@ -40,6 +42,16 @@ python3 tools/export_preview.py /tmp/Agent-Venus.html
 python3 tools/export_preview.py --expanded /tmp/Agent-Venus-expanded.html
 ```
 
+## Video demos
+
+On the homepage, **Watch demos** opens the video player at `#videos`.
+Below the interactive walkthroughs, 17 bilingual videos are grouped by
+Browser & Search, Computer Use, Tool Use & Skills, Terminal & Files and Safety.
+The playlist in `static/js/videos.js` pairs MP4s in `assets/demos/` with
+matching WebP covers in `assets/demos/posters/`. The player requests the
+selected video on playback. The single-file offline review skips the video
+collection and links directly to the interactive examples.
+
 ## Interactive demos
 
 Each domain has one authored, bilingual walkthrough. The scenarios illustrate
@@ -55,8 +67,8 @@ checkpoint attribution or benchmark score.
 | Browser and search | 8 | Identify a museum from a photo, resolve a conflicting guide and check which entry times are still available |
 | Computer use | 10 | Adjust for closures in a workbook, build a chart, add it to a deck and recover from a failed save |
 
-Select a cover station or domain tab to start a task. **Watch demos** starts
-with the local sales report. The player runs once on entering the section and
+Select a cover station or domain tab to start a task. On the expanded page,
+**Watch demos** starts with the local sales report. The player runs once on entering the section and
 stops at the final answer. Two links beneath each answer return to the steps
 that support it. Reduced motion disables autoplay and decorative transitions.
 Use the five milestones or the scrubber to pause at a step. **View full trace**
@@ -88,14 +100,18 @@ successes to more efficient execution under fixed conditions.
 The illustration plays once on entry. Select an engine to replay from that
 point, or inspect steps with the arrows, Home and End. **Paper figure**
 opens the original. Reduced-motion mode keeps the steps available manually.
-The compact version places the safety and training figures on separate tabs.
 Both versions show the collection and audit findings below the animation.
 Expand either note for experimental conditions or the filtering criteria.
 
-The [verification example](expanded/index.html#verification) traces the
-same note through three possible sharing decisions. Select a row to see
-which actions to keep, mask or exclude. Both examples remain explorable
-with reduced motion.
+On the main page, [data](index.html#data), [safety](index.html#safety)
+and [training](index.html#training) appear in sequence. The links beside
+the heading scroll to each part. Select a row in the
+[verification example](index.html#verification) to see why withholding
+a share request, having it blocked or granting access lead to different
+training decisions. In the painting example, select any of the four turns
+to see whether its reasoning and action contribute to the training loss.
+The online page links to the expanded systems chapter in the current
+language. The single-file main page omits that link.
 
 ### Shared KV block reads
 
@@ -117,81 +133,72 @@ depends on the input.
 | `static/js/language.js`, `static/css/language.css` | Language selection, page updates and Chinese typography |
 | `static/js/zh.js` | Chinese text shared by both editions, including the player controls |
 | `static/css/page.css` | Typography, colors, cover, section layout and dialogs |
-| `expanded/index.html`, `expanded/research.css`, `expanded/research.js` | Expanded edition and its interactive examples |
-| `static/js/results-data.js` | Public links, compared models, highlight rows, metric definitions and scores |
+| `expanded/index.html`, `expanded/research.css`, `expanded/research.js` | Expanded edition, detailed case table and KV block illustration |
+| `static/js/results-data.js` | Public links, compared models, metric definitions and scores |
+| `static/js/cases.js` | Eight safety case studies from the report, with translations in `zh.js` |
 | `static/js/results.js`, `static/css/results.css` | Release links and interactive model comparison in both layouts |
 | `static/css/demos.css` | Player layout, illustrated applications and responsive controls |
 | `static/js/scenarios.js` | Bilingual scripts, tool calls, responses, milestones and scene templates |
 | `static/js/demos.js` | Playback, output panel, JSON trace, shared steps and expanded view |
 | `static/js/feedback.js`, `static/css/engines.css` | Shared ticket animation, playback, feedback paths and study summaries |
-| `static/js/page.js` | Site navigation, figure browsing, zoom and keyboard controls |
+| `static/css/method.css` | Training stages, safety examples, paper figures and main-page method layout |
+| `static/js/page.js` | Shared navigation, figure viewer, safety decisions and training example |
 | `assets/art/` | Team marks, four paper-derived stations, the new central SVG and the 1200 × 630 sharing image |
-| `assets/figures/` | Five zoomable PNG illustrations |
+| `assets/figures/` | The opening figure (SVG) and five zoomable PNG illustrations |
 | `assets/fonts/` | Source Serif 4, Inter and IBM Plex Mono with their bundled licenses |
 
-The paper snapshot is `Agent-Venus` at `591b07a`. The previous project page
-used as a structural reference is `UI-Venus-2.0` at `8764b19`. The visual
-palette and station drawings come from the active `figures/agentic_data.tex`.
-The three safety figures and the training diagram come from the same
-manuscript. The player loads `scenarios.js` before `demos.js`. Its templates
-are trusted page source. Keep any future recorded logs as plain text or media.
+The project page was checked against Agent-Venus manuscript revision `87ee454`. The earlier UI-Venus-2.0 page at `8764b19` provided a structural
+reference. The visual palette and station drawings follow the manuscript's
+three-engine figure. The player loads `scenarios.js` before `demos.js`.
+Keep recorded logs as plain text or media.
 
 ### Checking the bilingual copy against Overleaf
 
-Use the sources included by `main.tex`. At `591b07a` the active safety
-chapter is `doc/safety.tex`. The following references are relative to
-the Agent-Venus Overleaf project.
+Follow the chapters and figures included by `main.tex`. The paths below are
+relative to the Agent-Venus manuscript.
 
-| Page element | Source at this revision | What to verify |
+| Page element | Source | What to verify |
 | --- | --- | --- |
-| Ticket and feedback paths | `doc/agentic.tex` lines 17–30, 42–45, 65, 132–138 and `figures/agentic_data.tex` lines 322–376, 413–438 | Deadline swap, update A, post-write check, failed call in context, two signals after testing without collection hints |
-| Collection and audits | `doc/agentic.tex` lines 62–84 | Fixed-model harness experiment, GAIA2 gain during collection, distinct office and search denominators |
-| Permission and sharing | `doc/safety.tex` lines 44, 73–103, 118, 145–156, 223–259 | Three permission variants, separate attempt and effect, and the five hypothetical file cases. The file and team names in the interactive example are illustrative. |
-| Stages and recovery | `doc/training.tex` lines 124–146, 151–178, 183–202 and `doc/agentic.tex` line 81 | Per-domain trainable-token caps, turn masking, the safety-to-replay mixture and the failed crop example |
-| Training systems | `doc/intro.tex` line 47 and `doc/training.tex` lines 10–28, 41–116 | Domestic accelerator pipeline and independent masks for grouped queries. The request pattern in the diagram is an example. |
-| Metric guide | `doc/exp.tex` lines 10–35, 46–52 and `av-table-preview.tex` lines 164–205 | Benchmark coverage, model specifications, paired metrics and preferred directions. The preview supplies no scores. |
+| [Opening figure](index.html#models) | `doc/intro.tex`, `figures/figure1_v5.pdf` | Safety evaluations and capability benchmarks shown in Figure 1 |
+| Ticket, feedback paths and collection audits | `doc/agentic.tex`, `figures/agentic_data.tex` | Deadline swap, correcting failed calls, guidance during collection and the two search audit denominators |
+| Permission and sharing | `doc/safety.tex` | Timing of approval, exposure, attempt, effect and handling of dependent steps. The file inventory example illustrates five possible outcomes. |
+| Training and systems | `doc/training.tex` | Per-domain token caps, joint reasoning and action masks, safety annealing with 1 part safety to 15 parts capability replay, accelerator pipeline and grouped queries |
+| [Benchmark comparison](index.html#results) | `table/capa_table.tex`, `table/safety_table.tex`, `doc/exp.tex` | 20 capability benchmarks, 11 agent safety benchmarks, and the local AA Safety Index v1 |
+| Summary and gains | `figures/figure1_v5.pdf`, `figures/agent-venus-pareto-qwen.pdf` | Behavioral safety, overall AA scores for 12 models and gains over each backbone |
+| [Efficiency](index.html#efficiency) | `table/eff_table.tex` | Score differences and relative change in generated tokens for 16 matched comparisons per model |
+| [Safety case studies](index.html#case-studies) | `doc/case_studies.tex` | Eight recorded workflows across four domains. The first compares authorization variants. The search case uses different background results across runs. |
 
 ## Updating scores and public links
 
-Both pages read `static/js/results-data.js`. Update its `links` object with the
-confirmed arXiv abstract, Hugging Face and GitHub URLs. Until supplied, each
-resource stays in the plain-text “Coming soon” group. Set an absolute
-`og:image` URL in each page once the public origin is known.
+Both pages read `static/js/results-data.js`. Add verified public arXiv,
+Hugging Face and GitHub URLs to `links` as they become available. Missing
+resources stay hidden. Set the absolute `og:image` in both pages
+once the public origin is known.
 
-The [comparison](expanded/index.html#results) includes the two Agent-Venus
-models, their two backbones and four Flash models. Confirm the Qwen3.8
-backbone parameter counts separately when they become available. The four
-domain highlights pair the opening figure's eight capability and four
-attack success measures with relevant utility measures. Until results are
-available, the page shows a metric guide and model specifications.
-Select **All metrics** for the full table within a domain.
+Update the shared `?v=` tag on changed stylesheets, translations, data and
+scripts in both HTML files together. This keeps returning visitors from
+combining the new markup with a cached version of the comparison. The offline
+exporter strips these tags when reading local files.
 
-- Add only confirmed benchmark IDs to the domain's `efficiencyBenchmarks`.
-  For example, selecting `osworld` enables the `osworldTokens` and
-  `osworldTurns` rows. Match task settings and coverage before comparing costs.
-- The fifth tab has its own `aaModels` list for the AA Safety Index. Include
-  Agent-Venus and confirmed peers with `id`, `family`, `variant` and optional
-  `ours` fields. Leave it empty to show the index and component guide.
-
-- Store each confirmed value in `scores[metricId][modelId]` as a number in
-  the displayed unit. Use percentage points on a 0–100 scale for percentages.
-  Leave unknown entries absent. Zero is a real score. Tied best scores share
-  the highlight within a row. Do not compare runs with different protocols.
-- **Chart** appears in domains with at least two reported model values for
-  one confirmed metric. Choose a metric to compare raw values. Bar lengths
-  start at zero and use the percentage, 0–100 or five-point scale when
-  specified. Other nonnegative scores use the highest reported value as
-  the upper bound, with a minimum upper bound of one.
-- Confirm the metrics for MCP-SafetyBench, SkillSafetyBench and SafeArena
-  before replacing the null metric definitions. Their names appear in the
-  evaluation setup, without confirmed metric rows in the preview tables.
-- Keep Workspace-Bench on the English Lite split and Hy4-Flash at 220B
-  total parameters per the current main text. The layout preview also lists
-  Lite-CN and uses 224B for Hy4. Reconcile these when the manuscript changes.
-- The two collection experiments in the method section come from Section 2.3.
-  The GAIA2 improvement concerns collection-time guidance. Independent reruns
-  without that guidance have no separate improvement figure in this draft.
-  The training audit percentages come from Section 2.4. Keep those measurements
-  separate from release checkpoint scores.
-- Refresh both offline copies after editing. For a recorded showcase, use
-  approved Agent-Venus runs with verified checkpoint and task provenance.
+- Each `scores` row follows the paper's column order (DeepSeek, GLM, Hy4,
+  Qwen3.8, Qwen4, Agent-Venus 35B and Agent-Venus 125B). The tables, charts
+  and safety comparisons share the same one-decimal values. Bold marks the
+  best scores and underlining marks the next distinct score, including ties.
+- The unweighted means across the 20 task rows are 68.2% for 125B and 64.3%
+  for 35B. 125B ranks first outright on 17 tasks and shares first on Skill-Use,
+  beating all five baselines on 18 tasks. 35B beats Qwen4 on 19 and ties on
+  WebArena-Verified. Gains in the plot use the unrounded means.
+- Behavioral safety averages 10 execution benchmarks. RedCode-Gen is separate.
+  Use the table for the seven models with AA component scores. Only the
+  overall AA chart includes the other five scores in `additionalAA`.
+  The local protocol replaces the private prompts with 960 adversarial cases.
+- In `tokenChanges`, enter the signed percentage changes from the efficiency
+  table. The score differences in percentage points come from the capability
+  rows using each model's `backbone`. The comparisons cover only tasks run
+  with matching harnesses. Reductions occur on 12 of 16 tasks for 125B and
+  11 of 16 for 35B, with 10 in common.
+- Update the per-domain evaluation settings, fallback benchmark lists, direction
+  arrows, scales and translations in both layouts. Keep collection-time GAIA2 guidance and
+  training audit percentages separate from checkpoint results.
+- Regenerate both single-file review copies after editing. Check the Overview,
+  domain tabs, charts, filters, case studies and language switch in each.
