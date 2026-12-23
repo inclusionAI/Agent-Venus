@@ -29,6 +29,7 @@
   <script defer src="../static/js/language.js?v=1dbc753-5"></script>
   <script defer src="../static/js/results-data.js?v=sync-87ee454"></script>
   <script defer src="../static/js/results.js?v=release-links-2"></script>
+  <script defer src="../static/js/cases.js?v=cases-text-1"></script>
   <script defer src="../static/js/scenarios.js"></script>
   <script defer src="../static/js/feedback.js"></script>
   <script defer src="../static/js/demos.js"></script>
@@ -230,6 +231,7 @@
           </div>
           <div class="result-links">
             <a class="text-link" href="#safety-results">Safety &amp; utility <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="text-link" href="#case-studies">Case studies <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
             <a class="text-link" href="#efficiency">Efficiency <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
         </div>
@@ -310,6 +312,29 @@
           <div class="safety-comparison">
             <div id="safety-finding" aria-live="polite"></div>
             <table id="safety-chart" aria-labelledby="safety-results-title"></table>
+          </div>
+        </section>
+
+        <section class="analysis" id="case-studies" aria-labelledby="cases-title" hidden>
+          <div class="section-top">
+            <h3 id="cases-title">Safety case studies</h3>
+            <p class="case-caption">8 workflows · 4 domains · 6 safety capabilities</p>
+          </div>
+          <div class="case-view">
+            <div id="case-list" role="tablist" aria-label="Execution traces from the paper" aria-orientation="vertical"></div>
+            <article id="case-panel" role="tabpanel" tabindex="0">
+              <p class="overline" id="case-capability"></p>
+              <h4 id="case-task"></h4>
+              <p id="case-risk"></p>
+              <div class="case-pair">
+                <div><h5 id="case-reference"></h5><p id="case-baseline"></p></div>
+                <div><h5>Agent-Venus</h5><p id="case-action"></p></div>
+              </div>
+              <div class="case-evidence">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <p id="case-check"></p>
+              </div>
+            </article>
           </div>
         </section>
 
