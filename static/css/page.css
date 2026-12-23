@@ -253,6 +253,12 @@ figcaption .text-link .icon { width: 16px; height: 16px }
 summary { cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
 .overall-notes a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px }
+#citation { border-top: 1px solid var(--line); background: #f5f9fc; padding-block: clamp(36px, 4vw, 60px) }
+#citation .section-top { margin-bottom: 18px }
+#copy-citation { min-height: 36px; gap: 8px }
+#copy-citation .icon { width: 17px; height: 17px }
+#citation pre { background: white; border: 1px solid #d6e3ec; border-radius: 12px; box-shadow: var(--shadow); margin: 0; padding: 20px 24px; white-space: pre-wrap; overflow-wrap: anywhere }
+#bibtex { font: 450 14px/1.75 var(--mono); color: var(--text) }
 .footer { border-top: 1px solid var(--line); display: flex; gap: 26px; align-items: center; padding-block: 29px }
 .footer .brand { font-size: 21px }
 .footer .brand img { width: 27px }
@@ -290,7 +296,7 @@ summary::-webkit-details-marker { display: none }
   .footer .brand img { width: 23px }
 }
 @media print {
-  .masthead, .actions, .illustration, .demo-section, .figure-tools, .section-top a, .footer { display: none }
+  .masthead, .actions, .illustration, .demo-section, .figure-tools, .section-top a, .footer, #copy-citation { display: none }
   .hero-layout { display: block; min-height: auto }
   .hero { background: white }
   .research { padding-block: 24px }
