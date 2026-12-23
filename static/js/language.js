@@ -69,7 +69,7 @@
     // Paragraph heights change between scripts. Anchor the nearest visible
     // heading or row, including rows that the results renderer replaces.
     const anchors = [...document.querySelectorAll(
-      'main section[id], main h3:not(#player *,dialog *), .trace-card, .paper-plate, .collection-studies, [data-metric], .suite-index tr'
+      'main section[id], main h3:not(#player *,dialog *), .trace-card, .paper-plate, .collection-studies, [data-metric], #models'
     )].filter(el => el.offsetHeight);
     const anchor = anchors.filter(el => el.getBoundingClientRect().top <= 150).at(-1);
     const before = anchor?.getBoundingClientRect().top;

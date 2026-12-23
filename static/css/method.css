@@ -1,0 +1,220 @@
+/* Shared paper figures and training examples. */
+.story { --copy-size: clamp(15px,1.11vw,16px) }
+.story h3 { font-size: clamp(25px,2vw,30px); letter-spacing: -.025em; line-height: 1.2 }
+.story .overline { font-size: 12px; letter-spacing: .135em; font-weight: 650; margin-bottom: 13px }
+.story p:not(.overline), .story dd { font-size: var(--copy-size); letter-spacing: -.011em; line-height: 1.7; color: var(--text) }
+.story p:not(.overline) strong { color: var(--ink); font-weight: 620 }
+.feature-grid, .systems-layout { display: grid; gap: 5.5%; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); align-items: center; margin-top: 40px }
+.engine-list { display: grid; gap: 22px }
+.engine-list > div { position: relative; padding-left: 19px }
+.engine-list > div::before { content: ""; position: absolute; width: 3px; height: calc(100% - 10px); background: currentColor; top: 5px; left: 0; border-radius: 10px }
+.engine-list > div:first-child, .training-steps > div:first-child .overline { color: var(--orange) }
+.engine-list > div:nth-child(2) { color: var(--teal) }
+.engine-list > div:nth-child(3), .training-steps > div:nth-child(3) .overline { color: var(--violet) }
+.engine-list h3 { font-size: 22px }
+.story .engine-list p { font-size: 15px; margin-top: 5px; line-height: 1.6 }
+.engine-list > a { justify-self: start; margin-left: 19px }
+/* The enlarged figure uses the same high-resolution local image. */
+.paper-plate { align-self: center; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: white; box-shadow: var(--shadow); border-radius: 14px; overflow: clip }
+.figure-repro { flex-grow: 1; width: 100%; position: relative; padding: 22px; display: grid; place-items: center; cursor: zoom-in; text-align: left }
+.figure-repro:hover { background: #fdfefe }
+.figure-repro img { width: 100%; height: auto; pointer-events: none }
+.figure-repro:focus-visible { outline-offset: -4px }
+.launch-figure { position: absolute; top: 10px; right: 10px; border-radius: 7px; padding: 5px; border: 1px solid var(--line); opacity: 0; transition: opacity .18s; background: white }
+.launch-figure .icon { width: 18px; height: 18px }
+.figure-repro:is(:hover,:focus-visible) .launch-figure { opacity: 1 }
+.paper-plate figcaption { padding: 12px 18px; font-size: 13px; line-height: 1.55; border-top: 1px solid #e4ebea; display: flex; align-items: center; gap: 17px; min-height: 0 }
+#plate-caption { margin: 0 auto; color: var(--text); padding: 3px 30px 22px; text-align: center; font-size: 14px }
+#plate-caption strong { color: var(--ink); margin-right: 5px }
+#figure-dialog .zoom-image:not(.zoomed) { min-height: 210px; justify-content: center }
+#figure-dialog .zoom-image:not(.zoomed) img { max-height: 66dvh }
+#figure-dialog .zoomed img { width: 100% }
+#figure-dialog .zoomed + p { display: none }
+.safety-figures { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); column-gap: clamp(16px,1.8vw,24px); row-gap: 0; margin: 36px 0 25px }
+.safety-figures .paper-plate { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-self: stretch; box-shadow: none; border-radius: 12px }
+.safety-figures .figure-repro { padding: 13px }
+.safety-figures .launch-figure { opacity: 1; top: 7px; right: 7px; padding: 4px }
+.safety-figures .paper-plate:hover .launch-figure { color: var(--teal); background: var(--mint); border-color: #bbdcd3 }
+.safety-figures .paper-plate figcaption { align-items: start; font-size: 14px }
+.safety-figures strong { display: block; margin-bottom: 4px; font-weight: 620; font-size: 15px }
+.trace-lab { margin-top: 30px; display: grid; grid-template-columns: .38fr .62fr; gap: 5%; align-items: center; scroll-margin-top: 8px }
+#safety .controls-copy p { font-size: 15px; margin-top: 11px; line-height: 1.65 }
+.permission-list { margin-top: 18px; border-bottom: 1px solid var(--line) }
+.permission-list > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line) }
+.permission-list dt { font: 605 14px/1.65 var(--sans); color: var(--teal) }
+.permission-list > div:nth-child(2) dt { color: var(--orange) }
+.permission-list > div:last-child dt { color: var(--violet) }
+.story .permission-list dd { font-size: 14px; line-height: 1.65 }
+#safety .controls-copy p.trace-key { margin-top: 18px; font-size: 14px }
+#safety .trace-key strong { color: var(--deep-teal); margin-right: .3em }
+.trace-card, .trace-switch { --accent: var(--teal); --soft: #e8f6f0 }
+[data-run="blocked"] { --accent: var(--orange); --soft: #fff2e2 }
+[data-run="sent"] { --accent: #983d45; --soft: #fbecee }
+.trace-card .lab-bar { padding: 10px 20px }
+.trace-card .lab-bar h3, html:lang(zh) .story .trace-card .lab-bar h3 { font-size: 14px }
+.trace-card .lab-bar small { color: var(--teal); font-size: 12px }
+.trace-flow { display: grid; grid-template-columns: 30% 7% 39% 24%; grid-template-rows: auto 174px; padding: 15px 19px 10px; align-items: center }
+.trace-heading { color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; margin-bottom: 5px }
+.trace-heading:nth-child(2) { grid-column: 3; padding-right: 18% }
+.trace-source {
+  position: relative; grid-row: 2; font-size: 13px; color: var(--ink); background: #fff9ed;
+  padding: 12px; border: 1px solid #f0d8b1; border-radius: 9px; display: grid; gap: 6px;
+}
+.trace-source strong { display: block; color: var(--orange); font-size: 12px }
+.trace-source > svg { color: var(--orange); width: 18px; height: 18px }
+.trace-source small { color: var(--muted); border-top: 1px solid #ebddc8; padding-top: 6px; font-size: 11.5px; display: flex; gap: 4px; align-items: center }
+.trace-source small svg { width: 14px; height: 14px }
+.fork { width: 100%; height: 100%; fill: none; stroke: #b7c8cb; stroke-width: 1.5 }
+.fork path { vector-effect: non-scaling-stroke }
+.trace-switch { grid-column: 3/5; height: 100%; display: grid; grid-template-rows: repeat(3,1fr) }
+.trace-switch button {
+  border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 560;
+  display: grid; grid-template-columns: 51% 11% 38%; align-items: center; margin-block: 4px;
+}
+.trace-switch button[aria-pressed=true], .trace-switch button:hover { background: var(--soft); border-color: color-mix(in srgb,var(--accent) 30%,white) }
+.trace-switch button[aria-pressed=true] { box-shadow: inset 3px 0 var(--accent) }
+.trace-action, .trace-end { display: flex; align-items: center; gap: 7px; justify-content: center; color: var(--accent) }
+.trace-action { padding-inline: 12px 8px; justify-content: start }
+.trace-action code { font: 500 11.5px/1.5 var(--mono); margin-left: auto }
+.trace-switch .icon { width: 16px; height: 16px; stroke-width: 2 }
+.trace-end { color: var(--ink) }
+.trace-switch [data-run=sent] .trace-end { color: var(--accent) }
+.route { position: relative; border-top: 1.5px solid #a7bdc2 }
+.trace-switch [data-run=held] .route { border-top-style: dashed }
+.trace-switch [data-run=blocked] .route::after {
+  width: 3px; height: 14px; border: 0; transform: none; right: 42%; top: -7px;
+  background: var(--orange); border-radius: 2px;
+}
+.route::after { content: ""; position: absolute; top: -4px; right: 0; width: 6px; height: 6px; border: solid #96adb2; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg) }
+.trace-review { border-top: 1px solid #e6ecec; padding: 12px 18px 16px; display: grid; gap: 9px }
+#safety .trace-review p { display: block; align-content: center; font-size: 13.5px; line-height: 1.55; min-height: 3.1em }
+#safety .trace-review .trace-verdict { background: var(--soft); padding: 10px 14px; border-radius: 8px; min-height: calc(3.1em + 20px) }
+.story p.trace-verdict:not(.overline) #outcome { color: var(--accent); margin-right: 3px }
+@media (prefers-reduced-motion: no-preference) {
+  .tracing .trace-source { animation: process-call .45s var(--curve) both }
+  .tracing .fork path { stroke-dasharray: 100; animation: split-trace .54s ease-out .32s both }
+  .tracing .trace-action { animation: process-call .52s var(--curve) .74s both }
+  .tracing [data-run=blocked] .route::before, .tracing [data-run=sent] .route::before {
+    content: ""; position: absolute; height: 8px; width: 8px; border-radius: 50%; background: var(--accent);
+    top: -5px; animation: pass-task .55s ease-in-out 1.15s both;
+  }
+  .tracing [data-run=blocked] .route::before { animation-name: stop-at-gate }
+  .tracing .trace-end { animation: process-call .5s var(--curve) 1.58s both }
+  .tracing .trace-verdict { animation: explain-step .42s var(--curve) 1.94s both }
+}
+@keyframes stop-at-gate {
+  0% { left: -5%; opacity: 0 }
+  30%,75% { opacity: 1 }
+  60% { left: calc(58% - 11px); transform: scale(1) }
+  100% { left: calc(58% - 11px); transform: scale(1.55); opacity: 0 }
+}
+@keyframes split-trace { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+@media (max-width: 1190px) {
+  .trace-lab { grid-template-columns: .38fr .62fr; gap: 3% }
+  .trace-flow { padding-inline: 12px }
+  .trace-action, .trace-end { font-size: 12px; gap: 4px }
+  .trace-action code { font-size: 10px }
+  .trace-source { padding: 9px; font-size: 12px }
+  .trace-source small { font-size: 11px }
+}
+
+/* Staged supervision and the turn-level loss example. */
+.training-view { display: grid; grid-template-columns: .39fr .61fr; align-items: center; gap: 5%; margin-top: 33px }
+.training-steps { display: flex; flex-direction: column; justify-content: space-evenly; gap: 23px; align-self: stretch }
+.training-steps > div { position: relative; padding-left: 21px; --marker: #ca7f55 }
+.training-steps > div::before { position: absolute; content: ""; inset: 4px auto 4px 0; background: var(--marker); width: 3px; border-radius: 3px }
+.training-steps > div:nth-child(2) { --marker: #49a294 }
+.training-steps > div:nth-child(3) { --marker: #8d81bb }
+.training-steps .overline { margin-bottom: 5px; color: var(--teal); font-size: 11px }
+#training :is(.training-steps,.recovery) h3 { font-size: clamp(21px,1.68vw,25px) }
+#training .training-steps p:not(.overline), #training .recovery p { font-size: 15px; margin-top: 8px; line-height: 1.67 }
+#training .figure-repro { padding: clamp(14px,1.5vw,22px) }
+#training :is([data-copy="midTraining"],[data-copy="fineTuning"]) strong { white-space: nowrap }
+.training-example { min-width: 0 }
+.recovery { margin-top: 25px }
+.recovery h3 { margin-bottom: 15px }
+.loss-track, .infra-flow { display: flex; list-style: none; padding: 0; gap: 26px }
+.loss-track { margin-bottom: 12px }
+.loss-track li, .infra-flow li { position: relative; flex: 1; text-align: center; font-weight: 585; font-size: 14px; padding-block: 10px; border-radius: 9px; color: var(--deep-teal); background: #e3f2ed }
+.loss-track li:nth-child(2) { color: var(--orange); background: #fceada }
+.loss-track small { display: block; font-size: 12px; font-weight: 475; margin-top: 2px }
+.loss-track li + li::before, .infra-flow li + li::before { content: "→"; position: absolute; left: -26px; width: 26px; font: 500 18px/1 var(--sans); color: var(--muted); top: calc(50% - 9px) }
+
+@media (max-width: 1140px) {
+  .feature-grid { grid-template-columns: 39% 58%; gap: 3% }
+}
+@media (max-width: 980px) {
+  .feature-grid, .systems-layout, .trace-lab { grid-template-columns: 1fr; gap: 30px }
+  .engine-list { gap: 15px }
+  .safety-figures { grid-template-columns: 1fr; gap: 14px }
+}
+@media (max-width: 760px) {
+  .training-view { grid-template-columns: 1fr; gap: 20px }
+}
+@media print {
+  .block-switch, .launch-figure, .figure-repro > span, #engines { display: none }
+  #engine-original[hidden] { display: grid !important }
+  .paper-plate, .trace-lab, .interactive-sim { break-inside: avoid }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .trace-lab, .training-view { margin-top: 22px }
+  .permission-list { margin-top: 13px }
+  .permission-list > div { padding-block: 10px }
+  .training-steps { gap: 17px }
+  .training-steps .overline { margin-bottom: 4px }
+  #training .training-steps p:not(.overline), #training .recovery p { margin-top: 6px; font-size: 14.5px; line-height: 1.6 }
+  #training .figure-repro { padding: 13px 24px }
+  .training-example figcaption { display: none }
+  .training-example .launch-figure { opacity: 1 }
+  .recovery { margin-top: 19px }
+  .recovery h3, .loss-track { margin-bottom: 10px }
+  .loss-track li { padding-block: 7px }
+}
+
+/* The main page keeps all three parts of the method in reading order. */
+.method-links { display: flex; flex-wrap: wrap; gap: 20px }
+.method-links .icon { width: 16px; height: 16px }
+.method-part { --accent: var(--orange); --wash: var(--peach) }
+.method-part + .method-part {
+  margin-top: clamp(38px,3.6vw,54px); padding-top: clamp(34px,3vw,44px);
+  border-top: 1px solid var(--line); scroll-margin-top: -20px;
+}
+.method-part#safety { --accent: var(--teal); --wash: var(--mint) }
+.method-part#training { --accent: var(--violet); --wash: var(--lavender) }
+.method-heading { display: grid; grid-template-columns: max(35%, 354px) 1fr; gap: 4%; align-items: center; margin-bottom: 26px }
+.method-heading h3 { font-size: clamp(24px, 2vw, 29px); display: flex; align-items: center; gap: 14px; color: var(--accent) }
+.method-heading h3 span {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px;
+  background: var(--wash); border-radius: 50%; font: 560 15px/1 var(--mono); letter-spacing: 0;
+}
+.method-heading p { text-wrap: pretty }
+.method-part .loss-track li { padding: 0 }
+.loss-track button {
+  width: 100%; height: 100%; border-radius: inherit; padding: 9px 4px;
+  font-weight: inherit; transition: box-shadow .16s;
+}
+.loss-track button:hover { box-shadow: inset 0 0 0 1px currentColor }
+.loss-track button[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor }
+#training .recovery #loss-detail { min-height: 5.01em; text-wrap: pretty }
+@media (max-height: 820px) {
+  .loss-track button { padding-block: 7px }
+}
+.method-part .safety-figures { margin-bottom: 0 }
+.method-part .paper-plate figcaption { flex-direction: column; gap: 9px; justify-content: space-between; align-items: flex-start }
+.method-part .paper-plate figcaption a { margin: 0; font-weight: 560; text-wrap: balance }
+.method-part .training-example .launch-figure { opacity: 1 }
+.systems-note { display: flex; gap: 12px 25px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 18px }
+.story .systems-note p:not(.overline) { color: var(--muted); font-size: 14px }
+.systems-note .icon { width: 16px; height: 16px }
+@media (min-width: 981px) and (max-height: 820px) {
+  .research { padding-block: 36px; scroll-margin-top: -28px }
+  .research .section-top { margin-bottom: 18px }
+  .method-heading { margin-bottom: 18px }
+  .method-part + .method-part { margin-top: 32px; padding-top: 28px }
+  .systems-note { margin-top: 22px; padding-top: 14px }
+}
+@media (max-width: 980px) {
+  .method-heading { grid-template-columns: 1fr; gap: 12px }
+  .method-links { gap: 12px }
+  .systems-note { flex-wrap: wrap }
+}

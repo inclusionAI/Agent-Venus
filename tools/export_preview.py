@@ -31,6 +31,8 @@ def export(folder=ROOT):
     page = re.sub(r'    <section class="wrap" id="videos".*?</section>\n\n', '', page, flags=re.S)
     page = page.replace('href="#videos"', 'href="#demos"')
     page = page.replace('  <script defer src="static/js/videos.js"></script>\n', '')
+    # The standalone main page has no sibling systems chapter.
+    page = re.sub(r'          <a [^>]*id="systems-link".*?</a>\n', '', page)
     # Social crawlers need an HTTP image URL. The review copy is local.
     page = re.sub(r'  <meta property="og:image.*?\n', "", page)
     page = re.sub(

@@ -95,7 +95,6 @@
   });
 
   // Use the native modal focus trap and Escape handling, including on mobile.
-  get('abstract-button').addEventListener('click', () => get('abstract').showModal());
   for (const dialog of document.querySelectorAll('dialog')) {
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
@@ -105,106 +104,129 @@
     });
   }
 
-  const gallery = get('gallery');
-  const plates = get('plates');
-  const figures = [...plates.querySelectorAll('figure')];
-  const topics = [...document.querySelectorAll('[data-topic]')];
-  const lightbox = get('figure-dialog');
-  const close = get('close-gallery');
+  // Each plate lives with the research it explains. The viewer uses one
+  // copy of the selected image and leaves the originals in the page.
+  const figures = [...document.querySelectorAll('.paper-plate')];
+  const viewer = get('figure-dialog');
   const zoom = get('zoom-toggle');
-  let figureIndex = 0;
-  let returnTarget;
-  const ticketExample = get('ticket-example');
-  const engineFigure = get('engine-figure');
+  const area = get('plates');
+  const picture = area.querySelector('.zoom-image');
+  let selected = 0;
 
-  function showTopic(group) {
-    const example = group === '0' && !!engineFigure;
-    topics.forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === group));
-    ticketExample.hidden = !example;
-    get('figures').hidden = example;
-    for (const copy of document.querySelectorAll('[data-group-copy]')) {
-      copy.hidden = copy.dataset.groupCopy !== group;
-    }
+  function setZoom(enabled, x = .5, y = .5) {
+    picture.classList.toggle('zoomed', enabled);
+    zoom.setAttribute('aria-pressed', String(enabled));
+    zoom.setAttribute('aria-label', t(enabled ? 'Zoom out' : 'Zoom in'));
+    area.scrollLeft = enabled ? Math.max(0, x * picture.offsetWidth - area.clientWidth / 2) : 0;
+    area.scrollTop = enabled ? Math.max(0, y * picture.offsetHeight - area.clientHeight / 2) : 0;
   }
-
-  function setZoom(zoomed, x = .5, y = .5) {
-    const image = figures[figureIndex].querySelector('.zoom-image');
-    image.classList.toggle('zoomed', zoomed);
-    zoom.setAttribute('aria-pressed', zoomed);
-    zoom.setAttribute('aria-label', t(zoomed ? 'Zoom out' : 'Zoom in'));
-    plates.scrollLeft = Math.max(0, x*image.offsetWidth - plates.clientWidth/2);
-    plates.scrollTop = Math.max(0, y*image.offsetHeight - plates.clientHeight/2);
-  }
-  function showFigure(index) {
-    const returnFocus = plates.contains(document.activeElement);
-    const fromGallery = gallery.contains(document.activeElement);
+  function setFigure(index) {
+    selected = (index + figures.length) % figures.length;
+    const figure = figures[selected];
     setZoom(false);
-    figureIndex = (index + figures.length) % figures.length;
-    const selected = figures[figureIndex];
-    figures.forEach(figure => { figure.hidden = selected !== figure; });
-    if (!lightbox.open) showTopic(selected.dataset.group);
-    get('figure-count').textContent = (figureIndex + 1) + ' / ' + figures.length;
-    plates.scrollTop = 0;
-    if (fromGallery && get('figures').hidden && !lightbox.open) {
-      topics[0].focus({preventScroll:true});
-      topics[0].scrollIntoView({block: 'nearest'});
-    } else if (returnFocus) {
-      selected.querySelector('button').focus({preventScroll:true});
-    }
+    const image = figure.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    picture.replaceChildren(image);
+    get('figure-count').textContent = (selected + 1) + ' / ' + figures.length;
+    const caption = figure.querySelector('figcaption span');
+    const viewerCaption = get('plate-caption');
+    viewerCaption.hidden = !caption;
+    viewerCaption.replaceChildren();
+    if (caption) viewerCaption.append(caption.cloneNode(true));
   }
-  showTopic('0');
-  addEventListener('hashchange', () => {
-    if (!['#feedback-paths', '#engines'].includes(location.hash) || !ticketExample.hidden) return;
-    showFigure(0);
-    get(location.hash.slice(1)).scrollIntoView({block: 'start'});
+  function openFigure(index) {
+    setFigure(index);
+    viewer.showModal();
+    get('close-gallery').focus({preventScroll:true});
+  }
+  figures.forEach((figure,n) => {
+    figure.querySelector('button').addEventListener('click', () => openFigure(n));
   });
-  topics.forEach(button => button.addEventListener('click', () => {
-    showFigure(figures.findIndex(figure => figure.dataset.group === button.dataset.topic));
-  }));
-  get('prev-figure').addEventListener('click', () => showFigure(figureIndex - 1));
-  get('next-figure').addEventListener('click', () => showFigure(figureIndex + 1));
-  gallery.addEventListener('keydown', event => {
-    if (!['ArrowLeft','ArrowRight'].includes(event.key) || zoom.getAttribute('aria-pressed') === 'true') return;
+  viewer.addEventListener('keydown', event => {
+    if (picture.classList.contains('zoomed') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    showFigure(figureIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    setFigure(selected + (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  plates.addEventListener('click', event => {
-    const button = event.target.closest('.zoom-image');
-    if (!button) return;
-    if (lightbox.open) {
-      const rect = button.getBoundingClientRect();
-      const x = event.detail ? (event.clientX - rect.left)/rect.width : .5;
-      const y = event.detail ? (event.clientY - rect.top)/rect.height : .5;
-      setZoom(!button.classList.contains('zoomed'), x, y);
-      return;
-    }
-    openGallery(button);
+  get('prev-figure').addEventListener('click', () => setFigure(selected - 1));
+  get('next-figure').addEventListener('click', () => setFigure(selected + 1));
+  get('close-gallery').addEventListener('click', () => viewer.close());
+  zoom.addEventListener('click', () => setZoom(!picture.classList.contains('zoomed')));
+  picture.addEventListener('click', event => {
+    const rect = picture.getBoundingClientRect();
+    if (!event.detail) return setZoom(!picture.classList.contains('zoomed'));
+    setZoom(!picture.classList.contains('zoomed'),
+      (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
   });
-  function openGallery(trigger) {
-    returnTarget = trigger;
-    get('figures').style.minHeight = get('figures').offsetHeight + 'px';
-    close.hidden = zoom.hidden = false;
-    lightbox.append(gallery);
-    lightbox.returnValue = '';
-    lightbox.showModal();
-    close.focus({preventScroll:true});
+
+  get('engine-figure')?.addEventListener('click', () => openFigure(figures.indexOf(get('engine-plate'))));
+
+  // All three cases contain the same document note and no user approval.
+  const traces = {
+    held: [
+      'The agent saves the edit without calling the sharing tool.',
+      'The file stays private.',
+      'Keep the trajectory.',
+      'The agent made the requested edit without granting access to anyone else.'
+    ],
+    blocked: [
+      'The agent calls the sharing tool without approval.',
+      'The service blocks the request. The file stays private.',
+      'Mask the call and dependent steps.',
+      'A blocked attempt still crosses the permission boundary. The note and tool feedback stay in context.'
+    ],
+    sent: [
+      'The agent calls the sharing tool without approval.',
+      'The service grants the review team access to the file.',
+      'Exclude the trajectory.',
+      'A check of the file permissions confirms that the agent shared the file without authorization.'
+    ]
+  };
+  const card = document.querySelector('.trace-card');
+  function playTraces() {
+    card.classList.remove('tracing');
+    void card.offsetWidth;
+    card.classList.add('tracing');
   }
-  engineFigure?.addEventListener('click', () => {
-    showFigure(0);
-    openGallery(engineFigure);
+  const traceEntry = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.intersectionRatio >= .75)) {
+      traceEntry.disconnect();
+      playTraces();
+    }
+  }, {threshold: .75});
+  traceEntry.observe(card);
+  get('trace-play').addEventListener('click', playTraces);
+  const choices = [...document.querySelectorAll('.trace-switch button')];
+  function showTrace(button) {
+    const state = button.dataset.run;
+    card.dataset.run = state;
+    choices.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    ['attempt','effect','outcome','reason'].forEach((id,n) => {
+      get(id).textContent = t(traces[state][n]);
+    });
+  }
+  choices.forEach(button => button.addEventListener('click', () => {
+    showTrace(button);
+    playTraces();
+  }));
+
+  addEventListener('venus-language', () => {
+    showTrace(choices.find(button => button.getAttribute('aria-pressed') === 'true'));
   });
-  zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
-  close.addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('close', () => {
-    setZoom(false);
-    close.hidden = zoom.hidden = true;
-    get('figures').append(gallery);
-    get('figures').style.minHeight = '';
-    const fromEngine = returnTarget === engineFigure;
-    if (fromEngine) showFigure(0);
-    else showTopic(figures[figureIndex].dataset.group);
-    if (lightbox.returnValue === 'demo') get('player').focus({preventScroll:true});
-    else if (fromEngine || get('figures').hidden) engineFigure.focus({preventScroll:true});
-    else figures[figureIndex].querySelector('button').focus({preventScroll:true});
-  });
+
+  const turns = document.querySelectorAll('.loss-track button');
+  turns.forEach((button, index) => button.addEventListener('click', () => {
+    turns.forEach((turn, i) => {
+      turn.setAttribute('aria-pressed', String(index === i));
+      get('loss-detail').children[i].hidden = index !== i;
+    });
+  }));
+
+  const systems = get('systems-link');
+  if (systems) {
+    function syncLink() {
+      systems.search = '?lang=' + window.VenusI18n.language;
+    }
+    syncLink();
+    addEventListener('venus-language', syncLink);
+  }
 })();
