@@ -25,6 +25,12 @@ def stylesheet(path):
 
 def export(folder=ROOT):
     page = (folder / "index.html").read_text(encoding="utf-8")
+    # Strip cache versions before resolving local stylesheets and scripts.
+    page = re.sub(r'(\.(?:css|js))\?v=[\w.-]+(?=")', r'\1', page)
+    # Keep the single-file review copy lightweight and route to the scripted player.
+    page = re.sub(r'    <section class="wrap" id="videos".*?</section>\n\n', '', page, flags=re.S)
+    page = page.replace('href="#videos"', 'href="#demos"')
+    page = page.replace('  <script defer src="static/js/videos.js"></script>\n', '')
     # Social crawlers need an HTTP image URL. The review copy is local.
     page = re.sub(r'  <meta property="og:image.*?\n', "", page)
     page = re.sub(

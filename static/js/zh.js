@@ -22,6 +22,8 @@ window.VenusParagraphs = {
 };
 
 window.VenusChinese = {
+  "Video demos": "视频演示",
+  "Open video file": "打开视频文件",
   "MoE models": "MoE 模型",
   "Benchmarks": "评测基准",
   "Capability + safety": "能力与安全基准",

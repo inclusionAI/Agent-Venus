@@ -327,7 +327,7 @@
     stop();
     get('demo-info').showModal();
   });
-  document.querySelectorAll('.station, .watch').forEach(anchor => {
+  document.querySelectorAll('.station, .watch[href="#demos"]').forEach(anchor => {
     anchor.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       select(anchor.dataset.domain || defaultDomain, 0, true);

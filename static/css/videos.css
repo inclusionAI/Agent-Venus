@@ -1,0 +1,81 @@
+#videos { padding-bottom: 76px }
+#videos .text-link .icon { transform: rotate(-90deg) }
+.cinema {
+  --glow: #73f4ce;
+  display: grid;
+  grid-template-columns: 1fr max(30%, 316px);
+  overflow: hidden;
+  background: #071929;
+  color: #eefaff;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+}
+.cinema :focus-visible { outline-color: var(--glow); outline-offset: -4px }
+.film { align-self: center; position: relative; aspect-ratio: 16/9 }
+.film video, .film-cover, .film-cover img { display: block; width: 100%; height: 100% }
+.film-cover::before { content: ""; position: absolute; inset: 73% 61% 6% 0; background: linear-gradient(transparent, #091e30 37%, #091e30 95%, transparent) }
+.film-cover span, .film-error {
+  position: absolute;
+  left: 3.4%;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  background: var(--glow);
+  color: #072432;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.film-cover .icon { width: 16px; height: 16px }
+.film-cover:hover span { background: white }
+.playlist {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(115deg, #102c3c, #091d30 75%);
+  border-left: 1px solid #335060;
+}
+.film-groups { grid-column: 1 / -1; display: flex; background: #0e2638; border-bottom: 1px solid #304759 }
+.film-groups button { flex: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 17px 0; font-size: 14px; font-weight: 600; color: #b7ced9 }
+.film-groups .icon { width: 18px; height: 18px }
+.film-groups [aria-pressed=true] { color: var(--glow); box-shadow: inset 0 -2px }
+.cinema small { font: 500 12px var(--mono); color: #9db9c9 }
+.film-list { display: grid; padding: 10px; gap: 4px }
+.film-list button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  padding: 8px;
+  gap: 10px;
+  min-height: 35px;
+  font-size: 14px;
+  font-weight: 510;
+  border-radius: 6px;
+}
+.film-list img { width: clamp(64px, 6.4vw, 92px); aspect-ratio: 16/9; border-radius: 4px }
+.film-groups button:hover, .playlist button:hover { background: #ffffff0d }
+.film-list [aria-pressed=true] { color: var(--glow); background: #54ebc21a }
+.cinema [aria-pressed=true] small { color: inherit }
+@media(max-width: 960px) {
+  .cinema { grid-template-columns: 100% }
+  .playlist { border: 0; border-top: 1px solid #335060 }
+  .film-list { grid-template-columns: repeat(2, 1fr) }
+  .film-groups .icon { display: none }
+  .film-groups button { font-size: 13px; gap: 4px }
+}
+@media(max-width: 780px) {
+  .film-groups { flex-wrap: wrap }
+  .film-groups button { flex: 1 0 33%; font-size: 12px; padding: 12px 0 }
+  .film-groups button:nth-child(-n+2) { flex-basis: 50% }
+  .film-groups small { display: none }
+}
+@media(max-width: 680px) {
+  #videos .section-top { gap: 8px 16px }
+  .film-list { grid-template-columns: 1fr; padding: 6px }
+  .film-list button { min-height: 44px; font-size: 13px; gap: 10px }
+  .film-list img { width: 76px }
+  .film-cover span { padding: 4px 9px; font-size: 11px; bottom: 9%; gap: 4px }
+  .film-cover .icon { width: 12px; height: 12px }
+}
+@media print { #videos { display: none } }

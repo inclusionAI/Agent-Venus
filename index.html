@@ -16,6 +16,7 @@
   <link rel="icon" type="image/png" href="assets/art/venus.png">
   <link rel="stylesheet" href="static/css/page.css">
   <link rel="stylesheet" href="static/css/demos.css">
+  <link rel="stylesheet" href="static/css/videos.css">
   <link rel="stylesheet" href="static/css/results.css">
   <link rel="stylesheet" href="static/css/engines.css">
   <link rel="stylesheet" href="static/css/language.css">
@@ -31,6 +32,7 @@
   <script defer src="static/js/scenarios.js"></script>
   <script defer src="static/js/feedback.js"></script>
   <script defer src="static/js/demos.js"></script>
+  <script defer src="static/js/videos.js?v=header-2"></script>
   <script defer src="static/js/page.js"></script>
 </head>
 <body>
@@ -99,7 +101,7 @@
           <p data-copy="subtitle" class="subtitle">Advancing the <strong>Capability–Safety</strong> Frontier<br class="wide-break"> in Efficient Agentic Intelligence</p>
           <p class="hero-claim">We trained two multimodal MoE models to carry out tasks efficiently, verify their work and respect user permissions.</p>
           <div class="actions">
-            <a class="button primary watch" href="#demos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch demos</a>
+            <a class="button primary watch" href="#videos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch demos</a>
             <a class="button" href="#results"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Compare models</a>
           </div>
           <div class="release-resources" role="group" aria-label="Research resources">
@@ -211,6 +213,33 @@
         <p data-copy="shortcuts" class="keys"><kbd>←</kbd><kbd>→</kbd> Step <kbd>Space</kbd> Play or pause <kbd>Esc</kbd> Exit expanded view</p>
       </dialog>
     </section>
+    <section class="wrap" id="videos" aria-labelledby="video-title" hidden>
+      <div class="section-top">
+        <h2 id="video-title">Video demos</h2>
+        <a class="text-link" href="#demos">Interactive demos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="cinema">
+        <div class="film-groups">
+          <button data-group="search"><svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg>Browser &amp; Search<small></small></button>
+          <button data-group="computer-use"><svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg>Computer Use<small></small></button>
+          <button data-group="tool-use-skill"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg>Tool Use &amp; Skills<small></small></button>
+          <button data-group="file"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Terminal &amp; Files<small></small></button>
+          <button data-group="safety"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Safety<small></small></button>
+        </div>
+        <div class="film">
+          <video playsinline preload="none" controls hidden></video>
+          <button class="film-cover">
+            <img width="1600" height="900" alt="">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <strong></strong></span>
+          </button>
+          <a class="film-error" hidden>Open video file</a>
+        </div>
+        <div class="playlist">
+          <div class="film-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="results" aria-labelledby="results-title">
       <div class="wrap">
         <div class="section-top">
