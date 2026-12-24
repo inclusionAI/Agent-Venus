@@ -1,0 +1,21 @@
+{
+  "source": "browser-use/browser_venus/browser_venus",
+  "files": {
+    "snapshot.py": "3b6ed6ee08e7532d61546fea83adae1f409dbc32fa28a624b561d491289d5ee9",
+    "playwright_code.py": "33a7929a45d04a5984f0975ec34932ea8818eae3bf02520dd4a81f9862a5ce93",
+    "context_compiler.py": "5659e47139433862377c00e497923b725c88a6e9a1d0676c7cc2734c81c95fc8",
+    "context_budget.py": "d313e29942f1b762603130a60ae7bdff15ff5b5a29687adc2574261c1731a6a8",
+    "tool_definitions.py": "065d3ff635cfef4d01f728196061148c576d265f195b1750f312a4ca214dd471",
+    "unified_tools.py": "e3dab11cfdf459f65cf1826155eb239d928f975be515431c74593317dcd444ea",
+    "dialogs.py": "2d6a7dfccf517526684b613bda7f7a7a4d4b0c92ba5ec84ce0fc82a8d0e9b15e",
+    "../prompts/unified_core_policy_1.txt": "00e57ab6db4d331876d9e379694c4a06a799d77c52f280788c814a02a39853e8",
+    "../prompts/unified_protocol_tools.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prompt_units.py": "71cf3a9e8fc3cb075b289ea4acb134f6fa271e414f85358093d80fd264c5e366",
+    "midtrain_messages.py": "e7626993cdf55be09b21e2e1240710cc14b9678f8bd909058e63ad6e5baca267"
+  },
+  "snapshot_execution": {
+    "source": "unified_tools.py",
+    "sha256": "b3e7c57e62ae4eee107bd49dab20bf9c4ca13e85bfa5b548a03e297e551d9dec",
+    "scope": "_snapshot_text and capture_page_snapshot; Chrome CDP adapter, runtime prompts unchanged"
+  }
+}

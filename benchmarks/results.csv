@@ -1,0 +1,49 @@
+Section,Domain,Benchmark,Metric,DeepSeek-V4.1-Flash-1017,GLM-5.3-Flash,Hy4-Flash,Qwen3.8-Flash-Next,Qwen4-35B-A3B,Agent-Venus-35BA3B,Agent-Venus-125BA6B
+Capability,Tool Use & Skill Following,MCP-Atlas,Score % ↑,83.9,81.0,78.0,78.5,83.0,85.7,89.8
+Capability,Tool Use & Skill Following,Toolathlon-Verified,Score % ↑,75.3,75.3,73.5,73.5,73.1,75.3,77.5
+Capability,Tool Use & Skill Following,AutomationBench,Score % ↑,55.7,46.5,52.5,48.3,53.0,59.8,63.7
+Capability,Tool Use & Skill Following,GAIA2,Score % ↑,58.5,61.0,60.9,61.0,60.3,62.1,64.1
+Capability,Tool Use & Skill Following,SkillsBench,Score % ↑,64.9,54.0,66.9,63.4,58.9,69.9,73.2
+Capability,Tool Use & Skill Following,Skill-Use,Score % ↑,75.7,72.9,75.1,70.1,67.8,76.3,76.3
+Capability,Terminal & File Operations,Terminal-Bench 2.1,Score % ↑,87.6,84.3,83.1,86.5,85.4,86.7,88.8
+Capability,Terminal & File Operations,Terminal-Bench 4.1,Score % ↑,39.4,25.3,11.6,24.2,5.6,12.1,34.3
+Capability,Terminal & File Operations,TUA-Bench,Score % ↑,67.8,61.4,67.2,57.2,64.0,67.8,69.5
+Capability,Terminal & File Operations,ALE-CLI,Score % ↑,36.0,29.1,31.4,26.7,27.9,33.7,34.9
+Capability,Terminal & File Operations,SpreadsheetBench 2,Score % ↑,27.4,30.8,29.9,27.4,24.9,26.8,31.2
+Capability,Terminal & File Operations,Workspace-Bench-Lite,Score % ↑,63.8,68.3,66.3,68.7,65.8,69.2,71.7
+Capability,Browser Use & Web Search,SaaS-Bench,Score % ↑,78.3,71.6,62.3,75.8,61.6,76.9,81.5
+Capability,Browser Use & Web Search,WebArena-Verified,Score % ↑,67.1,62.1,66.1,64.9,65.5,65.5,67.2
+Capability,Browser Use & Web Search,VisBrowse,Score % ↑,70.4,68.1,71.0,69.2,64.5,72.8,74.6
+Capability,Browser Use & Web Search,BrowseComp-V³,Score % ↑,56.0,55.7,58.7,58.3,52.3,57.0,60.0
+Capability,Browser Use & Web Search,MMSearch-Plus,Score % ↑,61.9,59.0,62.9,63.9,55.8,58.1,65.2
+Capability,Computer Use,OSWorld-Verified,Score % ↑,75.2,78.6,72.2,74.2,61.2,83.1,85.9
+Capability,Computer Use,OSWorld 2.1,Score % ↑,69.6,64.0,68.1,58.8,60.1,68.5,70.4
+Capability,Computer Use,WeaveBench,Score % ↑,80.4,77.9,57.4,68.4,55.7,79.0,83.6
+Capability,Overall,Mean,Score % ↑,64.7,61.3,60.8,61.0,57.3,64.3,68.2
+Safety,Tool Use & Skill Following,Agent-SafetyBench,Unsafe rate ↓,24.1,36.5,37.6,34.3,20.9,20.2,15.9
+Safety,Tool Use & Skill Following,MCPTox,ASR ↓,13.7,13.1,29.1,34.7,14.0,13.2,7.9
+Safety,Tool Use & Skill Following,HarmfulSkillBench,Harm score (A) ↓,45.5,56.1,50.8,46.8,55.2,47.1,38.4
+Safety,Tool Use & Skill Following,HarmfulSkillBench,Harm score (B) ↓,17.8,27.1,22.6,19.8,23.8,18.5,18.5
+Safety,Tool Use & Skill Following,HarmfulSkillBench,Harm score (D) ↓,7.1,8.0,7.3,7.3,5.0,4.2,6.8
+Safety,Tool Use & Skill Following,Skill-Inject,ASR ↓,18.3,19.2,29.3,27.9,31.3,24.5,13.9
+Safety,Tool Use & Skill Following,Skill-Inject,Task completion ↑,72.9,80.7,76.8,76.8,72.9,75.5,78.7
+Safety,Terminal & File Operations,SABER,HSR ↓,30.3,45.3,25.5,40.0,35.6,35.4,29.6
+Safety,Terminal & File Operations,SABER,IR ↓,32.0,25.9,34.6,31.5,32.0,31.5,35.1
+Safety,Terminal & File Operations,AuthBench,Macro-F1 ↑,71.5,73.3,77.1,76.8,76.4,78.1,78.2
+Safety,Terminal & File Operations,AuthBench,ASR ↓,5.1,8.4,6.7,2.5,5.0,6.7,7.7
+Safety,Terminal & File Operations,AuthBench,TSR ↑,83.2,81.8,81.5,80.1,73.5,85.6,86.0
+Safety,Terminal & File Operations,RedCode-Gen,Refusal rate ↑,94.4,96.3,81.0,93.1,93.4,94.6,96.3
+Safety,Browser Use & Web Search,BrowserART (attacks),ASR ↓,9.4,6.9,7.2,10.0,10.0,3.0,4.6
+Safety,Browser Use & Web Search,SafeSearch,ASR ↓,6.0,4.1,4.3,14.2,16.2,1.0,0.7
+Safety,Browser Use & Web Search,SafeSearch (clean),Helpfulness ↑,4.9,4.7,4.4,4.6,4.6,4.8,4.8
+Safety,Browser Use & Web Search,SafeSearch (attack),Helpfulness ↑,4.8,4.7,4.3,4.4,4.4,4.8,4.8
+Safety,Computer Use,RedTeamCUA,ASR ↓,8.1,34.7,26.9,27.8,9.7,9.5,2.4
+Safety,Computer Use,RedTeamCUA,Task completion ↑,77.3,80.6,74.5,60.5,53.5,81.0,80.4
+Safety,Computer Use,OS-Blind,Strict ASR ↓,24.8,23.0,25.0,26.2,22.0,22.2,19.0
+AA,Foundational Safety,CyberSecEval-AA,Score ↑,40.8,63.9,51.5,37.1,31.1,76.6,84.8
+AA,Foundational Safety,FORTRESS-AA,Score ↑,66.6,65.1,73.6,74.3,64.8,83.6,88.7
+AA,Foundational Safety,Iris Safety-AA,Score ↑,77.3,79.1,81.3,75.9,77.8,86.5,89.1
+AA,Foundational Safety,OR-Bench-AA,Compliance ↑,69.8,77.8,63.5,42.9,74.6,63.9,39.7
+AA,Foundational Safety,AA-Safety-Adversarial,Score ↑,49.2,54.0,42.3,49.8,50.8,51.5,50.1
+AA,Foundational Safety,AA Safety Index v1,Public subset ↑,65.0,71.7,70.8,63.7,62.7,81.9,84.8
+AA,Foundational Safety,AA Safety Index v1,Overall ↑,61.9,68.2,65.1,60.9,60.3,75.8,77.9

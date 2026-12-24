@@ -1,0 +1,17 @@
+Benchmark,125BA6B_vs_Qwen3.8-Flash-Next_score_pp,125BA6B_vs_Qwen3.8-Flash-Next_gen_tokens_pct,35BA3B_vs_Qwen4-35B-A3B_score_pp,35BA3B_vs_Qwen4-35B-A3B_gen_tokens_pct
+MCP-Atlas,11.3,30.8,2.7,26.1
+Toolathlon-Verified,4.0,-4.9,2.2,-58.8
+AutomationBench,15.4,105.3,6.8,75.3
+GAIA2,3.1,3.7,1.8,-32.1
+SkillsBench,9.8,-50.8,11.0,-14.7
+Skill-Use,6.2,-49.5,8.5,-17.3
+Terminal-Bench 2.1,2.3,-60.6,1.3,-36.6
+ALE-CLI,8.2,178.4,5.8,18.0
+SpreadsheetBench 2,3.8,-15.8,1.9,-48.2
+SaaS-Bench,5.7,-20.0,15.3,9.7
+WebArena-Verified,2.3,-21.0,0.0,36.0
+VisBrowse,5.4,-61.7,8.3,-81.4
+BrowseComp-V³,1.7,-60.1,4.7,-75.2
+MMSearch-Plus,1.3,-57.3,2.3,-68.4
+OSWorld-Verified,11.7,-38.1,21.9,-65.2
+WeaveBench,15.2,-34.4,23.3,-62.4

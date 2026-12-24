@@ -1,0 +1,693 @@
+[
+  {
+    "name": "duplicates",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e100] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e101] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e102] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e103] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e104] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e105] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e106] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e107] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e108] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e109] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e110] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e111] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e112] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e113] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e114] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e115] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e116] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e117] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e118] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e119] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e120] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e121] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e122] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e123] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e124] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e125] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e126] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e127] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e128] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e129] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e130] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e131] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e132] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e133] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e134] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e135] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e136] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e137] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e138] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e139] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e140] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e141] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e142] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e143] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e144] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e145] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e146] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e147] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e148] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e149] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e150] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e151] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e152] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e153] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e154] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e155] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e156] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e157] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e158] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e159] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 3,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 3,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e200] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e201] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e202] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e203] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e204] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e205] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e206] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e207] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e208] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e209] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e210] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e211] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e212] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e213] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e214] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e215] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e216] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e217] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e218] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e219] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e220] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e221] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e222] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e223] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e224] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e225] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e226] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e227] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e228] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e229] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e230] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e231] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e232] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e233] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e234] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e235] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e236] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e237] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e238] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e239] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e240] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e241] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e242] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e243] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e244] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e245] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e246] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e247] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e248] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e249] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e250] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e251] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e252] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e253] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e254] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e255] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e256] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e257] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e258] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e259] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {
+      "1": "Historical snapshot unchanged from the full snapshot at turn 4, event 3 (ignoring generated ref numbers). Use refs only from the latest full snapshot.",
+      "2": "Historical snapshot unchanged from the full snapshot at turn 4, event 3 (ignoring generated ref numbers). Use refs only from the latest full snapshot."
+    },
+    "manifest": [
+      {
+        "event_seq": 1,
+        "baseline_event_seq": 3,
+        "mode": "unchanged",
+        "similarity": 1.0,
+        "original_chars": 5195,
+        "compressed_chars": 150,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      },
+      {
+        "event_seq": 2,
+        "baseline_event_seq": 3,
+        "mode": "unchanged",
+        "similarity": 1.0,
+        "original_chars": 5264,
+        "compressed_chars": 150,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      }
+    ]
+  },
+  {
+    "name": "diff",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"20\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]\n- alert [text=\"Save failed\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e200] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e201] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e202] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e203] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e204] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e205] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e206] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e207] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e208] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e209] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e210] [name=\"field-10\"]:\n  - textbox [value=\"30\"] [label=\"Field 10\"]\n- group [ref=e211] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e212] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e213] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e214] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e215] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e216] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e217] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e218] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e219] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e220] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e221] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e222] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e223] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e224] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e225] [name=\"field-25\"]:\n  - checkbox [checked] [label=\"Approved\"]\n- group [ref=e226] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e227] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e228] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e229] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e230] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e231] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e232] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e233] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e234] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e235] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e236] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e237] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e238] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e239] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e240] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e241] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e242] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e243] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e244] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e245] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e246] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e247] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e248] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e249] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e250] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e251] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e252] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e253] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e254] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e255] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e256] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e257] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e258] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e259] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]\n- dialog [name=\"Saved\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {
+      "1": "This is a reverse unified diff version of the historical snapshot, from the full snapshot at turn 3, event 2 to this older snapshot (turn 2, event 1).\n'-' lines belong to the latest version; '+' lines belong to this older version. Unchanged lines are inherited from the latest full snapshot.\n--- latest-event-2\n+++ historical-event-1\n@@ -20,7 +20,7 @@\n - group [name=\"field-9\"]:\n   - textbox [value=\"value-9\"] [label=\"Field 9\"]\n - group [name=\"field-10\"]:\n-  - textbox [value=\"30\"] [label=\"Field 10\"]\n+  - textbox [value=\"20\"] [label=\"Field 10\"]\n - group [name=\"field-11\"]:\n   - textbox [value=\"value-11\"] [label=\"Field 11\"]\n - group [name=\"field-12\"]:\n@@ -50,7 +50,7 @@\n - group [name=\"field-24\"]:\n   - textbox [value=\"value-24\"] [label=\"Field 24\"]\n - group [name=\"field-25\"]:\n-  - checkbox [checked] [label=\"Approved\"]\n+  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n - group [name=\"field-26\"]:\n   - textbox [value=\"value-26\"] [label=\"Field 26\"]\n - group [name=\"field-27\"]:\n@@ -119,4 +119,4 @@\n   - textbox [value=\"value-58\"] [label=\"Field 58\"]\n - group [name=\"field-59\"]:\n   - textbox [value=\"value-59\"] [label=\"Field 59\"]\n-- dialog [name=\"Saved\"]\n+- alert [text=\"Save failed\"]"
+    },
+    "manifest": [
+      {
+        "event_seq": 1,
+        "baseline_event_seq": 2,
+        "mode": "reverse_diff",
+        "similarity": 0.9754,
+        "original_chars": 5218,
+        "compressed_chars": 1183,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      }
+    ]
+  },
+  {
+    "name": "literal-ref",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"[ref=e10]\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"[ref=e20]\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {
+      "1": "This is a reverse unified diff version of the historical snapshot, from the full snapshot at turn 3, event 2 to this older snapshot (turn 2, event 1).\n'-' lines belong to the latest version; '+' lines belong to this older version. Unchanged lines are inherited from the latest full snapshot.\n--- latest-event-2\n+++ historical-event-1\n@@ -20,7 +20,7 @@\n - group [name=\"field-9\"]:\n   - textbox [value=\"value-9\"] [label=\"Field 9\"]\n - group [name=\"field-10\"]:\n-  - textbox [value=\"[ref=e20]\"] [label=\"Field 10\"]\n+  - textbox [value=\"[ref=e10]\"] [label=\"Field 10\"]\n - group [name=\"field-11\"]:\n   - textbox [value=\"value-11\"] [label=\"Field 11\"]\n - group [name=\"field-12\"]:"
+    },
+    "manifest": [
+      {
+        "event_seq": 1,
+        "baseline_event_seq": 2,
+        "mode": "reverse_diff",
+        "similarity": 0.9917,
+        "original_chars": 5196,
+        "compressed_chars": 666,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      }
+    ]
+  },
+  {
+    "name": "chain",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"0\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"1\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 3,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 3,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"2\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {
+      "1": "This is a reverse unified diff version of the historical snapshot, from the full snapshot at turn 4, event 3 to this older snapshot (turn 2, event 1).\n'-' lines belong to the latest version; '+' lines belong to this older version. Unchanged lines are inherited from the latest full snapshot.\n--- latest-event-3\n+++ historical-event-1\n@@ -20,7 +20,7 @@\n - group [name=\"field-9\"]:\n   - textbox [value=\"value-9\"] [label=\"Field 9\"]\n - group [name=\"field-10\"]:\n-  - textbox [value=\"2\"] [label=\"Field 10\"]\n+  - textbox [value=\"0\"] [label=\"Field 10\"]\n - group [name=\"field-11\"]:\n   - textbox [value=\"value-11\"] [label=\"Field 11\"]\n - group [name=\"field-12\"]:",
+      "2": "This is a reverse unified diff version of the historical snapshot, from the full snapshot at turn 4, event 3 to this older snapshot (turn 3, event 2).\n'-' lines belong to the latest version; '+' lines belong to this older version. Unchanged lines are inherited from the latest full snapshot.\n--- latest-event-3\n+++ historical-event-2\n@@ -20,7 +20,7 @@\n - group [name=\"field-9\"]:\n   - textbox [value=\"value-9\"] [label=\"Field 9\"]\n - group [name=\"field-10\"]:\n-  - textbox [value=\"2\"] [label=\"Field 10\"]\n+  - textbox [value=\"1\"] [label=\"Field 10\"]\n - group [name=\"field-11\"]:\n   - textbox [value=\"value-11\"] [label=\"Field 11\"]\n - group [name=\"field-12\"]:"
+    },
+    "manifest": [
+      {
+        "event_seq": 1,
+        "baseline_event_seq": 3,
+        "mode": "reverse_diff",
+        "similarity": 0.9917,
+        "original_chars": 5188,
+        "compressed_chars": 650,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      },
+      {
+        "event_seq": 2,
+        "baseline_event_seq": 3,
+        "mode": "reverse_diff",
+        "similarity": 0.9917,
+        "original_chars": 5188,
+        "compressed_chars": 650,
+        "size_metric": "estimated_tokens_and_utf8_bytes"
+      }
+    ]
+  },
+  {
+    "name": "different-pages",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p2",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {},
+    "manifest": []
+  },
+  {
+    "name": "scoped",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": "e1"
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {},
+    "manifest": []
+  },
+  {
+    "name": "short",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "short"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {},
+    "manifest": []
+  },
+  {
+    "name": "huge-change",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"different-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"different-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"different-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"different-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"different-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"different-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"different-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"different-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"different-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"different-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"different-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"different-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"different-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"different-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"different-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"different-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"different-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"different-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"different-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"different-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"different-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"different-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"different-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"different-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"different-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"different-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"different-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"different-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"different-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"different-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"different-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"different-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"different-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"different-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"different-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"different-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"different-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"different-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"different-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"different-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"different-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"different-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"different-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"different-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"different-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"different-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"different-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"different-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"different-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"different-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"different-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"different-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"different-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"different-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"different-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"different-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"different-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"different-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"different-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"different-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {},
+    "manifest": []
+  },
+  {
+    "name": "other-tool",
+    "events": [
+      {
+        "seq": 1,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 1,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.snapshot",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "event_type": "action.completed",
+        "task_id": "t",
+        "run_id": "r",
+        "step": 2,
+        "timestamp": "",
+        "monotonic_time": 0,
+        "payload": {
+          "action_kind": "browser.find_pattern",
+          "page_id": "p1",
+          "url": "https://example.com/a",
+          "action_args": {},
+          "metadata": {
+            "snapshot_depth": 4,
+            "snapshot_ref": null
+          },
+          "execution_result": {
+            "status": "success",
+            "value": [
+              {
+                "type": "text",
+                "text": "### Main frame\n- group [ref=e1] [name=\"field-0\"]:\n  - textbox [value=\"value-0\"] [label=\"Field 0\"]\n- group [ref=e2] [name=\"field-1\"]:\n  - textbox [value=\"value-1\"] [label=\"Field 1\"]\n- group [ref=e3] [name=\"field-2\"]:\n  - textbox [value=\"value-2\"] [label=\"Field 2\"]\n- group [ref=e4] [name=\"field-3\"]:\n  - textbox [value=\"value-3\"] [label=\"Field 3\"]\n- group [ref=e5] [name=\"field-4\"]:\n  - textbox [value=\"value-4\"] [label=\"Field 4\"]\n- group [ref=e6] [name=\"field-5\"]:\n  - textbox [value=\"value-5\"] [label=\"Field 5\"]\n- group [ref=e7] [name=\"field-6\"]:\n  - textbox [value=\"value-6\"] [label=\"Field 6\"]\n- group [ref=e8] [name=\"field-7\"]:\n  - textbox [value=\"value-7\"] [label=\"Field 7\"]\n- group [ref=e9] [name=\"field-8\"]:\n  - textbox [value=\"value-8\"] [label=\"Field 8\"]\n- group [ref=e10] [name=\"field-9\"]:\n  - textbox [value=\"value-9\"] [label=\"Field 9\"]\n- group [ref=e11] [name=\"field-10\"]:\n  - textbox [value=\"value-10\"] [label=\"Field 10\"]\n- group [ref=e12] [name=\"field-11\"]:\n  - textbox [value=\"value-11\"] [label=\"Field 11\"]\n- group [ref=e13] [name=\"field-12\"]:\n  - textbox [value=\"value-12\"] [label=\"Field 12\"]\n- group [ref=e14] [name=\"field-13\"]:\n  - textbox [value=\"value-13\"] [label=\"Field 13\"]\n- group [ref=e15] [name=\"field-14\"]:\n  - textbox [value=\"value-14\"] [label=\"Field 14\"]\n- group [ref=e16] [name=\"field-15\"]:\n  - textbox [value=\"value-15\"] [label=\"Field 15\"]\n- group [ref=e17] [name=\"field-16\"]:\n  - textbox [value=\"value-16\"] [label=\"Field 16\"]\n- group [ref=e18] [name=\"field-17\"]:\n  - textbox [value=\"value-17\"] [label=\"Field 17\"]\n- group [ref=e19] [name=\"field-18\"]:\n  - textbox [value=\"value-18\"] [label=\"Field 18\"]\n- group [ref=e20] [name=\"field-19\"]:\n  - textbox [value=\"value-19\"] [label=\"Field 19\"]\n- group [ref=e21] [name=\"field-20\"]:\n  - textbox [value=\"value-20\"] [label=\"Field 20\"]\n- group [ref=e22] [name=\"field-21\"]:\n  - textbox [value=\"value-21\"] [label=\"Field 21\"]\n- group [ref=e23] [name=\"field-22\"]:\n  - textbox [value=\"value-22\"] [label=\"Field 22\"]\n- group [ref=e24] [name=\"field-23\"]:\n  - textbox [value=\"value-23\"] [label=\"Field 23\"]\n- group [ref=e25] [name=\"field-24\"]:\n  - textbox [value=\"value-24\"] [label=\"Field 24\"]\n- group [ref=e26] [name=\"field-25\"]:\n  - textbox [value=\"value-25\"] [label=\"Field 25\"]\n- group [ref=e27] [name=\"field-26\"]:\n  - textbox [value=\"value-26\"] [label=\"Field 26\"]\n- group [ref=e28] [name=\"field-27\"]:\n  - textbox [value=\"value-27\"] [label=\"Field 27\"]\n- group [ref=e29] [name=\"field-28\"]:\n  - textbox [value=\"value-28\"] [label=\"Field 28\"]\n- group [ref=e30] [name=\"field-29\"]:\n  - textbox [value=\"value-29\"] [label=\"Field 29\"]\n- group [ref=e31] [name=\"field-30\"]:\n  - textbox [value=\"value-30\"] [label=\"Field 30\"]\n- group [ref=e32] [name=\"field-31\"]:\n  - textbox [value=\"value-31\"] [label=\"Field 31\"]\n- group [ref=e33] [name=\"field-32\"]:\n  - textbox [value=\"value-32\"] [label=\"Field 32\"]\n- group [ref=e34] [name=\"field-33\"]:\n  - textbox [value=\"value-33\"] [label=\"Field 33\"]\n- group [ref=e35] [name=\"field-34\"]:\n  - textbox [value=\"value-34\"] [label=\"Field 34\"]\n- group [ref=e36] [name=\"field-35\"]:\n  - textbox [value=\"value-35\"] [label=\"Field 35\"]\n- group [ref=e37] [name=\"field-36\"]:\n  - textbox [value=\"value-36\"] [label=\"Field 36\"]\n- group [ref=e38] [name=\"field-37\"]:\n  - textbox [value=\"value-37\"] [label=\"Field 37\"]\n- group [ref=e39] [name=\"field-38\"]:\n  - textbox [value=\"value-38\"] [label=\"Field 38\"]\n- group [ref=e40] [name=\"field-39\"]:\n  - textbox [value=\"value-39\"] [label=\"Field 39\"]\n- group [ref=e41] [name=\"field-40\"]:\n  - textbox [value=\"value-40\"] [label=\"Field 40\"]\n- group [ref=e42] [name=\"field-41\"]:\n  - textbox [value=\"value-41\"] [label=\"Field 41\"]\n- group [ref=e43] [name=\"field-42\"]:\n  - textbox [value=\"value-42\"] [label=\"Field 42\"]\n- group [ref=e44] [name=\"field-43\"]:\n  - textbox [value=\"value-43\"] [label=\"Field 43\"]\n- group [ref=e45] [name=\"field-44\"]:\n  - textbox [value=\"value-44\"] [label=\"Field 44\"]\n- group [ref=e46] [name=\"field-45\"]:\n  - textbox [value=\"value-45\"] [label=\"Field 45\"]\n- group [ref=e47] [name=\"field-46\"]:\n  - textbox [value=\"value-46\"] [label=\"Field 46\"]\n- group [ref=e48] [name=\"field-47\"]:\n  - textbox [value=\"value-47\"] [label=\"Field 47\"]\n- group [ref=e49] [name=\"field-48\"]:\n  - textbox [value=\"value-48\"] [label=\"Field 48\"]\n- group [ref=e50] [name=\"field-49\"]:\n  - textbox [value=\"value-49\"] [label=\"Field 49\"]\n- group [ref=e51] [name=\"field-50\"]:\n  - textbox [value=\"value-50\"] [label=\"Field 50\"]\n- group [ref=e52] [name=\"field-51\"]:\n  - textbox [value=\"value-51\"] [label=\"Field 51\"]\n- group [ref=e53] [name=\"field-52\"]:\n  - textbox [value=\"value-52\"] [label=\"Field 52\"]\n- group [ref=e54] [name=\"field-53\"]:\n  - textbox [value=\"value-53\"] [label=\"Field 53\"]\n- group [ref=e55] [name=\"field-54\"]:\n  - textbox [value=\"value-54\"] [label=\"Field 54\"]\n- group [ref=e56] [name=\"field-55\"]:\n  - textbox [value=\"value-55\"] [label=\"Field 55\"]\n- group [ref=e57] [name=\"field-56\"]:\n  - textbox [value=\"value-56\"] [label=\"Field 56\"]\n- group [ref=e58] [name=\"field-57\"]:\n  - textbox [value=\"value-57\"] [label=\"Field 57\"]\n- group [ref=e59] [name=\"field-58\"]:\n  - textbox [value=\"value-58\"] [label=\"Field 58\"]\n- group [ref=e60] [name=\"field-59\"]:\n  - textbox [value=\"value-59\"] [label=\"Field 59\"]"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "replacements": {},
+    "manifest": []
+  }
+]

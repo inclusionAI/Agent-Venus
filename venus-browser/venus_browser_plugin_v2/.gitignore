@@ -1,0 +1,16 @@
+.runtime/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+
+# Per-machine model defaults (contains credentials)
+/config/model-defaults.local.json
+
+.build/
+
+# Release output and local service build metadata
+dist/
+*.egg-info/
+local-mcp/build/

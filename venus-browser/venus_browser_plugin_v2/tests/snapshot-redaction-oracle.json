@@ -1,0 +1,30 @@
+[
+  {
+    "input": "password=\"hello\" api_key:abc123",
+    "output": "password=\"[REDACTED]\" api_key:[REDACTED]"
+  },
+  {
+    "input": "Authorization: Bearer abcdefghijklmnop",
+    "output": "Authorization: [REDACTED]"
+  },
+  {
+    "input": "Cookie: session=abc; csrf=def",
+    "output": "Cookie: [REDACTED]"
+  },
+  {
+    "input": "https://username:password@site.test/path",
+    "output": "https://[REDACTED]@site.test/path"
+  },
+  {
+    "input": "[REDACTED] token=abcdef",
+    "output": "[REDACTED] token=[REDACTED]"
+  },
+  {
+    "input": "sk-abcdefghijklmnop",
+    "output": "[REDACTED]"
+  },
+  {
+    "input": "normal [value=\"abc\"]",
+    "output": "normal [value=\"abc\"]"
+  }
+]

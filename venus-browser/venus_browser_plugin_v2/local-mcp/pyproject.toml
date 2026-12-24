@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = {file = "LICENSE"}
+name = "venus-local-mcp"
+version = "0.1.0"
+description = "Local command and Python Playwright tools for Venus Chrome extension"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets==15.0.1",
+    "playwright==1.56.0",
+    "python-docx==1.2.0",
+    "python-pptx==1.0.2",
+    "openpyxl==3.1.5",
+]
+
+[project.scripts]
+venus-mcp = "venus_mcp.server:main"
+venus-mcp-service = "venus_mcp.background:main"
+
+[tool.setuptools.packages.find]
+include = ["venus_mcp*"]

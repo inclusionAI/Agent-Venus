@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "role": "main",
+      "ref": "e1",
+      "children": [
+        {
+          "role": "group",
+          "ref": "e2",
+          "children": [
+            {
+              "role": "iframe",
+              "ref": "e3",
+              "locator": {
+                "tag": "iframe",
+                "id": "child"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "role": "row",
+          "font_weight": "bold",
+          "children": [
+            {
+              "role": "cell",
+              "font_weight": "normal",
+              "name": "Amount",
+              "locator": {
+                "text": "Amount"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": {
+    "e3": {
+      "index": 1,
+      "heading": "### Frame 1 [parent_frame_id=0]",
+      "nodes": [
+        {
+          "role": "button",
+          "name": "Inside frame",
+          "locator": {
+            "text": "Inside frame"
+          },
+          "children": []
+        }
+      ]
+    }
+  },
+  "depth": 2,
+  "expected": "- main [ref=e1]:\n  - group [ref=e2]:\n    - iframe [ref=e3] [tag=\"iframe\"] [id=\"child\"] [frame_id=1]:\n      ### Frame 1 [parent_frame_id=0]\n      - button [text=\"Inside frame\"]\n  - row [font-weight=\"bold\"] [collapsed; use find_pattern to search descendants]"
+}

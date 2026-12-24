@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "role": "main",
+      "ref": "e1",
+      "name": "Root",
+      "locator": {
+        "tag": "main",
+        "aria-label": "Root"
+      },
+      "children": [
+        {
+          "role": "form",
+          "ref": "e2",
+          "name": "订单",
+          "states": [],
+          "locator": {
+            "tag": "form",
+            "aria-label": "订单"
+          },
+          "children": [
+            {
+              "role": "table",
+              "ref": "e3",
+              "name": "Rows",
+              "locator": {
+                "tag": "table"
+              },
+              "children": [
+                {
+                  "role": "rowgroup",
+                  "ref": "e4",
+                  "locator": {
+                    "tag": "tbody"
+                  },
+                  "children": [
+                    {
+                      "role": "row",
+                      "ref": "e5",
+                      "locator": {
+                        "tag": "tr"
+                      },
+                      "children": [
+                        {
+                          "role": "cell",
+                          "ref": "e6",
+                          "name": "Deep",
+                          "locator": {
+                            "tag": "td",
+                            "text": "Deep"
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "textbox",
+              "ref": "e7",
+              "states": [
+                "required",
+                "invalid"
+              ],
+              "value": "a\"b\nc",
+              "locator": {
+                "tag": "input",
+                "label": [
+                  "First",
+                  "Second"
+                ],
+                "name": "machine_name",
+                "aria-labelledby": "hidden-label"
+              },
+              "name": "Derived label",
+              "children": []
+            },
+            {
+              "role": "text",
+              "name": "Hello 🌙",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "default": "- main [ref=e1] [tag=\"main\"] [aria-label=\"Root\"]:\n  - form [ref=e2] [tag=\"form\"] [aria-label=\"订单\"]:\n    - table [ref=e3] [tag=\"table\"] [derived-name=\"Rows\"]:\n      - rowgroup [ref=e4] [tag=\"tbody\"] [collapsed; use snapshot(ref=\"e4\") to expand or find_pattern to search descendants]\n    - textbox [required] [invalid] [value=\"a\\\"b\\nc\"] [tag=\"input\"] [label=[\"First\", \"Second\"]] [name=\"machine_name\"] [aria-labelledby=\"hidden-label\"] [derived-name=\"Derived label\"]\n    - text \"Hello 🌙\"",
+  "full": "- main [ref=e1] [tag=\"main\"] [aria-label=\"Root\"]:\n  - form [ref=e2] [tag=\"form\"] [aria-label=\"订单\"]:\n    - table [ref=e3] [tag=\"table\"] [derived-name=\"Rows\"]:\n      - rowgroup [ref=e4] [tag=\"tbody\"]:\n        - row [tag=\"tr\"]:\n          - cell [tag=\"td\"] [text=\"Deep\"]\n    - textbox [required] [invalid] [value=\"a\\\"b\\nc\"] [tag=\"input\"] [label=[\"First\", \"Second\"]] [name=\"machine_name\"] [aria-labelledby=\"hidden-label\"] [derived-name=\"Derived label\"]\n    - text \"Hello 🌙\""
+}

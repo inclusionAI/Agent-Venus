@@ -1,0 +1,18 @@
+{
+  "action_space": "venus_action",
+  "observation_type": "screenshot",
+  "sleep_after_execution": 5.0,
+  "max_steps": 100,
+  "max_trajectory_length": 100,
+  "history_n": 10,
+  "prompt_mode": "desktop_cua_v2_explicit_screenshot_toolcall",
+  "temperature": 0.0,
+  "top_p": 0.7,
+  "max_tokens": 16384,
+  "enable_thinking": true,
+  "reasoning_effort": null,
+  "enable_streaming": true,
+  "request_timeout": 600.0,
+  "screen_width": 1920,
+  "screen_height": 1080
+}
