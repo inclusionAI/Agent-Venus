@@ -17,10 +17,10 @@
 
   window.VenusRelease = {
     links: {
-      arxiv: '',
+      arxiv: 'https://arxiv.org/pdf/2612.39625',
       hf125BA6B: 'https://huggingface.co/inclusionAI/Agent-Venus-125BA6B',
       hf35BA3B: 'https://huggingface.co/inclusionAI/Agent-Venus-35BA3B',
-      github: ''
+      github: 'https://github.com/inclusionAI/Agent-Venus'
     },
     models,
     scores: {

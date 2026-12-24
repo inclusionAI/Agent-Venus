@@ -6,6 +6,25 @@
 .model-host span { font-size: 16px; line-height: 1 }
 .model-links a { gap: 5px; padding: 4px 9px; border-radius: 5px; color: var(--teal); font-weight: 560; line-height: 1.4 }
 .model-links a:is(:hover,:focus-visible) { background: white; box-shadow: 0 1px 3px #143a541a }
+/* Two primary actions above the homepage release links. */
+.homepage-entries .actions { gap: 10px; margin-top: 22px }
+.homepage-entries .button { min-height: 40px; padding-inline: 15px; border-radius: 7px; box-shadow: none; font-size: 14px }
+.homepage-entries .button .icon { width: 16px; height: 16px }
+.homepage-entries .release-resources, .homepage-entries .project-links, .homepage-entries .model-links { display: flex; align-items: center; flex-wrap: wrap }
+.homepage-entries .release-resources { gap: 6px 16px; margin-top: 12px; font-size: 13px }
+.homepage-entries .project-links, .homepage-entries .model-links { gap: 12px; margin: 0 }
+.homepage-entries .project-links { border-right: 1px solid var(--line); padding-right: 16px }
+.homepage-entries .model-links { background: transparent; border: 0; padding: 0 }
+.homepage-entries .model-links span { color: var(--muted) }
+.homepage-entries .release-resources a { font: 550 13px/1.6 var(--sans); padding: 2px 0 }
+.homepage-entries .model-links a + a { border-left: 1px solid var(--line); padding-left: 12px }
+.homepage-entries .release-resources a:hover { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 760px) {
+  .homepage-entries .release-resources { justify-content: center }
+}
+@media (max-width: 410px) {
+  .homepage-entries .project-links { border: 0; padding-right: 0 }
+}
 #results { background: #f5f9fc; border-top: 1px solid #d6e4ec; padding: clamp(50px,4.6vw,70px) 0; scroll-margin-top: -35px; --rule: #d6e3ec }
 #results h2 { font-size: clamp(34px,3vw,44px) }
 #results .overline { color: var(--blue); font-size: 12px; margin-bottom: 11px }
