@@ -23,12 +23,18 @@
 <p align="center">
   <a href="#models">模型系列</a>　·
   <a href="#quick-start">快速部署</a>　·
+  <a href="#computer-use">CUA Skill</a>　·
+  <a href="#inference">推理配置</a>　·
   <a href="#safety">执行安全</a>　·
   <a href="#training">训练方法</a>　·
   <a href="#evaluation">评测结果</a>　·
   <a href="#reproduction">评测复现</a>　·
   <a href="#citation">论文引用</a>
 </p>
+
+## 📣 更新
+
+### 2026-12-25 · [Agent-Venus CUA Skill](#computer-use) 支持桌面工具自检与 macOS 点击示例
 
 ## 🌟 认识 Agent-Venus
 
@@ -53,11 +59,26 @@
 <a id="quick-start"></a>
 ## 🚀 快速部署
 
+<a id="computer-use"></a>
+### 用 Agent-Venus 操作电脑？
+
+Agent-Venus 使用 **19 个原生桌面工具**。沿用基座模型默认的 GUI 动作空间可能影响表现。保留下方对应模型的 vLLM 解析器，并在每次请求中传入 Agent-Venus 的工具定义。
+
+👉 [打开 Agent-Venus CUA Skill](skills/agent-venus-cua/SKILL.md) · [macOS 操作映射](skills/agent-venus-cua/references/macos.md) · [macOS 点击示例](skills/agent-venus-cua/references/macos.md#click-demo)
+
+在仓库根目录打开 Claude Code 或 Codex，直接发送以下指令。
+
+> 请阅读 `skills/agent-venus-cua/SKILL.md`，帮我部署 Agent-Venus 并适配 macOS。先运行离线自检，再用我授权的服务验证合成图上的 Click 调用。不要截取或操作真实桌面。
+
+也可在仓库根目录运行 `python3 skills/agent-venus-cua/scripts/check.py`。离线自检仅需 Python 3.9+，检查工具名称和坐标映射，不调用模型。运行 `python3 skills/agent-venus-cua/scripts/macos_click.py` 可离线预览一次点击和下一轮模型请求。
+
+### 使用 vLLM 部署模型
+
 选择下方一条命令启动本地 vLLM 服务。两组示例均使用 BF16 权重和 256K 上下文，分别假设 35B 使用 1 张 GPU、125B 使用 4 张 GPU。请根据显存和主机内存调整并行度及上下文长度。
 
 安装 vLLM 时请参考对应基座的部署指南 [Qwen4-35B-A3B](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B) 和 [Qwen3.8-Flash-Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)。以下命令基于配置核对，尚未在 GPU 上验证端到端推理。
 
-### Agent-Venus-35BA3B
+#### Agent-Venus-35BA3B
 
 `--trust-remote-code` 允许执行模型仓库中的 Python 代码，运行前请先审查该代码。
 
@@ -73,7 +94,7 @@ vllm serve inclusionAI/Agent-Venus-35BA3B \
     --reasoning-parser qwen4
 ```
 
-### Agent-Venus-125BA6B
+#### Agent-Venus-125BA6B
 
 ```bash
 vllm serve inclusionAI/Agent-Venus-125BA6B \
@@ -91,6 +112,37 @@ vllm serve inclusionAI/Agent-Venus-125BA6B \
 
 ```bash
 curl -fsS http://127.0.0.1:8000/v1/models
+```
+
+<a id="inference"></a>
+### 推荐推理配置
+
+**采样参数**
+
+两个模型均推荐使用以下采样参数。
+
+- `temperature=1.0`、`top_p=0.95`、`top_k=20`
+
+**思考强度**
+
+两个模型默认使用 `xhigh`。如需缩短推理过程，可按下表选择对应档位。
+
+| 模型 | 默认档位 | 较短推理 |
+| --- | --- | --- |
+| Agent-Venus-35BA3B | `xhigh` | `low` |
+| Agent-Venus-125BA6B | `xhigh` | `medium` |
+
+以下示例请求本地 35B 服务。使用 125B 时，将 `model` 改为 `inclusionAI/Agent-Venus-125BA6B`。
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "inclusionAI/Agent-Venus-35BA3B",
+    "messages": [{"role": "user", "content": "如何检查电子表格中是否存在重复发票？"}],
+    "temperature": 1.0,
+    "chat_template_kwargs": {"reasoning_effort": "xhigh"}
+  }'
 ```
 
 <a id="safety"></a>

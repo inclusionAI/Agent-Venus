@@ -2,6 +2,8 @@
 
 [System prompt](system.txt) · [19 tool definitions](tools.json) · [Run settings](settings.json) · [Benchmark index](../README.md)
 
+[Agent-Venus CUA Skill](../../skills/agent-venus-cua/SKILL.md) · [macOS action mapping](../../skills/agent-venus-cua/references/macos.md)
+
 <details>
 <summary>First-turn request example · 首轮请求示例</summary>
 

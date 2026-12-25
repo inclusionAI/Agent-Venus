@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent-Venus CUA"
+  short_description: "Serve Agent-Venus and check its desktop tool calls"
+  default_prompt: "Use $agent-venus-cua to check my Agent-Venus desktop setup with a synthetic image and no desktop actions."

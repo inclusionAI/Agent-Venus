@@ -23,12 +23,18 @@
 <p align="center">
   <a href="#models">Models</a>　·
   <a href="#quick-start">Quick Start</a>　·
+  <a href="#computer-use">CUA Skill</a>　·
+  <a href="#inference">Inference</a>　·
   <a href="#safety">Safety</a>　·
   <a href="#training">Training</a>　·
   <a href="#evaluation">Evaluation</a>　·
   <a href="#reproduction">Reproduction</a>　·
   <a href="#citation">Citation</a>
 </p>
+
+## 📣 News
+
+### 2026-12-25 · [Agent-Venus CUA Skill](#computer-use) adds desktop tool checks and a macOS click demo
 
 ## 🌟 Meet Agent-Venus
 
@@ -53,11 +59,26 @@ The figure shows eight capability benchmarks. Behavioral safety is the unweighte
 <a id="quick-start"></a>
 ## 🚀 Quick Start
 
+<a id="computer-use"></a>
+### Using Agent-Venus for computer use?
+
+Agent-Venus uses **19 native desktop tools**. The backbone model’s default GUI action space may degrade performance. Keep the vLLM parser for your model below and pass the Agent-Venus tool definitions with each request.
+
+👉 [Get started with the Agent-Venus CUA Skill](skills/agent-venus-cua/SKILL.md) · [macOS action mapping](skills/agent-venus-cua/references/macos.md) · [macOS click demo](skills/agent-venus-cua/references/macos.md#click-demo)
+
+Open Claude Code or Codex at the repository root and ask it to do the following.
+
+> Read `skills/agent-venus-cua/SKILL.md`. Help me deploy Agent-Venus and adapt it to macOS. Run the offline check first, then use my authorized endpoint to verify a Click on the synthetic image. Do not capture or control my desktop.
+
+You can also run `python3 skills/agent-venus-cua/scripts/check.py` from the repository root with Python 3.9+. The offline check validates tool names and coordinate mapping without calling a model. For a two-turn example, run `python3 skills/agent-venus-cua/scripts/macos_click.py`. It previews a click and the next model request offline.
+
+### Serve a model with vLLM
+
 Run one of the commands below to serve a model locally with vLLM. Both examples assume BF16 weights and a 256K context window, with one GPU for 35B or four for 125B. Adjust parallelism and context length to fit your GPU and host memory.
 
 For vLLM installation and hardware guidance, see the serving recipes for [Qwen4-35B-A3B](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B) and [Qwen3.8-Flash-Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next). These examples are based on configuration checks. End-to-end GPU inference has not been verified.
 
-### Agent-Venus-35BA3B
+#### Agent-Venus-35BA3B
 
 Review the model repository’s Python code before enabling `--trust-remote-code`, which allows that code to run locally.
 
@@ -73,7 +94,7 @@ vllm serve inclusionAI/Agent-Venus-35BA3B \
     --reasoning-parser qwen4
 ```
 
-### Agent-Venus-125BA6B
+#### Agent-Venus-125BA6B
 
 ```bash
 vllm serve inclusionAI/Agent-Venus-125BA6B \
@@ -91,6 +112,37 @@ Once the server starts, check the loaded model from a second terminal. Use the f
 
 ```bash
 curl -fsS http://127.0.0.1:8000/v1/models
+```
+
+<a id="inference"></a>
+### Recommended Inference Settings
+
+**Sampling Parameters**
+
+We recommend the following sampling parameters for both models.
+
+- `temperature=1.0`, `top_p=0.95`, `top_k=20`
+
+**Reasoning Effort**
+
+Both models default to `xhigh`. For shorter reasoning, use the setting listed for your model.
+
+| Model | Default | Shorter Reasoning |
+| --- | --- | --- |
+| Agent-Venus-35BA3B | `xhigh` | `low` |
+| Agent-Venus-125BA6B | `xhigh` | `medium` |
+
+The example below uses the 35B server. For 125B, change `model` to `inclusionAI/Agent-Venus-125BA6B`.
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "inclusionAI/Agent-Venus-35BA3B",
+    "messages": [{"role": "user", "content": "How would you check a spreadsheet for duplicate invoices?"}],
+    "temperature": 1.0,
+    "chat_template_kwargs": {"reasoning_effort": "xhigh"}
+  }'
 ```
 
 <a id="safety"></a>
