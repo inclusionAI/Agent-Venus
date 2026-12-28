@@ -34,7 +34,8 @@
 
 ## 📣 更新
 
-### 2026-12-25 · [Agent-Venus CUA Skill](#computer-use) 支持桌面工具自检与 macOS 点击示例
+- **2026-12-28** · Agent-Venus-35BA3B 接入 [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live)，支持[边说边操作电脑](assets/llada-live-cua.mp4)。
+- **2026-12-25** · [CUA Skill](#computer-use) 新增桌面工具自检和 macOS 点击示例。
 
 ## 🌟 认识 Agent-Venus
 
@@ -71,6 +72,14 @@ Agent-Venus 使用 **19 个原生桌面工具**。沿用基座模型默认的 GU
 > 请阅读 `skills/agent-venus-cua/SKILL.md`，帮我部署 Agent-Venus 并适配 macOS。先运行离线自检，再用我授权的服务验证合成图上的 Click 调用。不要截取或操作真实桌面。
 
 也可在仓库根目录运行 `python3 skills/agent-venus-cua/scripts/check.py`。离线自检仅需 Python 3.9+，检查工具名称和坐标映射，不调用模型。运行 `python3 skills/agent-venus-cua/scripts/macos_click.py` 可离线预览一次点击和下一轮模型请求。
+
+### 用语音实时调整电脑操作
+
+[LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live) 负责全双工语音对话，**Agent-Venus-35BA3B** 负责操作电脑。两者异步运行，用户可以在智能体执行任务时随时补充或修改指令。例如，在英文填表演示中，用户先报出 80 公斤，随后改口说 85 公斤，智能体就按新数值更新体重栏。
+
+[![Excel 排班试算演示，点击查看完整视频](assets/llada-live-cua.jpg)](assets/llada-live-cua.mp4)
+
+[▶ 观看完整演示（04:32，双语字幕）](assets/llada-live-cua.mp4) · Excel 排班试算、英文语音填表、眼科预约挂号、复诊改期
 
 ### 使用 vLLM 部署模型
 

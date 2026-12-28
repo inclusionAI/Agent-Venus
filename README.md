@@ -34,7 +34,8 @@
 
 ## 📣 News
 
-### 2026-12-25 · [Agent-Venus CUA Skill](#computer-use) adds desktop tool checks and a macOS click demo
+- **2026-12-28** · Watch the [voice control demo](assets/llada-live-cua.mp4) with [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live) and Agent-Venus-35BA3B.
+- **2026-12-25** · The [CUA Skill](#computer-use) now includes desktop tool checks and a macOS click demo.
 
 ## 🌟 Meet Agent-Venus
 
@@ -71,6 +72,14 @@ Open Claude Code or Codex at the repository root and ask it to do the following.
 > Read `skills/agent-venus-cua/SKILL.md`. Help me deploy Agent-Venus and adapt it to macOS. Run the offline check first, then use my authorized endpoint to verify a Click on the synthetic image. Do not capture or control my desktop.
 
 You can also run `python3 skills/agent-venus-cua/scripts/check.py` from the repository root with Python 3.9+. The offline check validates tool names and coordinate mapping without calling a model. For a two-turn example, run `python3 skills/agent-venus-cua/scripts/macos_click.py`. It previews a click and the next model request offline.
+
+### Steer desktop tasks by voice
+
+We paired [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live) for full-duplex voice conversation with **Agent-Venus-35BA3B** for desktop control. The two run asynchronously, so you can add instructions or change your mind while the agent works. In the English form-filling demo, the speaker gives a weight of 80 kg, then corrects it to 85 kg. The agent updates the field as the task continues.
+
+[![Excel staffing simulation. Click to open the full demo](assets/llada-live-cua.jpg)](assets/llada-live-cua.mp4)
+
+[▶ Watch the full demo (04:32, English and Chinese subtitles)](assets/llada-live-cua.mp4) · Excel staffing simulation, form filling in English, booking an eye exam, and rescheduling a follow-up
 
 ### Serve a model with vLLM
 
