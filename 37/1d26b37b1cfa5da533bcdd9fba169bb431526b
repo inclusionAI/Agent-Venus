@@ -1,0 +1,283 @@
+venus-browser/venus_browser_plugin_v2/README.md
+  s_fe0a8d02c9ad3f::t_9255a278e779d1 7-18,28,30-34,36,44-47,71-72,136,138-140,142-146,158,173,175,194-197,219-222,225-227,231-233,245-246,262-277,282-288,293,300-302,305-307,338,347,355
+venus-browser/venus_browser_plugin_v2/README_EN.md
+  s_fe0a8d02c9ad3f::t_28997c8549e921 7-18,28,30,32-36,44-47,71-72,136,138-140,142-144,146,158,173,175,194-197,235-238,241,253-256,261-262,265-280,289-290,310-316,321,330-332,338-340,371,380,387
+venus-browser/venus_browser_plugin_v2/harness-sync.json
+  s_fe0a8d02c9ad3f::t_256e258000c703 2-3,5-28,30
+venus-browser/venus_browser_plugin_v2/install.ps1
+  s_fe0a8d02c9ad3f::t_7bf98812612e23 1,6-61,63-76,78-107,109,111-132,134-142,144-156,158-159,161-173,175-179,181-220,222-257,259-261,263,266,268,271-272,274-280
+venus-browser/venus_browser_plugin_v2/install.sh
+  s_fe0a8d02c9ad3f::t_a2b1eb5d4b0535 6-14,17-18,23,30,37-93,95-115,117-120,123-159,161-167,170-198,203-225,262-264
+venus-browser/venus_browser_plugin_v2/local-mcp/pyproject.toml
+  s_fe0a8d02c9ad3f::t_b2ab6fdaeb2d0a 16
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_document_tools.py
+  s_fe0a8d02c9ad3f::t_f10b4392aab2b4 1-65
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_file_review.py
+  s_fe0a8d02c9ad3f::t_31409e989bd183 1-219
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_harness.py
+  s_fe0a8d02c9ad3f::t_93da1755c9729b 1-174
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_installers.py
+  s_fe0a8d02c9ad3f::t_5384b1c36fb4fc 26,36,39-48,56-63,66-69,72,74-75,82-103,108-109,118,125-170,184-240,294-332
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_service.py
+  s_fe0a8d02c9ad3f::t_c4d21f4a378309 14,17-18,108-136
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_skill_conversation.py
+  s_fe0a8d02c9ad3f::t_00ef19b189a288 1-139
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_skill_language.py
+  s_fe0a8d02c9ad3f::t_8dc0c6b40a362c 1-69
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_skill_search.py
+  s_fe0a8d02c9ad3f::t_2f3a7409e967b6 1-56
+venus-browser/venus_browser_plugin_v2/local-mcp/tests/test_windows_installer.py
+  s_fe0a8d02c9ad3f::t_7273cb52316b36 1-142
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/context_budget.py
+  s_fe0a8d02c9ad3f::t_3536f1d5b3cb81 1-7
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/document_review.py
+  s_fe0a8d02c9ad3f::t_f43d1fff07eb3a 6,9,16-20,22-29,34,38-44,50,55,75,89,93,99,101-102,118-119,123-126,151
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/document_tools.py
+  s_fe0a8d02c9ad3f::t_226c03351f3adc 1-140
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/file_review.py
+  s_fe0a8d02c9ad3f::t_269572e6a0e1f3 1-302
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/memory_session.py
+  s_fe0a8d02c9ad3f::t_b623b844435932 1-121
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/plan_store.py
+  s_fe0a8d02c9ad3f::t_872d649aef9cae 1-325
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/playwright_code.py
+  s_fe0a8d02c9ad3f::t_6aab8826055d98 12,14,17-19,21-22,26-27,51,53-62,86-152,164-167,367-369,397,406-412,431-443,479-480,500-507,523-530,533-536,540,575-576,595-597,612-619,622-623,646-660,718,720-721,723,734,742-759,761-776,778-781,807-810,815-817,819,822-832,846
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/redaction.py
+  s_fe0a8d02c9ad3f::t_3f770c730d9f89 1-15
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/review_session.py
+  s_fe0a8d02c9ad3f::t_e6e495411381d0 1-54
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/server.py
+  s_fe0a8d02c9ad3f::t_d6a11d96001313 26-32,41-43,96,113-115,146-170,182,265-270,274-281,301-311,319-323,331,339,341-342,344,347,364,405-407
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/site_skills.py
+  s_fe0a8d02c9ad3f::t_b2951437fd1e1f 1-323
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_candidates.py
+  s_fe0a8d02c9ad3f::t_5d0da1469c3cab 1-82
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_evidence.py
+  s_fe0a8d02c9ad3f::t_c1f41eb81be6b3 1-41
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_learning.py
+  s_fe0a8d02c9ad3f::t_3432e13e1f4ec9 1-643
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_merging.py
+  s_fe0a8d02c9ad3f::t_25a0e18efd7356 1-154
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_search.py
+  s_fe0a8d02c9ad3f::t_3d1d8102ae7f4c 1-137
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_segments.py
+  s_fe0a8d02c9ad3f::t_9249646ad0f27e 1-232
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/skill_usage.py
+  s_fe0a8d02c9ad3f::t_40264f5d884bfd 1-54
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/url_cleaner.py
+  s_fe0a8d02c9ad3f::t_e4b63046305f5d 1-108
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/worker.py
+  s_fe0a8d02c9ad3f::t_5654700741887a 8-9,12,32-37,56,59,63
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/working_memory.py
+  s_fe0a8d02c9ad3f::t_5e7a71e3c42f0b 1-282
+venus-browser/venus_browser_plugin_v2/local-mcp/venus_mcp/workspace_files.py
+  s_fe0a8d02c9ad3f::t_38ad048ddb27f7 1-82
+venus-browser/venus_browser_plugin_v2/manifest.json
+  s_fe0a8d02c9ad3f::t_358f83023645ce 53-55,57
+venus-browser/venus_browser_plugin_v2/package-lock.json
+  s_fe0a8d02c9ad3f::t_00fbf2d5df455e 9
+venus-browser/venus_browser_plugin_v2/package.json
+  s_fe0a8d02c9ad3f::t_51722a57c14c60 12
+venus-browser/venus_browser_plugin_v2/prompts/unified_core_policy_1.txt
+  s_fe0a8d02c9ad3f::t_9f869968b7a683 13,15-18,24-25,27-30,35-39,48,50-54,57-61,68-80,82-84,86,90,92,98,104-108
+venus-browser/venus_browser_plugin_v2/prompts/working_memory_update.txt
+  s_fe0a8d02c9ad3f::t_2e59445b0603af 1-82
+venus-browser/venus_browser_plugin_v2/scripts/build-pptx-preview.py
+  s_fe0a8d02c9ad3f::t_26ab4683c1715e 1-37
+venus-browser/venus_browser_plugin_v2/scripts/package-release.py
+  s_fe0a8d02c9ad3f::t_557d1a61e54421 16,25
+venus-browser/venus_browser_plugin_v2/scripts/package-windows-offline.py
+  s_fe0a8d02c9ad3f::t_4b59417cd3563c 127-129
+venus-browser/venus_browser_plugin_v2/scripts/sync-prompts.py
+  s_fe0a8d02c9ad3f::t_91a739e7511016 8,15,46-51,53-68,72-80
+venus-browser/venus_browser_plugin_v2/sidepanel.html
+  s_fe0a8d02c9ad3f::t_dadc6a484a1ebb 65,69,87,91
+venus-browser/venus_browser_plugin_v2/sidepanel.js
+  s_fe0a8d02c9ad3f::t_777cbc11c9ef6a 4,14,128-129,353-354,434,462,492,538,547,551,590-602,646,657-658,664,669,685,903,917,1008-1013
+venus-browser/venus_browser_plugin_v2/src/agent-session.js
+  s_fe0a8d02c9ad3f::t_b6847dff984a53 8-31,131-134,156-157,163-164,174-177
+venus-browser/venus_browser_plugin_v2/src/artifact-cards.css
+  s_fe0a8d02c9ad3f::t_4ddb8a1fc4fd6d 1
+venus-browser/venus_browser_plugin_v2/src/artifact-cards.js
+  s_fe0a8d02c9ad3f::t_1a4dae016a3f00 12-15,18
+venus-browser/venus_browser_plugin_v2/src/artifact-presentation.js
+  s_fe0a8d02c9ad3f::t_43fde0ccfd839d 1,21-22
+venus-browser/venus_browser_plugin_v2/src/artifacts.js
+  s_fe0a8d02c9ad3f::t_8b4ca600f63f45 7-12,15-16
+venus-browser/venus_browser_plugin_v2/src/browser-executor.js
+  s_fe0a8d02c9ad3f::t_9eb9a3fe6646a7 1,5-13,25-26,29-33,56-61,74,142-187,295,301,328-329,335,346,356-365,371
+venus-browser/venus_browser_plugin_v2/src/context-compiler.js
+  s_fe0a8d02c9ad3f::t_e86ffe7b279380 2,6-10,33,35,41,60-61,69-70,90-91,93-101,103-116,118-139,141-152,154-157,159-160,162,167-178,183-185,187
+venus-browser/venus_browser_plugin_v2/src/context-messages.js
+  s_fe0a8d02c9ad3f::t_aa44508c4d771b 1-2,5,113,115,118
+venus-browser/venus_browser_plugin_v2/src/conversation-history.js
+  s_fe0a8d02c9ad3f::t_74dd33a2f5604c 1-57
+venus-browser/venus_browser_plugin_v2/src/editor-input.js
+  s_fe0a8d02c9ad3f::t_6245f3efa6197e 1-158
+venus-browser/venus_browser_plugin_v2/src/local-mcp.js
+  s_fe0a8d02c9ad3f::t_02a48f94404174 1-12,22,35,37,56,59-71,80,90,94-96,111,120
+venus-browser/venus_browser_plugin_v2/src/local-workspace.js
+  s_fe0a8d02c9ad3f::t_153194f73f4f5e 10-34
+venus-browser/venus_browser_plugin_v2/src/model-client.js
+  s_fe0a8d02c9ad3f::t_59d833e861815d 10-15,35,151,207-209
+venus-browser/venus_browser_plugin_v2/src/office-preview.js
+  s_fe0a8d02c9ad3f::t_924de8b5ae0eb6 1-54
+venus-browser/venus_browser_plugin_v2/src/office-preview/NOTICE.txt
+  s_fe0a8d02c9ad3f::t_2c91c6f5383423 1-10
+venus-browser/venus_browser_plugin_v2/src/office-preview/docx-preview.LICENSE.txt
+  s_fe0a8d02c9ad3f::t_ed45c1de45ee35 1-201
+venus-browser/venus_browser_plugin_v2/src/office-preview/docx-preview.min.js
+  s_fe0a8d02c9ad3f::t_3ffdea971382cd 1-7
+venus-browser/venus_browser_plugin_v2/src/office-preview/frame.html
+  s_fe0a8d02c9ad3f::t_84e89e325742a6 1-9
+venus-browser/venus_browser_plugin_v2/src/office-preview/frame.js
+  s_fe0a8d02c9ad3f::t_cef520d5effa5a 1-147
+venus-browser/venus_browser_plugin_v2/src/office-preview/pptx-browser.LICENSE.txt
+  s_fe0a8d02c9ad3f::t_9d04aa0f09fbd0 1-9
+venus-browser/venus_browser_plugin_v2/src/office-preview/pptx-browser.min.js
+  s_fe0a8d02c9ad3f::t_150ae3efeba90d 1
+venus-browser/venus_browser_plugin_v2/src/pdf-preview.js
+  s_fe0a8d02c9ad3f::t_2a690a1789efa4 1-132
+venus-browser/venus_browser_plugin_v2/src/pdfjs/LICENSE
+  s_fe0a8d02c9ad3f::t_23600da646dfdd 1-177
+venus-browser/venus_browser_plugin_v2/src/pdfjs/NOTICE.txt
+  s_fe0a8d02c9ad3f::t_f5b5b3c440352e 1-9
+venus-browser/venus_browser_plugin_v2/src/pdfjs/cmaps/CNS2-V.bcmap
+  s_fe0a8d02c9ad3f::t_2f1829f42d2156 1-3
+venus-browser/venus_browser_plugin_v2/src/pdfjs/cmaps/ETenms-B5-H.bcmap
+  s_fe0a8d02c9ad3f::t_d28820cb58e19e 1-3
+venus-browser/venus_browser_plugin_v2/src/pdfjs/cmaps/GB-H.bcmap
+  s_fe0a8d02c9ad3f::t_0745e7af43f5e0 1-4
+venus-browser/venus_browser_plugin_v2/src/pdfjs/cmaps/LICENSE
+  s_fe0a8d02c9ad3f::t_591f8142dd18fb 1-36
+venus-browser/venus_browser_plugin_v2/src/pdfjs/pdf.min.mjs
+  s_fe0a8d02c9ad3f::t_6ab50c024d171a 1-27
+venus-browser/venus_browser_plugin_v2/src/pdfjs/pdf.worker.min.mjs
+  s_fe0a8d02c9ad3f::t_948ccaa366d83b 1-27
+venus-browser/venus_browser_plugin_v2/src/pdfjs/standard_fonts/LICENSE_FOXIT
+  s_fe0a8d02c9ad3f::t_24ff0367019ff1 1-27
+venus-browser/venus_browser_plugin_v2/src/pdfjs/standard_fonts/LICENSE_LIBERATION
+  s_fe0a8d02c9ad3f::t_9b8b836e744eb4 1-363
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/LICENSE_JBIG2
+  s_fe0a8d02c9ad3f::t_f85bab45525017 1-196
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/LICENSE_OPENJPEG
+  s_fe0a8d02c9ad3f::t_060c9cce717145 1-39
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/LICENSE_PDFJS_JBIG2
+  s_fe0a8d02c9ad3f::t_ec71ccfdab75b1 1-13
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG
+  s_fe0a8d02c9ad3f::t_df57a6f39a8a88 1-22
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/jbig2_nowasm_fallback.js
+  s_fe0a8d02c9ad3f::t_33752cda2f5c38 1-2
+venus-browser/venus_browser_plugin_v2/src/pdfjs/wasm/openjpeg_nowasm_fallback.js
+  s_fe0a8d02c9ad3f::t_fb465d0b37005f 1-2
+venus-browser/venus_browser_plugin_v2/src/plan-store.js
+  s_fe0a8d02c9ad3f::t_5b04b3009275d6 16-19,22,25,38,57,59-60,71,74-75,88,95,97,114
+venus-browser/venus_browser_plugin_v2/src/prompt-templates.js
+  s_fe0a8d02c9ad3f::t_cabd21c5bc885e 2,4-5
+venus-browser/venus_browser_plugin_v2/src/prompts.js
+  s_fe0a8d02c9ad3f::t_a325bb7c943f4c 7
+venus-browser/venus_browser_plugin_v2/src/runtime-client.js
+  s_fe0a8d02c9ad3f::t_de93ed333d886b 8,10-13,19-102,174-175,177-178,180-187,190,194-201,217-221,235-241,246-247,249-253,264,283-286,294,296,298-301,303-318,321-324,327-328,346-359,361-362,364,371-372,374-378,389-390,392,411,416
+venus-browser/venus_browser_plugin_v2/src/settings.js
+  s_fe0a8d02c9ad3f::t_16366b17227d2c 3-4,26-28,31,36,39,41,45,47,56-57
+venus-browser/venus_browser_plugin_v2/src/skill-review.css
+  s_fe0a8d02c9ad3f::t_9c500f28e9285a 1-25
+venus-browser/venus_browser_plugin_v2/src/skill-review.js
+  s_fe0a8d02c9ad3f::t_47b9b9a2c48555 1-174
+venus-browser/venus_browser_plugin_v2/src/snapshot.js
+  s_fe0a8d02c9ad3f::t_51bef44ca5150d 2-4,6-9,27,51-52,65,94,100-140,143-167,225-230,277-288,290-297,302-305,315-318,322,343-347
+venus-browser/venus_browser_plugin_v2/src/tool-definitions.js
+  s_fe0a8d02c9ad3f::t_cb591fd8d33b73 7,35,63,91,124-125,150-158,174,224,244,273,287,308,322,344,358,396,420-421,434-435,455,487,508,528-529,535-546,549,559,580-581,587-603,606-622,632,642-694,699-700,708-715,735-742,763-764,770,789-796,853-860,901-904,908-909,920-927,949,969
+venus-browser/venus_browser_plugin_v2/src/working-memory.js
+  s_fe0a8d02c9ad3f::t_d8146e45b20a3d 1-62
+venus-browser/venus_browser_plugin_v2/tests/agent-session.test.mjs
+  s_fe0a8d02c9ad3f::t_d6b2985a8c49a9 3,39-56,96-120
+venus-browser/venus_browser_plugin_v2/tests/artifact-presentation.test.mjs
+  s_fe0a8d02c9ad3f::t_e7090f02007624 4,6-7,12,22-23,36,47,55,58-68
+venus-browser/venus_browser_plugin_v2/tests/artifact_cards_integration.py
+  s_fe0a8d02c9ad3f::t_c76a81434dd68f 25,28-29,31,33,35-36,54,83-84,88-91,93,95,104-105,108,114,122,130,137-142,144-146,149,157,159,161
+venus-browser/venus_browser_plugin_v2/tests/artifacts.test.mjs
+  s_fe0a8d02c9ad3f::t_a7ff6db727002a 8-9,12-13,20-21,23
+venus-browser/venus_browser_plugin_v2/tests/background_browser_integration.py
+  s_fe0a8d02c9ad3f::t_48f472683b0adb 43
+venus-browser/venus_browser_plugin_v2/tests/context-budget.test.mjs
+  s_fe0a8d02c9ad3f::t_322028de51695d 3,7,10-20,23,53-166
+venus-browser/venus_browser_plugin_v2/tests/context_parity.py
+  s_fe0a8d02c9ad3f::t_4267d2229b23e2 12,23-24,33-35,37-38,41,56,60,73,83,102,105-113,115,171-172
+venus-browser/venus_browser_plugin_v2/tests/conversation-history.test.mjs
+  s_fe0a8d02c9ad3f::t_cae9d3822f422f 1-79
+venus-browser/venus_browser_plugin_v2/tests/debugger_cancel_integration.py
+  s_fe0a8d02c9ad3f::t_78418615892714 54
+venus-browser/venus_browser_plugin_v2/tests/dev-harness.test.mjs
+  s_fe0a8d02c9ad3f::t_a340f576975553 1-122
+venus-browser/venus_browser_plugin_v2/tests/gui-type.test.mjs
+  s_fe0a8d02c9ad3f::t_5fbee13fa397d4 1-160
+venus-browser/venus_browser_plugin_v2/tests/harness.test.mjs
+  s_fe0a8d02c9ad3f::t_c81f8cfab8410c 19
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/README.txt
+  s_fe0a8d02c9ad3f::t_55989f924476fc 1-2
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/batch_observation_integration.py
+  s_fe0a8d02c9ad3f::t_8fb83b27f7671c 1-55
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/crx_integration.py
+  s_fe0a8d02c9ad3f::t_7d03440bc6d684 1-107
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/downloads_integration.py
+  s_fe0a8d02c9ad3f::t_2058f6d7465969 1-119
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/integration.py
+  s_fe0a8d02c9ad3f::t_470303aace35ed 1-196
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/office_integration.py
+  s_fe0a8d02c9ad3f::t_b14a46309cc499 1-217
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/raw_coordinates_integration.py
+  s_fe0a8d02c9ad3f::t_bebdb65f16b0f3 1-33
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/screenshot_recovery_integration.py
+  s_fe0a8d02c9ad3f::t_178510aec840a4 1-52
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/scroll_integration.py
+  s_fe0a8d02c9ad3f::t_bea24a88877543 1-63
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/snapshot_parity.py
+  s_fe0a8d02c9ad3f::t_c2552160e142d8 1-124
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/trajectory_integration.py
+  s_fe0a8d02c9ad3f::t_df1e09f13e743b 1-76
+venus-browser/venus_browser_plugin_v2/tests/legacy-v2/workspace_integration.py
+  s_fe0a8d02c9ad3f::t_c0f58c266c4733 1-121
+venus-browser/venus_browser_plugin_v2/tests/local-heartbeat.test.mjs
+  s_fe0a8d02c9ad3f::t_a013dddafb0ab5 1-73
+venus-browser/venus_browser_plugin_v2/tests/local_mcp_integration.py
+  s_fe0a8d02c9ad3f::t_b983fcc6321a79 11-12,18,20-60,62-64,76,80,113-117,131-132,144,148-156,164-165,167-189,191-228
+venus-browser/venus_browser_plugin_v2/tests/model-client.test.mjs
+  s_fe0a8d02c9ad3f::t_43f3c4df8e7667 5,18-32,53
+venus-browser/venus_browser_plugin_v2/tests/office-review.test.mjs
+  s_fe0a8d02c9ad3f::t_407cb1912714e9 40,45-46
+venus-browser/venus_browser_plugin_v2/tests/office_preview_integration.py
+  s_fe0a8d02c9ad3f::t_5c86a2eba20bc4 1-210
+venus-browser/venus_browser_plugin_v2/tests/prompts.test.mjs
+  s_fe0a8d02c9ad3f::t_60c5637cbdc7c3 17,22
+venus-browser/venus_browser_plugin_v2/tests/raw-coordinates.test.mjs
+  s_fe0a8d02c9ad3f::t_2c7c95d78ecc04 18-20,24-88
+venus-browser/venus_browser_plugin_v2/tests/runtime-fallback.test.mjs
+  s_fe0a8d02c9ad3f::t_745928fecfe4ca 4,7,17-18,22-23,32-39,52-53,58-62,73-74,77-118,122,129,147,211,285,288,333-355,405-406,413-457,459-463,478,496,498,501-601
+venus-browser/venus_browser_plugin_v2/tests/snapshot-execution.test.mjs
+  s_fe0a8d02c9ad3f::t_e44439e16bdab1 9,22-23,29-101,157-197
+venus-browser/venus_browser_plugin_v2/tests/snapshot.test.mjs
+  s_fe0a8d02c9ad3f::t_c279e3b44a76b5 10,13,31-32,51
+venus-browser/venus_browser_plugin_v2/tests/snapshot_parity.py
+  s_fe0a8d02c9ad3f::t_e0e13783c1d83e 13,39,51-52,56-57,75,111,114,131-132,134,163-167
+venus-browser/venus_browser_plugin_v2/tests/token_settlement_integration.py
+  s_fe0a8d02c9ad3f::t_6abec899accb49 19-25,38,55,90-93,100-101,103,113,123-127
+venus-browser/venus_browser_plugin_v2/tests/trajectory-settings.test.mjs
+  s_fe0a8d02c9ad3f::t_28d55fbe71f6d8 31-50,69-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "371d26b37b1cfa5da533bcdd9fba169bb431526b",
+  "prompts": {},
+  "sessions": {
+    "s_fe0a8d02c9ad3f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb4-d80b-70e0-93ff-570f2f4068d3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "耘筑 <zyz533658@antgroup.com>"
+    }
+  }
+}
