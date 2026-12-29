@@ -5,13 +5,14 @@ Without --source, compile the checked-in templates. --check detects stale output
 import argparse
 import hashlib
 import json
-import runpy
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {
     'CORE_POLICY': 'unified_core_policy_1.txt',
     'NATIVE_PROTOCOL': 'unified_protocol_tools.txt',
+    'MEMORY_UPDATE': 'working_memory_update.txt',
 }
 
 
@@ -42,18 +43,41 @@ def main():
         # The default native agent advertises normalized 0..999 coordinates.
         # Dimensions are used only by the upstream pixel-mode schema.
         definitions = args.source.parent/'browser_venus'/'tool_definitions.py'
-        builder = runpy.run_path(str(definitions))['build_native_tools']
+        sys.path.insert(0, str(args.source.resolve().parent))
+        from browser_venus.tool_definitions import build_native_tools as builder
+        from browser_venus.snapshot import SNAPSHOT_SCRIPT
+        (ROOT/'src/snapshot-script.js').write_text(
+            '// Synced from browser_venus/snapshot.py; see harness-sync.json.\n'
+            'export const SNAPSHOT_SCRIPT = ' + SNAPSHOT_SCRIPT.strip() + ';\n')
         tools = builder(coordinate_mode='normalized', coordinate_norm=999,
-                        screenshot_width=1280, screenshot_height=720)
+                        screenshot_width=1280, screenshot_height=720, fork_max_branches=0)
+        # The extension requests strict tool calling independently of the harness default.
+        for tool in tools:
+            tool['function']['strict'] = True
+            if tool['function']['name'] == 'browser_code':
+                code = tool['function']['parameters']['properties']['code']
+                code['description'] = code['description'].replace(
+                    'Whole snippet timeout: 60 seconds', 'Whole snippet timeout: 6 seconds')
+            if tool['function']['name'] == 'review_file':
+                tool['function']['description'] = tool['function']['description'].replace(
+                    'PDF defaults to layout text with OCR fallback.',
+                    'PDF defaults to extracted text. Read attached page images directly when a page has no readable text layer.')
+            if tool['function']['name'] == 'snapshot':
+                tool['function']['description'] = tool['function']['description'].replace(
+                    'A missing ref returns a fresh full-page snapshot with a fallback notice.',
+                    'A missing ref is treated as snapshot().')
         (ROOT/'src/tool-definitions.js').write_text(
             'export const TOOL_DEFINITIONS = '+json.dumps(tools, ensure_ascii=False, indent=2)+';\n')
         manifest_path = ROOT/'harness-sync.json'
-        manifest = json.loads(manifest_path.read_text())
-        manifest['files']['tool_definitions.py'] = hashlib.sha256(definitions.read_bytes()).hexdigest()
-        for name in FILES.values():
-            manifest['files']['../prompts/'+name] = hashlib.sha256((args.source/name).read_bytes()).hexdigest()
-        units = args.source.parent/'browser_venus'/'prompt_units.py'
-        manifest['files']['prompt_units.py'] = hashlib.sha256(units.read_bytes()).hexdigest()
+        manifest = {'source': 'browser-use/browser_venus_dev/browser_venus', 'fork_enabled': False,
+                    'files': {}}
+        sources = ['agent', 'snapshot', 'playwright_code', 'context_compiler', 'context_budget',
+                   'tool_definitions', 'unified_tools', 'prompt_units', 'midtrain_messages',
+                   'working_memory', 'memory_updater', 'workspace_files', 'plan_store',
+                   'file_review', 'document_review', 'site_skills', 'skill_search', 'skill_candidates',
+                   'skill_learning', 'skill_merging', 'skill_segments', 'skill_evidence', 'skill_usage']
+        for name in [s+'.py' for s in sources]+['../prompts/'+n for n in FILES.values()]:
+            manifest['files'][name] = hashlib.sha256((definitions.parent/name).read_bytes()).hexdigest()
         manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
     expected = render()
     target = ROOT/'src'/'prompt-templates.js'

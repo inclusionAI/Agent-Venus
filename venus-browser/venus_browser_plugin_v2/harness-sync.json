@@ -1,21 +1,32 @@
 {
-  "source": "browser-use/browser_venus/browser_venus",
+  "source": "browser-use/browser_venus_dev/browser_venus",
+  "fork_enabled": false,
   "files": {
-    "snapshot.py": "3b6ed6ee08e7532d61546fea83adae1f409dbc32fa28a624b561d491289d5ee9",
-    "playwright_code.py": "33a7929a45d04a5984f0975ec34932ea8818eae3bf02520dd4a81f9862a5ce93",
-    "context_compiler.py": "5659e47139433862377c00e497923b725c88a6e9a1d0676c7cc2734c81c95fc8",
-    "context_budget.py": "d313e29942f1b762603130a60ae7bdff15ff5b5a29687adc2574261c1731a6a8",
-    "tool_definitions.py": "065d3ff635cfef4d01f728196061148c576d265f195b1750f312a4ca214dd471",
-    "unified_tools.py": "e3dab11cfdf459f65cf1826155eb239d928f975be515431c74593317dcd444ea",
-    "dialogs.py": "2d6a7dfccf517526684b613bda7f7a7a4d4b0c92ba5ec84ce0fc82a8d0e9b15e",
-    "../prompts/unified_core_policy_1.txt": "00e57ab6db4d331876d9e379694c4a06a799d77c52f280788c814a02a39853e8",
+    "agent.py": "c2d4c4d47d156d343908ae085ec645fd6688381dd1ea1613f496cefa1a0fa9b6",
+    "snapshot.py": "b869e0553ac53fb1d13eee2290fd495430b566c8bcef11f4ece11e755a15fcfd",
+    "playwright_code.py": "0e7024bac6a5f054815a1c86d60b8193ff43c8794f8e577484b1361edd4fb8e9",
+    "context_compiler.py": "5be0675d9dd0c9673dd297719e98e2b0a71cd01027b5342028d3225d1e2db96d",
+    "context_budget.py": "30a2878b630fd10fc31e792184982c96883f000e2f86700d6cda119a9c200a0e",
+    "tool_definitions.py": "36686652ddb2ba535513cb6abc892e71617ac227e4d42b5c84ec0fe05def61d7",
+    "unified_tools.py": "8e5fae26ea3a161f177fc735d870cce93a2ab3e3a8a8ee9e16c2cfa9c3ceb5d6",
+    "prompt_units.py": "6b34e439d87ac68709ce29f0f7941794d7903989bce47691ba49cac5de982122",
+    "midtrain_messages.py": "e7626993cdf55be09b21e2e1240710cc14b9678f8bd909058e63ad6e5baca267",
+    "working_memory.py": "ba6ea7ce51ceaa4b1c730c33b89fc518fe39c53dfcf04a956344152a38412c62",
+    "memory_updater.py": "2807c06403f5f8f0d9f4839bf152cb22579178a6606aab20b3fc1077b1058333",
+    "workspace_files.py": "01e209edd5b88911d1e07f506fd2da7c40deb8c29bbed783241e287d0ceabf73",
+    "plan_store.py": "5ea1e90349900b227f3c8ab06fd8931c9d8270558a9f0f67ae103d1ebea593f0",
+    "file_review.py": "ea06029b76b3b4a1895a8149c05f7eb49ef596223b194dc022b8055caa2badc6",
+    "document_review.py": "3768a2022ac6c7696b022e698fd6dc96a9a4505138f4f91b77fe5be370bc8de8",
+    "site_skills.py": "cc792a49af5a4d55a3b47da2bb2328186f4aa0c9dd03ad8c9e23f67db6468bcc",
+    "skill_search.py": "460f3712591b88192515f2db65c33982f040a728a868124bcdbd91460305fb58",
+    "skill_candidates.py": "0765d1db0e885e0841086067facef86cede7348b007aea24ab3964daeff57241",
+    "skill_learning.py": "fbe4a734665db0b107c43f8152a44e92f121f284eb2ca70c0f60c476b91f4079",
+    "skill_merging.py": "671d508cb85c3696a7e477da9c9697d90ca8906083f808f0058b13b36d5b5a1d",
+    "skill_segments.py": "cfd7edc2475c7d07c7adca02dadca289c6d21b0c29add0c2fd0194b5acdd516b",
+    "skill_evidence.py": "fa07809d64a06aadab3e07a5f91befd010801d428598ed5abbcb25961f4b1dfc",
+    "skill_usage.py": "231033721f13928be48b7919ac81b0e2f2511cffeb96d10fed774f44c422832d",
+    "../prompts/unified_core_policy_1.txt": "7423cbd219163c731ebb46c84df40f6b06f2cd75ed9541aa6767d409cbfe5058",
     "../prompts/unified_protocol_tools.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "prompt_units.py": "71cf3a9e8fc3cb075b289ea4acb134f6fa271e414f85358093d80fd264c5e366",
-    "midtrain_messages.py": "e7626993cdf55be09b21e2e1240710cc14b9678f8bd909058e63ad6e5baca267"
-  },
-  "snapshot_execution": {
-    "source": "unified_tools.py",
-    "sha256": "b3e7c57e62ae4eee107bd49dab20bf9c4ca13e85bfa5b548a03e297e551d9dec",
-    "scope": "_snapshot_text and capture_page_snapshot; Chrome CDP adapter, runtime prompts unchanged"
+    "../prompts/working_memory_update.txt": "8b1c8b73936d6f88d930ef7c90feabcbdf90230c9dd38a1be11176b510bacbd3"
   }
 }

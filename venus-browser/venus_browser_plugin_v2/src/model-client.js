@@ -7,7 +7,12 @@ const USAGE_GRACE = 5_000;
 // Remember unsupported optional parameters only for the current provider and settings.
 const rejectedOptions = new WeakMap();
 const reasoningOf = value => value.reasoning_content || value.reasoning || '';
-const truncatedMessage = '模型输出被截断，请调整模型端输出长度限制';
+export class ModelOutputTruncatedError extends Error {
+  constructor(message='模型输出被截断，请调整模型端输出长度限制') {
+    super(message);
+    this.code='MODEL_OUTPUT_TRUNCATED';
+  }
+}
 
 function appendToolDelta(calls, delta) {
   const index = delta?.index;
@@ -27,7 +32,7 @@ function appendToolDelta(calls, delta) {
 }
 
 function completeStreamCalls(finish, calls) {
-  if (finish === 'length') throw new Error(truncatedMessage);
+  if (finish === 'length') throw new ModelOutputTruncatedError();
   if (finish == null) throw new Error('模型响应流中断，缺少结束标记 finish_reason，已停止执行。');
   if (finish !== 'stop' && finish !== 'tool_calls') throw new Error('模型响应未正常结束，finish_reason=' + finish);
   if (finish === 'tool_calls' && !calls.size) throw new Error('模型返回 tool_calls 结束标记，但没有工具调用');
@@ -143,7 +148,7 @@ export async function requestModel(settings,messages,tools,signal,onText,onUsage
   const endpoint=normalizeApiEndpoint(settings.apiUrl);
   const provider=JSON.stringify([endpoint,settings.model]);
   const body={model:settings.model,messages,max_tokens:settings.contextOutputTokens??DEFAULT_OUTPUT_TOKENS,temperature:settings.temperature??DEFAULT_TEMPERATURE,stream:true,
-    ...(tools?.length?{tools,tool_choice:'auto',parallel_tool_calls:false}:{})};
+    ...(tools?.length?{tools,tool_choice:'auto',parallel_tool_calls:tools.some(tool=>tool.function?.name==='search_skills')}:{})};
   const cached=rejectedOptions.get(settings);
   const rejected=cached?.provider===provider?cached.options:new Set();
   if(!rejected.has('stream_options'))body.stream_options={include_usage:true};
@@ -199,9 +204,10 @@ export async function requestModel(settings,messages,tools,signal,onText,onUsage
     }finally{clearTimeout(timer);}
     // Record billable output even when it was truncated or the response is invalid.
     await onUsage(result.usage||{}, {requestedAt});
-    const message=result.choices?.[0]?.message;
+    const choice=result.choices?.[0];
+    if(choice?.finish_reason==='length')throw new ModelOutputTruncatedError();
+    const message=choice?.message;
     if(!message)throw new Error('模型响应缺少 choices[0].message');
-    if(result.choices[0].finish_reason==='length')throw new Error(truncatedMessage);
     const reasoning=reasoningOf(message), calls=message.tool_calls;
     const content=message.content ?? (calls?.length?'':reasoning);
     return {message:{role:'assistant',content:content.trim(),...(reasoning?{reasoning_content:reasoning}:{}),...(calls?.length?{tool_calls:calls}:{})},usage:result.usage||{}};

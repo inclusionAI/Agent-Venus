@@ -28,6 +28,26 @@ test('context window defaults on for new and legacy settings and respects saved 
   assert.equal((await loadSettings()).contextWindow,200000);
 });
 
+test('max steps defaults to 200 and preserves previously saved values',async t=>{
+  mockSettingsStorage(t);
+  const settings={apiUrl:'https://fixture.test/v1',model:'fixture'};
+  assert.equal((await loadSettings()).maxSteps,200);
+  assert.equal((await saveSettings(settings)).maxSteps,200);
+  await saveSettings({...settings,maxSteps:15});
+  assert.equal((await loadSettings()).maxSteps,15);
+});
+
+test('temperature defaults to 1.0 and preserves saved overrides including zero',async t=>{
+  mockSettingsStorage(t);
+  const settings={apiUrl:'https://fixture.test/v1',model:'fixture'};
+  assert.equal((await loadSettings()).temperature,1.0);
+  assert.equal((await saveSettings(settings)).temperature,1.0);
+  for(const temperature of [0.5,0]) {
+    await saveSettings({...settings,temperature});
+    assert.equal((await loadSettings()).temperature,temperature);
+  }
+});
+
 test('output budget defaults to 16384 and respects a saved override',async t=>{
   mockSettingsStorage(t);
   const settings={apiUrl:'https://fixture.test/v1',model:'fixture'};
@@ -45,4 +65,33 @@ test('trajectory setting defaults off, persists on, and can be disabled again',a
   assert.equal((await loadSettings()).saveActionScreenshots,true);
   await saveSettings({...settings,saveActionScreenshots:false});
   assert.equal((await loadSettings()).saveActionScreenshots,false);
+});
+
+test('fresh install uses editable Agent Venus defaults and no implicit MCP endpoint', async t=>{
+  mockSettingsStorage(t);
+  const settings=await loadSettings();
+  assert.equal(settings.apiUrl,'https://venusapi.alipay.com/router/agent-venus-35ba3b/v1/chat/completions');
+  assert.equal(settings.apiKey,'EMPTY');
+  assert.equal(settings.model,'Agent-Venus-35BA3B');
+  assert.equal(settings.localMcpUrl,'');
+  assert.equal((await saveSettings(settings)).localMcpUrl,'');
+  assert.equal((await loadSettings()).localMcpUrl,'');
+  const {LocalMcpClient}=await import('../src/local-mcp.js');
+  await assert.rejects(new LocalMcpClient({localMcpToken:'fixture'}).connect(),/本地服务地址/);
+});
+
+test('custom model, remembered key and local address survive reopening and the address can be cleared',async t=>{
+  mockSettingsStorage(t);
+  const custom={apiUrl:'https://example.test/v1/chat/completions',apiKey:'custom-key',model:'custom-model',
+    rememberKey:true,localMcpUrl:'ws://127.0.0.1:51345/mcp'};
+  await saveSettings({...await loadSettings(),...custom});
+  await chrome.storage.session.remove('apiKey');
+  const loaded=await loadSettings();
+  for(const [key,value] of Object.entries(custom))assert.equal(loaded[key],value);
+  await saveSettings({...loaded,localMcpUrl:'  ',rememberKey:false});
+  assert.equal((await loadSettings()).apiKey,custom.apiKey);
+  await chrome.storage.session.remove('apiKey');
+  assert.equal((await loadSettings()).apiKey,'');
+  assert.equal((await loadSettings()).localMcpUrl,'');
+  await assert.rejects(saveSettings({...loaded,localMcpUrl:'ws://example.com:12345/mcp'}),/本地服务地址/);
 });

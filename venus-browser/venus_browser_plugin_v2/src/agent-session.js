@@ -5,6 +5,30 @@ export const AgentState = Object.freeze({
   IDLE: 'idle', ATTACHING: 'attaching', OBSERVING: 'observing', THINKING: 'thinking',
   EXECUTING: 'executing', WAITING_USER: 'waiting_user', FINISHED: 'finished', STOPPED: 'stopped', ERROR: 'error',
 });
+export function isSkippedStep(entry) {
+  return entry.phase==='skipped' || entry.result?.status==='skipped' || /^Not executed:/.test(entry.result?.error || '');
+}
+
+// Older transcripts saved proposals separately from their results. Filter
+// both halves before the side panel applies its history limit.
+export function visibleTranscript(entries) {
+  const key=entry=>JSON.stringify([entry.runId,String(entry.step)]);
+  const skipped=new Set(entries.filter(entry=>entry.kind==='result' && isSkippedStep(entry)).map(key));
+  return entries.filter(entry=>!['step','result'].includes(entry.kind) || !skipped.has(key(entry)));
+}
+export function skillStepSummary(name,result) {
+  if(name==='skill.search') {
+    const groups=result?.products?.[0]?.value;
+    if(!Array.isArray(groups)||groups.some(group=>!Array.isArray(group?.matches)))return;
+    const hits=new Map(groups.flatMap(group=>group.matches.map(item=>[item.id,item.title])));
+    return [`搜索技能库 · ${groups.map(group=>group.query).join('、')} · 命中 ${hits.size} 条经验`,...hits.values()].join('\n');
+  }
+  if(name==='task.load_skills'&&result?.metadata?.site_skills) {
+    const items=result.metadata.site_skills;
+    return items.length?['已加载技能',...items.map(item=>'✓ '+(item.title||item.site+'/'+item.selected[0]))].join('\n'):'所选技能已加载，无需重复加载';
+  }
+}
+
 // Presentation adapter: the extension harness orchestrates browser and local MCP tools.
 export class AgentSession {
   constructor(options) {
@@ -104,6 +128,10 @@ export class AgentSession {
       this.state(AgentState.OBSERVING, `正在观察页面 · ${step}`);
     } else if (type === 'context.compiled') {
       this.state(AgentState.THINKING, `正在请求模型 · ${step}`);
+    } else if (type === 'model.retry' && payload.reason === 'skill_search') {
+      this.state(AgentState.THINKING, `首步计划或技能搜索不符合要求，正在重试（第 ${payload.attempt}/${payload.limit} 次请求）`);
+    } else if (type === 'model.retry' && payload.reason === 'length') {
+      this.state(AgentState.THINKING, `第 ${step} 步输出被截断，正在重试（第 ${payload.attempt}/${payload.limit} 次请求）`);
     } else if (type === 'model.usage' || type === 'usage.restored') {
       this.hasDetailedUsage = true;
       this.usage = payload.run_usage;
@@ -125,12 +153,15 @@ export class AgentSession {
       }
       this.onThink({ think: this.think });
     } else if (type === 'action.proposed') {
+      // Keep skipped calls in the runtime journal without flashing a pending card.
+      if(payload.skipped)return;
       const index = payload.call_index ?? 0;
       const entry = {
         runId: this.runId, step: `${step}.${index + 1}`, harnessStep: step, callIndex: index,
         toolCallId: payload.tool_call_id, at: new Date().toISOString(), tab: this.tab,
         think: this.think || payload.thought || '', rawResponse: this.think || '',
-        rawAction: `${payload.kind}(${JSON.stringify(payload.args)})`,
+        rawAction: payload.kind==='browser.snapshot'&&!payload.args?.ref
+          ? 'browser.snapshot()' : `${payload.kind}(${JSON.stringify(payload.args)})`,
         action: { name: payload.kind, args: payload.args }, phase: 'proposed',
       };
       this.entries.set(`${step}:${index}`, entry); this.runHistory.push(entry);
@@ -140,6 +171,10 @@ export class AgentSession {
       const entry = this.entries.get(`${step}:${payload.call_index ?? 0}`);
       if (!entry) return;
       const terminal = payload.ok && ['task.finish', 'task.call_user'].includes(payload.action_kind);
+      if (payload.action_kind==='browser.snapshot' && payload.execution_result?.metadata?.snapshot_ref===null) {
+        entry.action.args = {};
+        entry.rawAction = 'browser.snapshot()';
+      }
       entry.result = payload.execution_result;
       entry.phase = payload.execution_result?.status === 'skipped' ? 'skipped' : terminal ? 'terminal' : payload.ok ? 'executed' : 'failed';
       if (terminal) this.terminalContent = payload.final_answer || payload.action_args?.content || '';

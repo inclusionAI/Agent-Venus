@@ -1,4 +1,3 @@
-import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -8,11 +7,10 @@ import {compressSnapshots,redactSnapshotText} from '../src/snapshot-compression.
 import {compileContext} from '../src/context-compiler.js';
 const fixture=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
 test('collector is byte-identical to the harness SNAPSHOT_SCRIPT',t=>{
- const root=process.env.VENUS_HARNESS_ROOT||fileURLToPath(new URL('../../',import.meta.url));
- const path=existsSync(root+'/venus_browser/snapshot.py') ? root+'/venus_browser/snapshot.py' : root+'/browser_venus/snapshot.py';
+ const path=(process.env.VENUS_HARNESS_ROOT||'/data2/yunzhu/code/browser-use/browser_venus_dev')+'/browser_venus/snapshot.py';
  if(!existsSync(path)){t.skip('Original harness is not installed');return;}
  const source=readFileSync(path,'utf8').split('SNAPSHOT_SCRIPT = r"""')[1].split('"""')[0].trim();
- assert.equal(SNAPSHOT_SCRIPT.toString(),source);assert.equal(SNAPSHOT_DEPTH,5);
+ assert.equal(SNAPSHOT_SCRIPT.toString(),source);assert.equal(SNAPSHOT_DEPTH,4);
 });
 test('renderer matches Python byte-for-byte at depth four and with full expansion',()=>{
  const f=fixture('snapshot-render-oracle.json');
@@ -30,8 +28,8 @@ test('find_pattern includes frame and ancestors, excludes neighboring branches, 
  assert.throws(()=>findPattern(many,'['),/Invalid regular expression/);
 });
 test('snapshot output cap matches Python code-point length, not UTF-16 length',()=>{
- const text='🌙'.repeat(30001),result=limitSnapshot(text);
- assert.equal(Array.from(result).length,30000);assert.match(result,/\.\.\. too long to show$/);
+ const text='🌙'.repeat(100001),result=limitSnapshot(text);
+ assert.equal(Array.from(result).length,100000);assert.match(result,/Snapshot truncated at 100,000 characters/);
 });
 test('snapshot compression exactly matches Python duplicate, reverse-diff and boundary fixtures',()=>{
  for(const f of fixture('snapshot-compression-oracle.json')) {
@@ -50,7 +48,7 @@ test('context keeps historical snapshots stable until a compaction boundary',()=
  const messages=compileContext(state);
  assert.deepEqual(messages.filter(m=>m.role==='tool').map(m=>JSON.parse(m.content).result.value[0].text),[text,text]);
  assert.deepEqual(state.snapshotCompression,[]);
- state.step=51;
+ state.step=51;state.contextCompaction={cutoff:50};
  assert.equal(compileContext(state).filter(m=>m.role==='tool').length,0);
 });
 test('v3 renderer matches upstream frame containment, per-frame depth and font weight',()=>{

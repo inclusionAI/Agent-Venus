@@ -1,7 +1,12 @@
 import { SNAPSHOT_SCRIPT } from './snapshot-script.js';
-export const SNAPSHOT_DEPTH = 5;
-export const SNAPSHOT_MAX_CHARS = 30000;
+import { identifyEditor } from './editor-input.js';
+export const SNAPSHOT_DEPTH = 4;
+export const SNAPSHOT_MAX_CHARS = 100000;
 export const SNAPSHOT_REF_ATTRIBUTE = 'data-browser-venus-ref';
+// Never trim a broken ref into a real scope: "\ne1" requests the full page.
+export function omitSnapshotRef(ref) {
+  return typeof ref==='string' && (ref==='' || /\s/.test(ref));
+}
 const regions = new Set(['dialog','alertdialog','form','table','grid','treegrid','region','main','navigation','complementary','banner','contentinfo','article','group','tabpanel','list','rowgroup','iframe']);
 // Python json.dumps(..., ensure_ascii=False) uses spaces between container items.
 export function quote(value) {
@@ -19,6 +24,7 @@ export function renderSnapshotNodes(nodes,depth=SNAPSHOT_DEPTH,documents={}) {
     const document=documents[node.ref];
     let line='  '.repeat(level)+'- '+node.role;
     if(node.ref && (regions.has(node.role)||node.role==='clickable'||collapsed))line+=` [ref=${node.ref}]`;
+    if(node.editor)line+=' [editor='+quote(node.editor)+']';
     if(node.role==='text' && node.name)line+=' '+quote(node.name);
     for(const state of node.states||[])line+=' ['+String(state).replaceAll('\n',' ')+']';
     if('font_weight' in node)line+=' [font-weight='+quote(node.font_weight)+']';
@@ -42,7 +48,8 @@ export function renderSnapshotNodes(nodes,depth=SNAPSHOT_DEPTH,documents={}) {
 }
 export function limitSnapshot(text,max=SNAPSHOT_MAX_CHARS) {
   const chars=Array.from(text);if(!max||max<0||chars.length<=max)return text;
-  const suffix='\n... too long to show';return chars.slice(0,Math.max(0,max-suffix.length)).join('').trimEnd()+suffix;
+  const suffix=`\n### Snapshot truncated at ${max.toLocaleString('en-US')} characters. Use find_pattern to search the full page or snapshot(ref='e...') to inspect a region.`;
+  return chars.slice(0,Math.max(0,max-suffix.length)).join('')+suffix.slice(0,max);
 }
 export function compilePattern(regex) {
   if(typeof regex!=='string')throw new Error('Invalid regular expression: expected a string');
@@ -55,7 +62,7 @@ export function compilePattern(regex) {
   source=source.replace(/\(\?P<([A-Za-z_]\w*)>/g,'(?<$1>').replace(/\(\?P=([A-Za-z_]\w*)\)/g,'\\k<$1>');
   try{return new RegExp(source,flags);}catch(e){throw new Error(`Invalid regular expression: ${e.message}`);}
 }
-export function findPattern(snapshot,regex,max=SNAPSHOT_MAX_CHARS) {
+export function findPattern(snapshot,regex,max=null) {
   const pattern=compilePattern(regex);
   const lines=snapshot.split(/\r?\n/),contexts=new Map();let ancestors=[],headings=[];
   for(const [i,line] of lines.entries()) {
@@ -84,14 +91,79 @@ export function cleanUrl(value) {
 }
 // Adapter helpers execute in the page's main world; DOM collection above is
 // the unmodified upstream script. Extension UI is hidden only during collection.
-function collectAdapter(script,args) {
+function collectAdapter(script,args,identify,direct) {
   const host=document.getElementById('__venus_page_assistant__');
   const style=host?.getAttribute('style');
   if(host)host.style.setProperty('display','none','important');
   try {
     const documentId=globalThis.__venusSnapshotDocumentId ||= (crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join(''));
-    return {...script(args),documentId};
+    const result=script(args);
+    if(direct) {
+      // chrome.debugger sorts object keys. Keep the collector's locator order.
+      const pack=nodes=>{
+        for(const node of nodes) {
+          if(node.locator)node.locator=Object.entries(node.locator);
+          if(node.children)pack(node.children);
+        }
+      };
+      if(Array.isArray(result?.nodes))pack(result.nodes);
+    }
+    const editors=new Map();
+    const parent=el=>el.parentElement || el.getRootNode().host;
+    const scan=tree=>{
+      for(const target of tree.querySelectorAll('*')) {
+        if(target.shadowRoot)scan(target.shadowRoot);
+        if(!target.matches('textarea, [contenteditable], .native-edit-context, .cm-content, [data-slate-editor]'))continue;
+        const surface=identify(target);
+        if(!surface)continue;
+        const {kind,root}=surface;
+        // Virtualized editors hide their keyboard input. Check the visible
+        // wrapper instead and never read the hidden input's value.
+        if(!root.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))continue;
+        const rect=root.getBoundingClientRect();
+        if(!rect.width || !rect.height)continue;
+        let inScope=!args.scopeRef,hidden=false,atWrapper=false;
+        for(let el=target;el;el=parent(el)) {
+          if(!inScope && el.getAttribute(args.attribute)===args.scopeRef)inScope=true;
+          if(el===root)atWrapper=true;
+          if(atWrapper && (el.hidden || el.inert || el.getAttribute('aria-hidden')==='true')){hidden=true;break;}
+        }
+        if(hidden || !inScope)continue;
+        const focused=target.getRootNode().activeElement===target && document.hasFocus();
+        if(editors.has(root) && !focused)continue;
+        editors.set(root,{editor:kind.toLowerCase().replace(' ','-'),focused,
+          ref:target.getAttribute(args.attribute),label:target.getAttribute('aria-label'),
+          readonly:target.readOnly || target.getAttribute('aria-readonly')==='true' || root.getAttribute('aria-readonly')==='true'});
+      }
+    };
+    scan(document);
+    return {...result,editors:[...editors.values()],documentId};
   }finally{if(host){if(style===null)host.removeAttribute('style');else host.setAttribute('style',style);}}
+}
+// Prefer an existing textbox. If the input was hidden or its ancestor will
+// collapse, expose a short frame-local hint without inventing an element ref.
+function annotateEditors(nodes,editors,depth) {
+  if(!editors?.length)return;
+  const controls=new Map();
+  const visit=(items,level)=>{
+    for(const node of items) {
+      if(node.role==='textbox' && node.ref)controls.set(node.ref,node);
+      if(node.children?.length && (depth===null || level+1<depth))visit(node.children,level+1);
+    }
+  };
+  visit(nodes,0);
+  const hints=[];
+  for(const {editor,ref,label,focused,readonly} of editors) {
+    let node=controls.get(ref);
+    if(!node) {
+      node={role:'textbox',states:[],locator:label?{'aria-label':label}:{}};
+      hints.push(node);
+    }
+    node.editor=editor;
+    if(focused)node.states.push('focused');
+    if(readonly && !node.states.includes('readonly'))node.states.push('readonly');
+  }
+  nodes.unshift(...hints);
 }
 function inspectRefs({attribute,ref,clear=false}) {
   const elements=[];const collect=root=>{for(const el of root.querySelectorAll('*')){elements.push(el);if(el.shadowRoot)collect(el.shadowRoot);}};collect(document);
@@ -150,8 +222,12 @@ export class Snapshotter {
       frame.ownerRef=result.result.value.ref;frame.hidden=!result.result.value.visible;frame.described=true;
     }finally{await ex.command('Runtime.releaseObject',{objectId:object.objectId},parent.sessionId).catch(()=>{});}
   }
-  async capture({ref=null,depth=SNAPSHOT_DEPTH,limit=true}={}) {
-    const ex=this.executor,deadline=Date.now()+3000;
+  async capture(options={}) {
+    return (await this.captureDetails(options)).text;
+  }
+  async captureDetails({ref=null,depth=SNAPSHOT_DEPTH,limit=true},deadline=Date.now()+3000,direct=false) {
+    if(omitSnapshotRef(ref))ref=null;
+    const ex=this.executor;
     let frameDeadline=deadline;
     const bounded=async(promise,ms=Math.min(deadline,frameDeadline)-Date.now())=>{
       let timer;
@@ -171,7 +247,6 @@ export class Snapshotter {
       }
       if(matches.length===0) {
         // A stale scope becomes snapshot({}) using the same frames and deadline.
-        prefix.push(`### Snapshot fallback: ref ${ref} matched 0 elements. Returning a fresh full-page snapshot (snapshot({})).`);
         ref=null;next=1;
       }else {
         if(matches.length>1)throw new Error(`Snapshot ref ${ref} matched ${matches.length} elements; refresh the snapshot and use a current unique ref. No whole-page fallback.`);
@@ -199,14 +274,35 @@ export class Snapshotter {
         if(frame.hidden){if(frame===root&&ref!==null)throw new Error(`Snapshot ref ${ref} belongs to a hidden frame.`);if(ref===null)await bounded(this.refs(frame,null,true));continue;}
         if(frame.unavailable)throw new Error('Frame owner unavailable');
         const args={start:next,attribute:SNAPSHOT_REF_ATTRIBUTE,scopeRef:frame===root?ref:null,preserveRefs:ref!==null};
-        const result=JSON.parse(await bounded(ex.evaluateInPage(`JSON.stringify((${collectAdapter.toString()})(${SNAPSHOT_SCRIPT.toString()},${JSON.stringify(args)}))`,frame,frameDeadline-Date.now())));
-        if(!Array.isArray(result.nodes))throw new Error('Invalid semantic snapshot result.');
+        const collect=`(${collectAdapter.toString()})(${SNAPSHOT_SCRIPT.toString()},${JSON.stringify(args)},${identifyEditor},${direct})`;
+        let result=await bounded(ex.evaluateInPage(direct?collect:`JSON.stringify(${collect})`,frame,frameDeadline-Date.now()));
+        if(typeof result==='string') {
+          try{result=JSON.parse(result);}catch{result=null;}
+        }
+        if(!Array.isArray(result?.nodes)) {
+          // Page scripts can override JSON serialization. Retry the full page
+          // once using CDP's returnByValue, within the original deadline.
+          if(!direct&&(frame===root||ref!==null))return this.captureDetails({depth,limit},deadline,true);
+          throw new Error('Invalid semantic snapshot result.');
+        }
+        annotateEditors(result.nodes,result.editors,depth);
         next=result.next;const ownerRefs=new Set();
-        const register=nodes=>{for(const node of nodes){if(node.ref)ex.refs.set(node.ref,{...frame,localRef:node.ref,documentId:result.documentId});if(node.role==='iframe')ownerRefs.add(node.ref);register(node.children||[]);}};
+        const register=nodes=>{
+          for(const node of nodes) {
+            if(direct&&Array.isArray(node.locator))node.locator=Object.fromEntries(node.locator);
+            if(node.ref)ex.refs.set(node.ref,{...frame,localRef:node.ref,documentId:result.documentId});
+            if(node.role==='iframe')ownerRefs.add(node.ref);
+            register(node.children||[]);
+          }
+        };
         register(result.nodes);
         hasContent ||= result.nodes.length>0;
         captured.set(frame.frameId,{nodes:result.nodes,index:frame.index,ownerRef,ownerRefs,heading:frame.index===0?'### Main frame [frame_id=0]':`### Frame ${frame.index} [parent_frame_id=${frames.find(f=>f.frameId===frame.parentId)?.index??0}]`});
       }catch(error){
+        // A page can remove the scoped root between the ref check and DOM collection.
+        if(frame===root&&ref!==null&&error.message.includes('Snapshot root is no longer present.')) {
+          return this.captureDetails({depth,limit},deadline);
+        }
         if(/deadline|timed out/i.test(error.message)) {
           if(frame.index===0||ref!==null||!hasContent)throw new Error('Snapshot timed out (overall limit 3s).');
           notices.push(`### Incomplete snapshot: frame ${frame.index} timed out; remaining frames were not inspected. Previously captured content follows above.`);break;
@@ -216,11 +312,14 @@ export class Snapshotter {
       }
     }
     const document=captured.get(root.frameId);
-    if(!document||!hasContent)throw new Error('Accessibility snapshot was empty.');
+    if(!document||!hasContent) {
+      if(ref!==null)return this.captureDetails({depth,limit},deadline);
+      throw new Error('Accessibility snapshot was empty.');
+    }
     if(unloaded&&ref===null)notices.push(`### Incomplete snapshot: ${unloaded} unloaded frame(s) skipped.`);
     const documents=Object.fromEntries([...captured.values()].filter(d=>d!==document).map(d=>[d.ownerRef,d]));
     const text=[...prefix,document.heading+'\n'+renderSnapshotNodes(document.nodes,depth,documents),...notices].join('\n\n').trim();
-    return limit?limitSnapshot(text):text;
+    return {text:limit?limitSnapshot(text):text,ref};
   }
   async select(ref,value) {
     const ex=this.executor;
@@ -241,7 +340,11 @@ export class Snapshotter {
       // Validate before rebuilding refs, as the Python router does.
       compilePattern(args.regex);
       const result=findPattern(await this.capture({depth:null,limit:false}),args.regex);text=result.text;details={match_count:result.match_count};
-    } else {text=await this.capture({ref:args.ref??null});details={snapshot_depth:SNAPSHOT_DEPTH,snapshot_ref:args.ref??null,timeout_seconds:3};}
+    } else {
+      const {text:raw,ref}=await this.captureDetails({ref:args.ref??null,limit:false});
+      text=limitSnapshot(raw);
+      details={snapshot_depth:SNAPSHOT_DEPTH,snapshot_ref:ref,timeout_seconds:3,truncated:text!==raw,original_chars:Array.from(raw).length};
+    }
     return {...metadata,url:cleanUrl(metadata.url),page_id:ex.sessionId,text,metadata:details};
   }
 }

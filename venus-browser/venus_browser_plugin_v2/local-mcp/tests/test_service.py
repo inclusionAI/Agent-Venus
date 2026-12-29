@@ -11,9 +11,11 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
 
+from playwright.async_api import Page
 from websockets.asyncio.client import connect
 from websockets.asyncio.server import serve
-from venus_mcp.server import Service, file_path, run_process, listen, start
+from venus_mcp.playwright_code import execute_python
+from venus_mcp.server import Peer, Service, file_path, run_process, listen, start
 
 class ServiceTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -102,6 +104,35 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(asyncio.CancelledError):await task
         await asyncio.sleep(1.1)
         self.assertFalse(path.exists())
+
+    async def test_command_expires_after_three_seconds_and_browser_code_after_six(self):
+        async def command():
+            with self.assertRaisesRegex(ValueError, 'timed out after 3s'):
+                await run_process('python -c "import time; time.sleep(15)"', self.root, shell=True)
+
+        async def snippet():
+            page = AsyncMock(spec=Page)
+            async def slow_title():
+                await asyncio.sleep(15)
+            page.title.side_effect = slow_title
+            with patch('venus_mcp.playwright_code._as_async_target', return_value=page):
+                with self.assertRaisesRegex(TimeoutError, 'deadline exceeded after 6s'):
+                    await execute_python('return await page.title()', page)
+                with self.assertRaisesRegex(TimeoutError, 'custom timeout'):
+                    await execute_python("raise TimeoutError('custom timeout')", page)
+
+        await asyncio.wait_for(asyncio.gather(command(), snippet()), timeout=9)
+
+    async def test_browser_worker_has_nine_second_hard_limit(self):
+        peer = Peer(self.service, None)
+        peer.ready = True
+        peer.reverse = AsyncMock()
+        with patch('venus_mcp.server.run_process', new_callable=AsyncMock) as run:
+            run.return_value = {'exit_code': 0, 'stdout': '{"value": 1}', 'stderr': ''}
+            result = await peer.dispatch('tools/call', {'name': 'browser_code',
+                'arguments': {'code': 'return 1'}, '_meta': {'conversationId': 'one', 'targetId': 'tab'}})
+            self.assertFalse(result['isError'], result)
+            self.assertEqual(run.await_args.kwargs['timeout'], 9)
 
     async def test_mcp_cancellation_does_not_break_connection(self):
         async with connect(self.url,proxy=None) as ws:

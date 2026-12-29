@@ -9,6 +9,5 @@
     "build": "python3 scripts/package-release.py",
     "test:local": ".venv/bin/python -m unittest discover -s local-mcp/tests",
     "test:integration": ".venv/bin/python tests/local_mcp_integration.py"
-  },
-  "license": "Apache-2.0"
+  }
 }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readCompletion, requestModel} from '../src/model-client.js';
 import {compileContext} from '../src/context-compiler.js';
+import {TOOL_DEFINITIONS} from '../src/tool-definitions.js';
 
 const settings = () => ({model:'fixture', apiUrl:'https://example.test/v1'});
 const stream = (...chunks) => new Response(
@@ -13,6 +14,21 @@ const call = (overrides={}) => ({
   index:0, id:'one', type:'function', function:{name:'snapshot',arguments:'{}'}, ...overrides
 });
 const tools = (...calls) => choice({tool_calls:calls},'tool_calls');
+
+test('model requests keep strict mode for every tool, including zero-argument screenshot',async t=>{
+  let sent;
+  t.mock.method(globalThis,'fetch',async(_,options)=>{
+    sent=JSON.parse(options.body).tools;
+    return Response.json({choices:[{message:{content:'ok'}}]});
+  });
+  await requestModel(settings(),[],TOOL_DEFINITIONS);
+  assert.equal(sent.length,TOOL_DEFINITIONS.length);
+  for(const {function:fn} of sent)assert.equal(fn.strict,true,fn.name);
+  const screenshot=sent.find(t=>t.function.name==='screenshot').function.parameters;
+  assert.deepEqual(screenshot.properties,{});
+  assert.deepEqual(screenshot.required,[]);
+  assert.equal(screenshot.additionalProperties,false);
+});
 
 test('thinking is enabled at the top level and a rejected option does not disable usage',async t=>{
   const sent=[], config=settings();
@@ -34,7 +50,7 @@ test('thinking is enabled at the top level and a rejected option does not disabl
     assert.deepEqual(body.messages,messages);
     assert.deepEqual(body.stream_options,{include_usage:true});
     assert.equal(body.max_tokens,16384);
-    assert.equal(body.temperature,0.5);
+    assert.equal(body.temperature,1.0);
   }
 });
 

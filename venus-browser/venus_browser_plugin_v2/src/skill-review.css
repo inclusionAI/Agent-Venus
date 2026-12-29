@@ -1,0 +1,25 @@
+.skill-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #8796ae38;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.skill-review button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #5371cb59;
+  color: inherit;
+  background: #6988df16;
+  cursor: pointer;
+}
+.skill-review button:hover:enabled { background: #6988df30; }
+.skill-review button:disabled { opacity: .7; cursor: default; }
+.skill-review span { flex: 1 1 150px; opacity: .82; overflow-wrap: anywhere; }
+.skill-review details { flex-basis: 100%; overflow-wrap: anywhere; }
+.skill-review summary { cursor: pointer; }
+.skill-review details div { white-space: pre-wrap; margin-top: 6px; max-height: 16em; overflow: auto; }

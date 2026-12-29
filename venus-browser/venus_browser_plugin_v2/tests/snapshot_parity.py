@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 async def until(page,expression):
  await page.locator('html[data-venus-ready="true"]').wait_for(state="attached")
 ROOT=Path(__file__).resolve().parent.parent
-HARNESS=Path(os.environ.get('VENUS_HARNESS_ROOT',Path(__file__).resolve().parents[2]))
+HARNESS=Path(os.environ.get('VENUS_HARNESS_ROOT','/data2/yunzhu/code/browser-use/browser_venus_dev'))
 sys.path.insert(0,str(HARNESS))
 
 class SyncProxy:
@@ -36,8 +36,7 @@ class SyncProxy:
 
 # Load only the upstream snapshot method and collector. This executes the actual
 # source, without importing unrelated CLI/model/image dependencies of the harness.
-source=HARNESS/'venus_browser'
-if not source.is_dir():source=HARNESS/'browser_venus'  # External browser-use checkout
+source=HARNESS/'browser_venus'
 spec=importlib.util.spec_from_file_location('snapshot_oracle',source/'snapshot.py')
 oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
 router=next(n for n in ast.parse((source/'unified_tools.py').read_text()).body if isinstance(n,ast.ClassDef) and n.name=='ActionRouter')
@@ -49,13 +48,13 @@ class Reference:
  dialogs=SimpleNamespace(attach=lambda context:None,pending_text=lambda:'')
  _snapshot_text=namespace['_snapshot_text']
  def _limit_output(self,text):
-  suffix='\n... too long to show'
-  return text if len(text)<=30000 else text[:30000-len(suffix)].rstrip()+suffix
+  suffix="\n### Snapshot truncated at 100,000 characters. Use find_pattern to search the full page or snapshot(ref='e...') to inspect a region."
+  return text if len(text)<=100000 else text[:100000-len(suffix)]+suffix
 
 def reference(page,workspace,mode,args):
  try:
-  text=Reference()._snapshot_text(page,depth=5,ref=args.get('ref'))
-  return {'ok':True,'text':text,'metadata':{'snapshot_depth':5,'snapshot_ref':args.get('ref'),'timeout_seconds':3}}
+  text=Reference()._snapshot_text(page,depth=oracle.SNAPSHOT_DEPTH,ref=args.get('ref'))
+  return {'ok':True,'text':Reference()._limit_output(text),'metadata':{'snapshot_depth':oracle.SNAPSHOT_DEPTH,'original_chars':len(text),'truncated':len(text)>100000,'snapshot_ref':args.get('ref'),'timeout_seconds':3}}
  except Exception as e:return {'ok':False,'error':str(e)}
 
 async def main(installed_copy=False):
@@ -73,7 +72,7 @@ async def main(installed_copy=False):
    extension=copy_extension(ROOT,Path(tmp)/'extension')
    assert (extension/'src/snapshot.js').read_bytes()==(ROOT/'src/snapshot.js').read_bytes()
   async with async_playwright() as p:
-   context=await p.chromium.launch_persistent_context(str(Path(tmp)/'profile'),executable_path=os.environ.get('VENUS_TEST_CHROME',None),headless=True,ignore_default_args=['--disable-extensions'],args=[f'--disable-extensions-except={extension}',f'--load-extension={extension}','--no-sandbox','--site-per-process'],viewport={'width':1280,'height':900})
+   context=await p.chromium.launch_persistent_context(str(Path(tmp)/'profile'),executable_path=os.environ.get('VENUS_TEST_CHROME','/home/yunzhu/.cache/ms-playwright/chromium-1187/chrome-linux/chrome'),headless=True,ignore_default_args=['--disable-extensions'],args=[f'--disable-extensions-except={extension}',f'--load-extension={extension}','--no-sandbox','--site-per-process'],viewport={'width':1280,'height':900})
    try:
     worker=context.service_workers[0] if context.service_workers else await context.wait_for_event('serviceworker');await asyncio.sleep(.5)
     extension_id=worker.url.split('/')[2]
@@ -109,10 +108,10 @@ async def main(installed_copy=False):
     actual=await plugin('snapshot',{'ref':'e1'})
     print('snapshot({"ref":"e1"})',actual.get('error') or actual['text'].splitlines()[0],flush=True)
     assert actual['ok'] and 'Outside form' in actual['text'] and 'New button' in actual['text'],actual
-    assert actual['text'].startswith('### Snapshot fallback: ref e1 matched 0 elements.')
+    assert actual['text'].startswith('### Main frame') and actual['metadata']['snapshot_ref'] is None
     assert await target.locator('[data-browser-venus-ref="e1"]').count()==1
     await content(fresh)
-    expected=await asyncio.to_thread(reference,SyncProxy(target,asyncio.get_running_loop()),tmp,'snapshot',{'ref':'e1'})
+    expected=await asyncio.to_thread(reference,SyncProxy(target,asyncio.get_running_loop()),tmp,'snapshot',{})
     assert expected['ok'] and actual['text']==expected['text'] and actual['metadata']==expected['metadata']
     await content("""<div id=react>React action</div><div id=capture>Capture action</div><div id=native>Native action</div>
 <div id=noop>React noop</div><div id=disabled>Disabled React</div><div id=wrapper><button>Inner button</button></div>
@@ -129,10 +128,10 @@ async def main(installed_copy=False):
     await content('<div>'*12+'<button id="deep">Deep DOM button</button>'+'</div>'*12)
     result=await compare('deep unsemantic wrappers do not consume depth');assert 'Deep DOM button' in result['text']
     await content('<section aria-label="Layer">'*10+'<button>Deep semantic button</button>'+'</section>'*10)
-    result=await compare('default depth is five semantic levels');assert 'Deep semantic button' not in result['text']
-    assert len(re.findall(r'^\s*- region',result['text'],re.M))==5
+    result=await compare('default depth is four semantic levels');assert 'Deep semantic button' not in result['text']
+    assert len(re.findall(r'^\s*- region',result['text'],re.M))==oracle.SNAPSHOT_DEPTH
     ref=re.findall(r'\[ref=(e\d+)\]',(await plugin())['text'])[-1]
-    await compare('scoped expansion retains semantic depth five','snapshot',{'ref':ref})
+    await compare('scoped expansion retains semantic depth four','snapshot',{'ref':ref})
     await content('''<main aria-label="Main"><form aria-label="Order">
 <label for="name">First label</label><label for="name">Second label</label><input id="name" name="machine_name" value="A &amp; B" required readonly>
 <button aria-labelledby="caption" aria-label="Fallback" disabled aria-expanded="false">Save</button><span id="caption" hidden>Commit changes</span>
@@ -161,9 +160,11 @@ async def main(installed_copy=False):
     result=await compare('same-origin, cross-origin and hidden iframes');assert 'HIDDEN FRAME' not in result['text']
     remote_ref=await target.frame_locator('#cross').locator('form').get_attribute('data-browser-venus-ref');await compare('cross-origin ref scope','snapshot',{'ref':remote_ref})
     await target.locator('#cross').evaluate("e=>e.style.display='none'");await compare('hidden frame scoped access fails','snapshot',{'ref':remote_ref})
-    result=await compare('missing refs return fresh full snapshot','snapshot',{'ref':'e999999'});assert '### Snapshot fallback:' in result['text']
-    await content(''.join(f'<button>Row {i} '+'x'*120+'</button>' for i in range(350)))
-    result=await compare('30000 character cap');assert len(result['text'])==30000 and result['text'].endswith('... too long to show')
+    result=await plugin('snapshot',{'ref':'e999999'})
+    full=await compare('missing refs return fresh full snapshot')
+    assert result['ok'] and result['text']==full['text'] and result['metadata']==full['metadata']
+    await content(''.join(f'<button>Row {i} '+'x'*120+'</button>' for i in range(900)))
+    result=await compare('100000 character cap');assert len(result['text'])==100000 and 'Snapshot truncated at 100,000' in result['text']
     await content('<div></div>');await compare('empty semantic snapshot fails')
     print('PASS: snapshot outputs match current Python harness on live Chrome pages.',flush=True)
    finally:await context.close()

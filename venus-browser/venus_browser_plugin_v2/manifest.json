@@ -50,7 +50,11 @@
   "side_panel": {
     "default_path": "sidepanel.html"
   },
+  "sandbox": {
+    "pages": ["src/office-preview/frame.html"]
+  },
   "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'",
     "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

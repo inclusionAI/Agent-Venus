@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AgentSession } from '../src/agent-session.js';
+import { AgentSession, skillStepSummary, visibleTranscript } from '../src/agent-session.js';
 
 function fixture() {
   let listener;
@@ -35,6 +35,24 @@ test('multiple native tools in one model turn have distinct cards and matching r
   assert.deepEqual(counts(),{attached:1,detached:1});
   assert.deepEqual(requests.map(x=>x.method),['start']);
   assert.equal(requests[0].params.conversationId,'conv');
+});
+test('truncation reports the current attempt without creating an action card',async()=>{
+  const {session,presented}=fixture();
+  let status;
+  session.onState=value=>{status=value;};
+  await session.handle({event:'harness_event',payload:{event_type:'model.retry',step:17,
+    payload:{reason:'length',attempt:2,limit:3}}});
+  assert.equal(status.state,'thinking');
+  assert.match(status.label,/17.*重试.*2\/3/);
+  assert.deepEqual(presented,[]);
+});
+test('the completed snapshot card shows the effective no-argument call',async()=>{
+  const {session,presented}=fixture();
+  const event=(event_type,payload)=>session.handle({event:'harness_event',payload:{event_type,step:1,payload}});
+  await event('action.proposed',{kind:'browser.snapshot',args:{ref:'e900'}});
+  await event('action.completed',{action_kind:'browser.snapshot',ok:true,action_args:{},execution_result:{metadata:{snapshot_ref:null}}});
+  assert.equal(presented.at(-1).rawAction,'browser.snapshot()');
+  assert.deepEqual(presented.at(-1).action.args,{});
 });
 test('stopping during browser attach never starts the worker and still releases the tab',async()=>{
   let attachedResolve,started=false,detached=0;
@@ -74,4 +92,29 @@ test('detailed usage is not doubled by model.response or final result and surviv
   assert.equal(session.outputTokens,2);
   assert.equal(usageTotals(final.usage).miss,3);
   assert.equal(final.contextTokens,10);
+});
+
+test('skill cards count unique hits and show loaded titles',()=>{
+  const matches=[{id:'site/id',title:'拖动时间条'}];
+  const result={products:[{value:[{query:'会议室',matches},{query:'预定',matches}]}]};
+  assert.equal(skillStepSummary('skill.search',result),'搜索技能库 · 会议室、预定 · 命中 1 条经验\n拖动时间条');
+  assert.equal(skillStepSummary('task.load_skills',{metadata:{site_skills:matches}}),'已加载技能\n✓ 拖动时间条');
+  assert.equal(skillStepSummary('skill.search',{error:'disconnected'}),undefined);
+});
+
+test('restoring history hides skipped proposals and results only in their own run',()=>{
+  const pair=(runId,step,result,phase)=>[
+    {kind:'step',runId,step},{kind:'result',runId,step,result,phase}
+  ];
+  const keep=[
+    {kind:'message',runId:'a',text:'question'},
+    ...pair('a','7.1',{error:'Original failure'},'failed'),
+    ...pair('b','7.2',{status:'success'},'executed'),
+    ...pair('b','7.3',{status:'error',executed:false,error:'Invalid argument'},'failed'),
+    {kind:'message',runId:'b',text:'answer'}
+  ];
+  const all=[...keep,...pair('a','7.2',{status:'skipped',executed:false}),
+    ...pair('a','7.3',{},'skipped'),...pair(undefined,'8.1',{error:'Not executed: batch aborted'},'failed')];
+  assert.deepEqual(visibleTranscript(all),keep);
+  assert.equal(all.length,keep.length+6);
 });

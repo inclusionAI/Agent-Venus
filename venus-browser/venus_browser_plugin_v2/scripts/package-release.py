@@ -13,7 +13,7 @@ version = json.loads((root/'manifest.json').read_text())['version']
 out = root/'dist'
 out.mkdir(exist_ok=True)
 archive = out/f'venus-browser-agent-{version}.zip'
-files = {'LICENSE': root.parent/'LICENSE', 'local-mcp/LICENSE': root/'local-mcp/LICENSE'}
+files = {}
 for name in ['manifest.json','service-worker.js','sidepanel.html','sidepanel.js','sidepanel.css','page-assistant.js']:
     files['extension/'+name] = root/name
 for folder in ['src','assets','config','prompts']:
@@ -22,7 +22,7 @@ for folder in ['src','assets','config','prompts']:
             files['extension/'+path.relative_to(root).as_posix()] = path
 for path in (root/'local-mcp'/'venus_mcp').glob('*.py'):
     files[path.relative_to(root).as_posix()] = path
-for name in ['local-mcp/pyproject.toml','install.sh','install.ps1','install-uv.ps1','install.bat','README.md','README_EN.md','harness-sync.json']:
+for name in ['local-mcp/pyproject.toml','install.sh','install.ps1','README.md','README_EN.md','docs/leetcode-demo.gif','docs/due-diligence-demo.gif','harness-sync.json']:
     files[name] = root/name
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as bundle:
     for name,path in sorted(files.items()):

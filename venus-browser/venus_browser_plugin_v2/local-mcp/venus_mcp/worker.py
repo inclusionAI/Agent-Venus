@@ -5,10 +5,11 @@ import json
 import sys
 
 from playwright.async_api import async_playwright
-from .playwright_code import execute_python
+from pathlib import Path
+from .playwright_code import browser_code_workspace, execute_python
 
 
-async def execute(request):
+async def execute(request, activity):
     async with async_playwright() as playwright:
         browser = await playwright.chromium.connect_over_cdp(request['endpoint'], timeout=20000)
         try:
@@ -28,7 +29,12 @@ async def execute(request):
                 if not opened.done():
                     opened.set_result(dialog)
             page.on('dialog', on_dialog)
-            execution = asyncio.create_task(execute_python(request['code'], page, timeout_seconds=60))
+            async def snippet():
+                with browser_code_workspace(Path.cwd()):
+                    return await execute_python(request.get('code'), page,
+                                                script_path=request.get('script_path'),
+                                                params=request.get('params'), activity=activity)
+            execution = asyncio.create_task(snippet())
             try:
                 done, _ = await asyncio.wait([execution, opened], return_when=asyncio.FIRST_COMPLETED)
                 if opened in done:
@@ -47,12 +53,14 @@ async def execute(request):
 
 def main():
     request = json.loads(sys.stdin.readline())
+    activity = {'page_changed': False}
     try:
         with contextlib.redirect_stdout(sys.stderr):
-            value = asyncio.run(execute(request))
+            value = asyncio.run(execute(request, activity))
         result = {'value': value}
     except Exception as error:
         result = {'error': str(error)}
+    result['metadata'] = activity
     sys.stdout.write(json.dumps(result, ensure_ascii=False, allow_nan=False))
 
 

@@ -4,6 +4,7 @@ export {PROMPT_SOURCES};
 // PromptUnitCompiler.compile_static with native_tool_calling enabled.
 export function compileSystemPrompt() {
   const policy = CORE_POLICY
+    .replaceAll('{fork_policy}', '')
     .replace(/^#{1,6}[ \t]+user task[ \t]*\n[ \t]*\{task\}/gim, '')
     .replaceAll('{task}', 'the task in the initial user message')
     .replaceAll('complete the user task below.', 'complete the task in the initial user message.');

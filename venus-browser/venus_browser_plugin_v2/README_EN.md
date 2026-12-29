@@ -4,6 +4,18 @@
 
 Enter a task in Chrome’s side panel. Venus can interact with web pages, run commands and Python code through a local MCP service, and save files on your computer.
 
+**Demo · LeetCode 76, Minimum Window Substring**
+
+Venus writes Python code in the browser, runs the examples, and submits the solution. All 268 test cases pass.
+
+[![Venus writes, tests, and submits a Python solution in the LeetCode editor](./docs/leetcode-demo.gif)](./docs/leetcode-demo.gif)
+
+**Demo · Writing a company due diligence report**
+
+Venus searches public records and news coverage about 铁马量子, reviews changes to the company’s registration, and generates a due diligence report in Word and PDF formats.
+
+[![Venus researches a company and generates Word and PDF reports. The demo shows the cover and sample pages in Word.](./docs/due-diligence-demo.gif)](./docs/due-diligence-demo.gif)
+
 **Install MCP once.** The installer starts it in the background, and it starts automatically each time you sign in to your computer. You can close the installer and use the extension directly in Chrome.
 
 - New to Venus? Start with [First-time setup](#first-time-setup).
@@ -13,18 +25,25 @@ Enter a task in Chrome’s side panel. Venus can interact with web pages, run co
 
 ### 1. Install and start MCP
 
-Use Chrome 125 or later. The installer needs an internet connection and sets up Python for you. It uses mirrors in China by default.
+Use Chrome 125 or later. Download `venus-browser-agent-2.0.0.zip` and extract the entire archive. The installer needs an internet connection and sets up Python for you. It uses mirrors in China by default. You can also run the installer from the root of a source checkout.
 
-- From source, open the `venus_browser_plugin_v2/` directory in this repository.
-- From a release, extract the entire `venus-browser-agent-2.0.0.zip` archive and open the extracted folder.
+**Windows** — Open the extracted folder in File Explorer. Type `powershell` in the address bar and press Enter. Keep the folder contents together and run the following command.
 
-**Windows** — Double-click `install.bat`. Keep `install.ps1`, `install-uv.ps1`, and the other files in place. If you see `Missing install.ps1`, extract the entire archive before trying again.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Use the same command with an offline release. The installer detects the adjacent `offline` folder and verifies the bundled Python, uv and packages before installing them.
 
 **macOS and Linux** — Open a terminal in the folder containing `install.sh`. On macOS, type `cd` followed by a space, drag the extracted folder into Terminal, and press Return. Then run this command.
 
 ```sh
 sh install.sh
 ```
+
+The extension handles PDF, DOCX and PPTX locally. **Default installation skips Homebrew, APT, Poppler, LibreOffice, Tesseract and OCR language packs.** Python and package downloads still require a reachable source unless already available locally.
+
+On macOS or Linux, `VENUS_DOCUMENT_TOOLS=auto sh install.sh` optionally installs Poppler. Use `VENUS_DOCUMENT_TOOLS=required sh install.sh` to also require LibreOffice, Tesseract and English and Simplified Chinese OCR data. Both options can invoke Homebrew or APT and require network access and administrator privileges. The Windows script skips system document tools.
 
 Wait for **“Venus MCP is running in the background. You can close this terminal.”** Keep the window open long enough to copy the following details.
 
@@ -49,8 +68,8 @@ Wait for **“Venus MCP is running in the background. You can close this termina
 
 Open a regular web page, click **Venus Browser Agent** in Chrome’s Extensions menu, then click the gear in the top right of the side panel. The extension uses Chinese labels. The steps below include the labels you’ll see on screen.
 
-1. Enter the `API URL`, `Model`, and `API Key` from your model provider. Check the context window, output budget, and headroom against your model’s limits. Click **测试连接** (Test connection) to check the model.
-2. Paste the installer’s URL into **本地服务地址** (Local service URL) and its token into **本地服务连接密钥** (Connection token). The model API key and the local MCP token go in separate fields.
+1. The default model is `Agent-Venus-35BA3B`, with the literal API key `EMPTY` and the URL `https://venusapi.alipay.com/router/agent-venus-35ba3b/v1/chat/completions`. Replace all three fields if using a different provider. Check the context window, output budget, and headroom against your model’s limits. Click **测试连接** (Test connection) to check the model. The default step limit is 200 and the default temperature is 1.0. Updates preserve your saved values.
+2. The local service URL starts blank. Paste the installer’s URL into **本地服务地址** (Local service URL) and its token into **本地服务连接密钥** (Connection token). The model API key and the local MCP token go in separate fields.
 3. Click **测试本地服务** (Test local service). When **本地服务连接成功** (Connected to local service) and a task folder path appear, click **保存设置** (Save settings). You can now close the installer.
 
 ### 4. Run your first task
@@ -114,15 +133,17 @@ The installer accepts the same arguments. Restarts remember the workspace, confi
 
 ### Download sources and mirrors
 
-On Windows you can also open PowerShell in the extracted folder and run the installer directly.
+The installer prefers domestic mirrors by default. Mirror settings apply only to the installer process. Your system pip configuration stays unchanged.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
+On first online installation, the Windows, macOS and Linux installers look for Python 3.11 or later on your PATH, create a private virtual environment with `venv`, and install dependencies with its pip. Upgrades reuse the existing MCP environment and try to restore missing pip offline with `ensurepip`. Keep the underlying Python installation available. The script leaves previously installed copies of uv and Python in place.
 
-By default, Windows selects the x64 or ARM64 uv wheel from the [Tsinghua PyPI mirror](https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/uv/), verifies its SHA-256 digest, and extracts `uv.exe` directly. This works without a preinstalled Python interpreter. macOS and Linux fetch uv from the [USTC GitHub Release mirror](https://mirrors.ustc.edu.cn/help/github-release.html). All systems use that mirror for Python and the [Tsinghua PyPI mirror](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/) for packages and build dependencies.
+If the script cannot prepare a working virtual environment, it uses uv to reuse or download a managed Python 3.12. The native pip path checks `UV_DEFAULT_INDEX`, `UV_INDEX_URL`, then `PIP_INDEX_URL` in that order. An explicit index disables automatic index fallback.
 
-Mirror settings apply only to the installer process. Your system pip configuration stays unchanged. The installer reuses an existing uv-managed Python 3.12. If it needs to download Python and finds an older uv, it refreshes the installation’s uv first to avoid references to builds the mirror has removed.
+- On macOS and Linux, uv starts with the [USTC GitHub Release mirror](https://mirrors.ustc.edu.cn/help/github-release.html). If the installer script or binary download fails, including HTTP 403, the installer tries the [Tsinghua PyPI mirror](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/). It checks the uv 0.9.5 wheel against the SHA-256 digest from the [official PyPI release](https://pypi.org/project/uv/0.9.5/) before extraction. This supports Apple Silicon, Intel Macs, and Linux x86_64 and ARM64 without preinstalled Python. If the required tools or wheel are unavailable or verification fails, the official uv installer is tried next.
+- Python 3.12 uses USTC first and retries the default upstream download on failure. Packages and build dependencies use Tsinghua first, then official PyPI.
+- If a 403 is followed by a retry message, wait for the script to finish. A successful installation prints the local service URL and connection token.
+
+**Windows** downloads uv only when needed. It chooses the x64 or ARM64 wheel, tries Tsinghua first and retries from PyPI on failure. It verifies the SHA-256 digest before extracting `uv.exe`.
 
 To use official sources on macOS or Linux, run the following command. Explicit mirror overrides still take precedence.
 
@@ -134,7 +155,7 @@ On Windows, use PowerShell.
 
 ```powershell
 $env:VENUS_DOWNLOAD_SOURCE = 'official'
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 Leaving `VENUS_DOWNLOAD_SOURCE` unset is equivalent to setting it to `china`. You can override individual sources with these variables.
@@ -149,9 +170,9 @@ Leaving `VENUS_DOWNLOAD_SOURCE` unset is equivalent to setting it to `china`. Yo
 
 On Windows, setting `VENUS_UV_INSTALLER_URL` or `UV_DOWNLOAD_URL` switches from the default wheel download to the installer script. If you set either variable while investigating a 403 error, open a fresh PowerShell window or clear the overrides in the current process before retrying.
 
-Mirrors require network access. USTC retains the latest release and may redirect missing Python builds to GitHub. Synchronization delays, HTTP 403 responses, and timeouts can still interrupt installation. Choose a reachable mirror or switch explicitly to official sources. The installer does not switch automatically. If the Python download fails, the existing service keeps running.
+Explicit uv download URLs, Python mirrors and package indexes disable automatic fallback for their respective online installation steps. All sources require network access. USTC retains only the latest release, so `install.sh` refreshes an older uv before the first Python download. A failed uv or Python download leaves the existing service running.
 
-On a fresh installation, the Windows wheel installer and the USTC installer report the uv version they use. The official installer uses uv 0.9.5. The service pins Playwright to 1.56.0 and websockets to 15.0.1.
+Installation prints the selected Python or uv version. The official uv installer uses 0.9.5. The service pins Playwright to 1.56.0 and websockets to 15.0.1.
 
 ## How it works
 
@@ -169,6 +190,10 @@ Chrome side panel / page assistant
 ```
 
 ## Tools and files
+
+`gui.drag` takes `start` and `end` as screenshot coordinates `[x, y]` normalized to 0–999. Omit `phase` for a single drag that releases the left button at the endpoint. For a segmented drag, call `gui.drag({"start":[100,300],"end":[400,300],"phase":"dragging"})`, then `gui.drag({"start":[400,300],"end":[700,300],"phase":"end"})` on the same tab. You can take a screenshot or snapshot between segments. Continue from the previous endpoint.
+
+Snapshots label visible Monaco, CodeMirror 5/6, Ace, ProseMirror and Slate editors. Focus the editor before calling `gui.type` with multiple lines. Venus uses the editor API or an in-page paste event to preserve indentation and blank lines.
 
 ### Browser automation
 
@@ -207,10 +232,13 @@ When converting Markdown to Word, map headings, paragraphs, lists, and tables ex
 - Each conversation uses `<workspace root>/task-<conversation-id>`. Continuing a conversation reuses that directory.
 - Python, `command`, plan files, `review_file`, uploads, and saved PDFs share the task directory.
 - The extension temporarily stages downloads in the browser’s origin private file system (OPFS), then imports them into the local directory. A numeric suffix resolves duplicate filenames. If the import fails, the tool reports a failure.
-- `review_file` reads text, images, PDFs, DOC/DOCX, and PPT/PPTX files. Documents accept `mode` and a `pages` list of up to five page numbers per call. Install Poppler locally for PDF processing, LibreOffice for Office conversion, and Tesseract for OCR on scans.
+- `review_file` accepts a 1-based `offset` and `limit` for text lines and Jupyter notebook cells. The ordinary text budget is 25,000 estimated tokens and 256 KiB. A standalone text read may request spare context with `allow_large: true`. Images are downscaled. PDF, DOC/DOCX and PPT/PPTX accept `mode` and up to 20 pages per call, such as `pages: "3-7"` or `pages: [1,3,5]`. Read Excel with `command` and openpyxl.
+- The bundled [PDF.js](https://github.com/mozilla/pdf.js) engine handles PDFs up to 20 MiB locally. By default the tool reads all pages of PDFs up to 10 pages long, or the first 5 pages of longer files. Both `auto` and `text` extract text and attach images of pages without readable text for the configured vision model. Use `mode: "image"` to check complex tables, columns or watermarked scans. Images have a 1080-pixel long edge. Only selected page text or images go to the model. The PDF itself stays local. Split larger files or use an existing Poppler installation.
+- DOCX and PPTX default to static previews of the first five pages. Chrome renders them in a hidden sandbox without opening a tab or contacting a preview service. The tool sends the resulting images to the configured model. DOCX preview pages and fonts may differ from Word. PPTX page numbers follow slide order. Complex charts, masters and effects can differ from PowerPoint. Animations are omitted.
+- Use `mode: "text"` to read DOCX body text and tables without `pages`, or PPTX text and tables for selected slides. Legacy DOC/PPT and page-specific DOCX text extraction require LibreOffice and Poppler. Office previews accept files up to 20 MiB with decompressed parts up to 8 MiB each and 40 MiB combined. Larger files and failed renders fall back to local LibreOffice conversion if available.
 - Upgrading from the legacy JavaScript extension syncs plans for existing conversations and keeps chat history in extension storage. Files in the old private browser filesystem stay there until you move them.
 
-When a task finishes, waits for input, stops, or encounters an error, the **本次产物** (Task files) card lists files created or changed during the run. Venus compares file metadata before and after the run and shows the name, type, size, and relative path. By default, the card shows up to five files. Explicit paths in the final answer rank first, followed by exact filenames that identify a single file, then formats such as Word, Excel, PowerPoint, and PDF. If several files have the same name, Venus needs a path to distinguish them.
+When a task finishes, waits for input, stops, or encounters an error, the **本次产物** (Task files) card lists only files created or changed during the run under the workspace’s top-level `submit/` directory, including subdirectories. Files outside `submit/` are excluded from cards, counts and searches even when the final answer mentions them. This also applies to saved conversations. Venus compares file metadata before and after the run and shows the name, type, size, and relative path. By default, the card shows up to five files. Explicit paths in the final answer rank first, followed by exact filenames that identify a single file, then formats such as Word, Excel, PowerPoint, and PDF. If several files have the same name, Venus needs a path to distinguish them.
 
 Expand the list to search all results by name or path. Scripts, logs, screenshots, and raw data usually appear under **过程文件** (Intermediate files). Explicit mentions in the final answer can promote them. Grouping leaves files in place. Plans, execution traces, hidden files, dependency folders, and common temporary files are excluded. Reopening a conversation restores the saved order and checks whether the files still exist.
 
@@ -222,15 +250,33 @@ Collecting files leaves the runtime prompt and model context unchanged. To upgra
 
 | Resource | Limit |
 | --- | ---: |
-| Python snippet | 60 seconds |
-| Python process, including connection setup | 80 seconds |
-| Shell command | 120 seconds |
-| Standard output and standard error | 2 MiB each per process |
+| Python snippet | 6 seconds |
+| Python process, including connection setup | 9 seconds |
+| Shell command | 3 seconds |
+| Standard output and standard error | Returned in full |
 | File transfer | 20 MiB |
 
 Cancellation, disconnection, and timeouts terminate the execution process. POSIX systems terminate the process group and Windows uses `taskkill /T`. Completed page actions and file changes persist, so inspect the current state before retrying.
 
+Venus checks the local service every 20 seconds and waits 10 seconds for each heartbeat. Three consecutive misses trigger a timeout. Any valid service message resets the count. A closed socket ends pending requests immediately. Request timeout messages identify the operation and the wait time.
+
 **Local code runs with your user account’s permissions.** The file tools restrict paths to the task directory. Shell commands and Python imports can access resources available to your account, with no OS sandbox. The extension displays a warning in Settings. The service requires a random token and rejects ordinary web page origins. Its CDP channel uses a separate single-use random capability and exposes only task tabs controlled by the extension.
+
+## Cross-task skills
+
+After upgrading, rerun the installer and reload the extension. Choose **学习到技能库** (Learn from this run) under a finished task to start a review. The review only runs on request and can make multiple billable calls to the current model. The control shows progress, results and usage, including when you reopen a conversation.
+
+A review ends at the selected answer. It includes recent user requests, final replies or questions, and relevant browser action excerpts from the same conversation. The extension looks back up to 24 exchanges, with separate budgets of about 16,000 characters for dialogue and 10,000 for action excerpts. Long records may be shortened. Review inputs filter addresses, screenshots, snapshots and prior skill results. They can still include task text, tool arguments and file content. Start a review only if the current model may receive this information.
+
+Short tasks are reviewed across plan boundaries. Longer tasks use up to eight review packets, with one reserved for user teaching and cross-turn actions. The reviewer checks for guidance even if `update_plan.experience` is empty. Untried teaching stays in the local review report. A practiced procedure can pass review with a reminder to verify the final outcome. Lesson text and scoring reasons can use Chinese, English, or both.
+
+Expand **复盘详情** for extraction and audit results. **重试复盘** resumes from existing checkpoints. **重新复盘** requests a fresh review against existing skills. Repeated reviews of the same action run do not increase the support count. Both options can incur model charges.
+
+A fresh installation starts with an empty skill library. Search and load tools stay hidden until you choose to learn from a run and the review saves a lesson. The next task can then search for it.
+
+The default local catalog under `~/.venus-mcp/skills/` holds review records, per-site `knowledge.json` and `SKILL.md`. It survives reinstallations. With a populated library, Venus asks the model to return a plan call and `search_skills` together on the first step. If a call is missing or invalid, Venus retries up to twice. If the third attempt still fails this check, Venus skips skill search and loading for the rest of the task and runs the other calls from that attempt after normal validation. Skills are available again on the next task. Each task can search up to three times, with up to three queries per call and three matches per query. Later steps can use `load_skills` for IDs from any previous search in the task, with a combined 24,000-character budget. Step cards show queries, match counts and loaded skill titles. Set `VENUS_SITE_SKILL_DIR` in the service environment for an isolated catalog.
+
+For reusable `browser_code`, supply `code`, `script_path` and `params` once, then reuse the path with new parameters. The runtime rereads and validates the workspace script before each execution. Source is limited to 50,000 characters. The model is instructed to place final files under `submit/` in the task directory.
 
 ## Token usage and estimated costs
 
@@ -239,6 +285,8 @@ Tasks can finish without a `usage` field. When neither the run nor the conversat
 Venus sends `chat_template_kwargs: {"thinking": true}` by default. If a provider explicitly rejects that field with HTTP 400 or 422, Venus retries without it. For JSON and streaming responses, Venus reads `reasoning_content` first and falls back to `reasoning` when empty. It uses `reasoning_content` for the next request’s history.
 
 Streams must return a single choice with `index=0` and a `finish_reason` of `stop` or `tool_calls`. The `[DONE]` event only ends reading. Venus assembles tool calls by index and validates the entire batch before execution. Each call needs a unique ID, a tool name, and a complete JSON object for its arguments. Invalid batches never execute.
+
+When the main task receives `finish_reason=length`, Venus discards the entire response and retries the current step with the same confirmed progress. The first retry asks the model to shorten its response and split long code across steps. The second asks for one small, complete tool call. Retries do not consume additional task steps. Each request counts toward usage. Three consecutive truncations, including the original request, stop the task. Check the output budget in model settings and the output limit enforced by the model service.
 
 After `finish_reason`, Venus waits up to five seconds for optional usage data. During generation, 120 seconds without data triggers a timeout. If the stream breaks, Venus never automatically replays a partially received tool call.
 
@@ -259,12 +307,18 @@ Venus reads [DeepSeek cache usage fields](https://api-docs.deepseek.com/guides/k
 
 `harness-sync.json` records the reference sources and SHA-256 hashes for verification.
 
-The default native tool configuration follows `configs/default.yaml` in `browser_venus`. The system message contains the static core policy. The first user message contains the task and any images the user attached. Tool results and runtime state go to the configured model endpoint as supplied, matching `redact_sensitive: false`. Observation tools supply browser screenshots. Standalone state messages at initialization and compaction boundaries are omitted. Each new run assembles model history from step 1 while the UI retains conversation history and reuses the workspace.
+The native tools and prompts follow `browser_venus_dev`. Structured memory follows `configs/venus.yaml`, with `fork_context` disabled. The system message contains the static core policy. The current request and its attachments follow the earlier exchanges and inherited memory. Tool results and runtime state go to the configured model endpoint as supplied, matching `redact_sensitive: false`. Observation tools supply browser screenshots. Standalone state messages at initialization and compaction boundaries are omitted. Each new run assembles model history from step 1 while the UI retains conversation history and reuses the workspace.
+
+Follow-ups include earlier text requests, final answers and requests for user input. Previous exchanges have a separate budget of 8,192 estimated tokens. Recent exchanges take priority. An oversized latest exchange retains its beginning and end. Context pressure can shorten the history further without changing the complete local record. Previous tool calls, screenshots, snapshots, image attachments and reasoning are excluded.
+
+Each run inherits structured entries from the latest memory update in this conversation, including unresolved `@V` risks. Short runs without compaction preserve this memory. Step numbers restart, with earlier evidence identified by `run:<run ID>:step:<number>`. Loading history needs no extra model call. New conversations have separate history, task memory and workspace. Skills explicitly saved to the shared library remain searchable. Rerun the installer and reload the extension to enable memory inheritance. With an older MCP service, only text exchanges carry over.
+
+Each message starts a new run in the same conversation. The first successful plan operation determines which plan the run uses. Calling `create_plan` saves the previous plan under `.tmp/plans/` before writing a fresh `plan.json`. Calling `update_plan` continues the saved plan. Once a run creates or continues a plan, another `create_plan` cannot overwrite it during that run.
 
 The extension uses native function tools. It omits the Python harness’s XML, ling, and other text-based protocols, the reflection prompt, and YAML `prompt_file` switching. After editing local prompts, run `python3 scripts/sync-prompts.py`. To sync from upstream and verify the result, run these commands.
 
 ```sh
-python3 scripts/sync-prompts.py --source /path/to/browser_venus/prompts
+python3 scripts/sync-prompts.py --source /path/to/browser_venus_dev/prompts
 python3 scripts/sync-prompts.py --check
 ```
 
@@ -273,16 +327,17 @@ The release build checks that the generated module matches the prompt sources.
 ### Snapshots and dialogs
 
 - The semantic DOM collector follows `snapshot.py` and supports `preserveRefs` and bold/normal font weights for tables and options. It detects custom controls using React `onClick`, `onClickCapture`, and native `onclick` in the page’s main world. It reports `clickable`, `ref`, and `click-source` without invoking handlers.
-- If `snapshot(ref=...)` can’t find an element, it explains the fallback and captures the whole page. Duplicate refs and invisible elements still produce errors. Dropdown operations keep strict validation.
-- Each nonempty, nonterminal tool batch gets a trailing `snapshot` if it ends without an observation tool. Consecutive calls to the same observation tool keep only the last call. GUI screenshot coordinates use a normalized 0–999 scale.
-- Iframes expand in place under their DOM elements with parent and child frame IDs. Each frame has its own five-level depth limit. Captured iframes remain visible under collapsed ancestors. A regional snapshot can include child frames inside the region.
+- If `snapshot(ref=...)` can’t find an element, it captures the whole page and records the call as `snapshot()` in the action history and model context. Duplicate refs and invisible elements still produce errors. Dropdown operations keep strict validation. Refs containing whitespace also count as omitted. If serialization returns an invalid semantic snapshot, Venus retries the full page directly through CDP within the original deadline.
+- Venus checks for a missing observation after a browser interaction. Read-only Python, commands, plans and skill operations do not trigger an automatic snapshot. Identical consecutive automatic snapshots are omitted from history. Consecutive calls to the same observation tool keep the last call. Snapshots are capped at 100,000 characters. The former 5,000-character limit on `command` and `browser_code` results and errors is removed. GUI coordinates range from 0 to 999.
+- Iframes expand in place under their DOM elements with parent and child frame IDs. Each frame has its own four-level depth limit. Captured iframes remain visible under collapsed ancestors. A regional snapshot can include child frames inside the region.
 - A snapshot has a three-second total timeout and a one-second child-frame capture timeout. Partial results are marked, and ref allocation stops when continuing could create duplicates. `find_pattern` searches the full semantic tree and preserves frame and ancestor paths.
 - Use `handle_dialog` with the observed ID for native `alert`, `confirm`, `prompt`, and `beforeunload` dialogs. If a dialog interrupts `browser_code`, Venus cancels the remaining Python statements and leaves the dialog for explicit handling. It never automatically repeats the interrupted action.
 
 ### Context compaction
 
-- The extension compacts every **50 steps** by default. It preserves older `<conclusion>` text and task tool calls with their results. Recent native calls remain paired with their responses. The latest tool response includes the current runtime state.
-- Token pressure compaction is on by default. The context window is 262144 tokens, with an output budget (`max_tokens`) of 16384 tokens and 65536 tokens of headroom. The threshold is `min(window × 0.8, window − output budget − headroom)`. Under the defaults, estimated input above **180224 tokens** triggers early compaction and resets the 50-step interval. Clear the context window field and save to use periodic compaction alone.
+- After a successful `update_plan` changes a node to `completed` or `blocked`, Venus checks the estimated input for the next step. Plan compaction and the associated memory update run only above 66% of the configured context window. For the default 262,144-token window, the first qualifying input is 173,016 tokens. Skipped transitions do not trigger compaction later. The triggering batch, task tool results and loaded skills remain. At each new boundary a separate request to the configured model updates structured memory, including progress, evidence, artifacts, blockers, data contracts and next steps. Its default view budget is 8,192 estimated tokens. A failed update keeps the last good entries, shows recent results and retries the uncovered interval at the next boundary. The view and journal live under `.tmp/memory/` in the workspace.
+- Entries such as `@V1` flag evidence gaps or contradictions that could affect a deliverable. Before delivery, the model should check the cited records, correct unsupported claims or disclose unresolved gaps. Completing a plan alone does not clear a risk. Look for `V1` and similar keys under `entries` in `.tmp/memory/working_memory.json`. The adjacent `memory_history.jsonl` records changes. The risk list uses up to 450 estimated tokens or one third of the memory budget, whichever is smaller. `@V0` indicates that some saved risks did not fit in the current view.
+- Token pressure compaction is enabled by default. With a 262144-token window, 16384 output tokens and 65536 reserved tokens, the threshold is 180224 using `min(window × 0.8, window − output budget − headroom)`. Clearing the window disables pressure compaction. The plan check still uses 66% of the default window.
 - With pressure compaction enabled, Venus uses the previous batch of tool results to estimate the next batch’s cost at a compaction boundary. If the current or projected estimate exceeds the threshold, it keeps only the newest third of summaries. It reports an error only if the current estimate still exceeds the budget after trimming.
 - The base estimate divides the UTF-8 byte count of serialized text, including tool schemas, by three. Images and message overhead count separately. When history is stable, Venus adds new content to the previous request’s measured prompt and completion tokens. It recalibrates after compaction and records context assembly and compaction in the event log.
 
@@ -313,7 +368,7 @@ In another terminal, run the checks you need. Replace the example harness and Ch
 ```sh
 npm test
 npm run check
-VENUS_HARNESS_ROOT=/path/to/browser_venus python3 tests/context_parity.py
+VENUS_HARNESS_ROOT=/path/to/browser_venus_dev python3 tests/context_parity.py
 .venv/bin/python -m unittest discover -s local-mcp/tests -v
 VENUS_TEST_CHROME=/path/to/chrome .venv/bin/python tests/local_mcp_integration.py
 VENUS_TEST_CHROME=/path/to/chrome .venv/bin/python tests/token_settlement_integration.py
@@ -322,11 +377,11 @@ VENUS_TEST_HEADED=1 VENUS_TEST_CHROME=/path/to/chrome .venv/bin/python tests/bac
 npm run build
 ```
 
-Integration tests use a real Chrome extension, the local MCP service, and a deterministic mock model. They make no paid model API calls.
+Integration tests use a real Chrome extension, the local MCP service, and a deterministic mock model. They make no paid model API calls. The legacy JavaScript tests in `tests/legacy-v2/` remain available for migration reference and are outside the current test suite.
 
 - `local_mcp_integration.py` exercises Python page and iframe operations, uploads, local downloads, reconnection, dialogs, and the model tool loop.
 - `token_settlement_integration.py` checks the usage display, history after refresh, cumulative usage when continuing a conversation, and cost recording for truncated output.
 - `artifact_cards_integration.py` checks new and updated files, folder buttons, history restoration, deleted files, and results retained after stopping. It mocks the OS file manager launch to avoid opening desktop windows.
 - `background_browser_integration.py` uses a separate Chrome window to simulate foreground work. It checks background navigation, Python typing and clicks, tab switching, new-window links, `window.open`, POST forms, screenshots, continued execution with the panel obscured, and restoration of page behavior. On Linux without a display, use `xvfb-run -a env VENUS_TEST_HEADED=1 ...`. Headless runs cover baseline behavior only. Check window focus in headed mode and verify macOS Spaces on a Mac.
 
-`npm run build` creates `dist/venus-browser-agent-2.0.0.zip` and a SHA-256 checksum file. The archive includes both READMEs, the loadable extension, installation scripts, and Python service source. The build uses an allowlist that excludes API keys, `.local.json` files, local environments, and task files.
+`npm run build` creates `dist/venus-browser-agent-2.0.0.zip` and a SHA-256 checksum file. The archive includes both READMEs, the loadable extension, installation scripts, and Python service source. The build uses an allowlist that excludes API keys, `.local.json` files, local environments, and task files. You can skip the old playwright-crx build. Before releasing, verify installation and integration on the target macOS and Windows machines.

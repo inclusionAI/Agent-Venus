@@ -1,14 +1,8 @@
-// Adapt tool values for the browser transport.
+// Message formatting ported from venus_tool/context_compiler.py and
+// midtrain_messages.py. Transport-specific tool values are adapted here.
 import {cleanUrl} from './snapshot.js';
 
-export const taskTools=new Set(['create_plan','update_plan','finished','call_user']);
-const limitedTools=new Set(['browser_code','command']);
-export function limitActionText(text,max=5000) {
-  const chars=Array.from(String(text));
-  if(chars.length<=max)return String(text);
-  const suffix=`\n[TRUNCATED: action output was ${chars.length} characters; limited to ${max} characters including this notice. Narrow the query or read a smaller section.]`;
-  return chars.slice(0,Math.max(0,max-suffix.length)).join('')+suffix;
-}
+export const taskTools=new Set(['create_plan','update_plan','finished','call_user','load_skills']);
 export function historyResponseText(message,compacted=false) {
   let content=String(message.content||'').trim();
   try {const parsed=JSON.parse(content);if(parsed&&typeof parsed==='object'&&Array.isArray(parsed.native_tool_calls))content='';}catch{}
@@ -89,14 +83,6 @@ export function nativeToolReply(call,record) {
     const marker=attachToolImage(reply,{type:'image_url',image_url:{url:record.image||raw.image}});
     reply.content.result.value=[...(reply.content.result.value||[]),{type:'image',images:marker}];
   }
-  if(limitedTools.has(name)) {
-    if(error)reply.content.result.error=limitActionText(error);
-    value=reply.content.result.value;
-    if(value) {
-      const textProducts=value.filter(p=>p.type!=='image'),imageProducts=value.filter(p=>p.type==='image'),serialized=JSON.stringify(textProducts);
-      if(Array.from(serialized).length>5000)reply.content.result.value=[{type:'text',text:limitActionText(serialized)},...imageProducts];
-    }
-  }
   return reply;
 }
 export function attachToolImage(reply,image) {
@@ -118,21 +104,16 @@ export function serializeToolReply(reply) {
 }
 
 export function currentRuntimeText(state,cutoff) {
-  const counts=new Map();
-  for(const turn of state.turns||[])for(const result of turn.results||[])if(['snapshot','find_pattern'].includes(result.name)) {
-    const page=result.page||result.result||{},key=JSON.stringify([page.page_id||'',cleanUrl(page.url||'')]);counts.set(key,(counts.get(key)||0)+1);
-  }
   const quote=value=>{
     const text=String(value??''),delimiter=text.includes("'")&&!text.includes('"')?'"':"'";
     return delimiter+text.replace(/\\/g,'\\\\').replaceAll(delimiter,'\\'+delimiter).replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')+delimiter;
   };
   const tabs=(state.tabs||[]).map(tab=>{
     const id=tab.page_id||tab.targetId||'',url=cleanUrl(tab.url||'');
-    return `- index=${tab.index} page_id=${id} active=${tab.active?'True':'False'} url=${quote(url)} title=${quote(tab.title)} this page has been snapshot or searched for ${counts.get(JSON.stringify([id,url]))||0} times.`;
+    return `- index=${tab.index} page_id=${id} active=${tab.active?'True':'False'} url=${quote(url)} title=${quote(tab.title)}`;
   });
-  const artifacts=(state.contextArtifacts||[]).slice(-20).map(file=>typeof file==='string'?`- kind=file path=${quote(file)}`:`- kind=${file.kind||file.type||'file'} path=${quote(file.path||file.name)}`);
+  const files=state.workspaceFiles||'workspace_changes:\n(none)\nrecent_files:\n(none)';
   const platform={mac:'macOS',macos:'macOS',darwin:'macOS',linux:'Linux',windows:'Windows'}[String(state.platform||'').toLowerCase()]||state.platform||'unknown';
   let feedback=state.step-1>cutoff&&state.feedback?state.feedback:'(none)';
-  const last=state.turns?.at(-1)?.results?.at(-1);if(limitedTools.has(last?.name))feedback=limitActionText(feedback);
-  return `<runtime_state>\nBrowser platform: ${platform}.\nstatus=${state.status||'running'} step=${state.step}/${state.maxSteps??''}\nworkspace_path:${state.workspaceLocation?.path||''}\nruntime_feedback=${feedback}\ntabs:\n${tabs.join('\n')||'- (none)'}\nartifacts:\n${artifacts.join('\n')||'- (none)'}\n</runtime_state>`;
+  return `<runtime_state>\nBrowser platform: ${platform}.\nstatus=${state.status||'running'} step=${state.step}/${state.maxSteps??''}\nworkspace_path:${state.workspaceLocation?.path||''}\nruntime_feedback=${feedback}\ntabs:\n${tabs.join('\n')||'- (none)'}\n${files}\n</runtime_state>`;
 }

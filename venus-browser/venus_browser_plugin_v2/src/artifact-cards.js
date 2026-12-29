@@ -9,10 +9,13 @@ function element(tag, className, text) {
 }
 
 export function renderArtifactCards(parent, bundle, {conversationId, request, answer=''}) {
-  if(!bundle || (!bundle.files?.length && !bundle.warning))return;
+  if(!bundle)return;
+  const {main,other,process}=presentArtifacts(bundle.files||[],answer,bundle.workspacePath);
+  const count=main.length+other.length+process.length;
+  if(!count && !bundle.warning)return;
   const section=element('section','artifact-section');
   section.setAttribute('aria-label','本次产物');
-  section.append(element('h3','artifact-heading',`本次产物${bundle.files.length?' · '+bundle.files.length:''}`));
+  section.append(element('h3','artifact-heading',`本次产物${count?' · '+count:''}`));
   const root=element('div','artifact-root',bundle.workspacePath);
   root.title=bundle.workspacePath;
   section.append(root);
@@ -44,7 +47,6 @@ export function renderArtifactCards(parent, bundle, {conversationId, request, an
     cards.set(file.path,{file,status,row});
     return row;
   }
-  const {main,other,process}=presentArtifacts(bundle.files,answer,bundle.workspacePath);
   const primary=element('div','artifact-primary');
   for(const file of main)primary.append(card(file));
   section.append(primary);

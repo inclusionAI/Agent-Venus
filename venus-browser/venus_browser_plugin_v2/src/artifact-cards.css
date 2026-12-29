@@ -1,3 +1,4 @@
+@import url('./skill-review.css');
 .artifact-section { margin: 14px 0; min-width: 0; }
 .artifact-heading { margin: 0 0 6px; color: var(--ink); font-size: 13px; }
 .artifact-root, .artifact-path { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; line-height: 1.5; }

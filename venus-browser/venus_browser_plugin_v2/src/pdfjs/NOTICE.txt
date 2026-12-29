@@ -1,0 +1,9 @@
+PDF.js 6.5.438, Mozilla Foundation, Apache-2.0 (see LICENSE)
+https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+npm package pdfjs-dist@6.5.438
+SHA-512 (base64) vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==
+
+Unmodified legacy/build/pdf.min.mjs and legacy/build/pdf.worker.min.mjs,
+cmaps/, standard_fonts/, and the JavaScript JBIG2 and OpenJPEG decoders from
+wasm/. The accompanying licenses are included in the corresponding directories.
+No viewer, scripting engine, external asset service or WebAssembly is required.

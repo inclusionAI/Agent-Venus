@@ -7,8 +7,31 @@ export class LocalWorkspace extends Workspace {
     const result = await this.client.workspace(this.id, 'read', {path});
     return new File([Uint8Array.from(atob(result.data), c => c.charCodeAt(0))], path.split('/').at(-1), {type: result.type});
   }
-  async review(path,options={}) {
-    const result=await this.client.workspace(this.id,'review',{path,pages:options.pages,mode:options.mode});
+  async review(path,options={},largeBudget=0) {
+    const params={path,pages:options.pages,mode:options.mode,offset:options.offset,limit:options.limit,allow_large:options.allow_large,largeBudget};
+    const browserPreview = /\.pdf$/i.test(path.trim()) ||
+      (/\.(docx|pptx)$/i.test(path.trim()) && options.mode !== 'text');
+    const result=await this.client.workspace(this.id,'review',browserPreview ? {...params,browserPreview} : params);
+    if (result.products?.[0]?.type === 'pdf-preview') {
+      const {previewPdf} = await import('./pdf-preview.js');
+      return previewPdf(result,this.client.signal);
+    }
+    if (result.products?.[0]?.type === 'office-preview') {
+      const {previewOffice} = await import('./office-preview.js');
+      try {
+        return await previewOffice(result,this.client.signal);
+      } catch (error) {
+        this.client.signal?.throwIfAborted();
+        if (error.message.startsWith('Page out of range')) throw error;
+        // An installed Office converter can still handle unsupported files.
+        try {
+          return await this.attachProductImages(await this.client.workspace(this.id,'review',params));
+        } catch (fallback) {
+          this.client.signal?.throwIfAborted();
+          throw new Error(`Browser preview failed: ${error.message}. ${fallback.message} Try mode="text" without pages.`);
+        }
+      }
+    }
     return this.attachProductImages(result);
   }
   async attachProductImages(result) {

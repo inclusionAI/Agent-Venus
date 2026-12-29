@@ -3,7 +3,6 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-license = {file = "LICENSE"}
 name = "venus-local-mcp"
 version = "0.1.0"
 description = "Local command and Python Playwright tools for Venus Chrome extension"
@@ -14,6 +13,7 @@ dependencies = [
     "python-docx==1.2.0",
     "python-pptx==1.0.2",
     "openpyxl==3.1.5",
+    "Pillow>=10",
 ]
 
 [project.scripts]

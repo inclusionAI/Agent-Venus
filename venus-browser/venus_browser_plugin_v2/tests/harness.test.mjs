@@ -16,7 +16,7 @@ test('plan updates are atomic, derive parent statuses, and invalidate evidence w
 });
 test('context compaction retains complete call-result pairs and repairs interrupted calls',()=>{
  const turns=Array.from({length:16},(_,i)=>({step:i,message:{role:'assistant',content:'observed',tool_calls:[{id:`c${i}`,type:'function',function:{name:'snapshot',arguments:'{}'}}]},results:i===15?[]:[{id:`c${i}`,name:'snapshot',ok:true,result:{text:'ok'}}]}));
- const messages=compileContext({turns,task:'continue',userTurns:[],observation:{},plan:null},{compactIntervals:10});
+ const messages=compileContext({turns,task:'continue',userTurns:[],observation:{},plan:null,contextCompaction:{cutoff:10}});
  const calls=messages.filter(m=>m.tool_calls).flatMap(m=>m.tool_calls.map(c=>c.id));
  assert.deepEqual(calls,['c11','c12','c13','c14','c15']);assert.deepEqual(messages.filter(m=>m.role==='tool').map(m=>m.tool_call_id),calls);
  assert.match(messages.find(m=>m.tool_call_id==='c15').content,/Tool call was not executed/);

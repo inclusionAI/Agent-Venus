@@ -1,0 +1,10 @@
+docx-preview 0.4.1 (Apache-2.0, see docx-preview.LICENSE.txt)
+https://github.com/VolodymyrBaydalka/docxjs
+The browser build from the npm package is used with a local OfficeZip adapter.
+The source map link has been removed.
+npm tarball SHA-256 b5c34d9fb04b3d70ba8cde8a71e2d361325993652ea917817654ed9431750432
+
+pptx-browser 4.1.5 (MIT, see pptx-browser.LICENSE.txt)
+https://github.com/bowespublishing/pptx-browser
+The static canvas renderer was bundled without online fonts, ZIP decoding,
+editing or playback. See scripts/build-pptx-preview.py for the exact changes.

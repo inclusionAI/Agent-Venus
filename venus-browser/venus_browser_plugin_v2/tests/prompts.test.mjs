@@ -1,4 +1,3 @@
-import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -15,12 +14,12 @@ test('generated prompts and source hashes match the checked-in upstream template
  }
 });
 test('default core/native templates match the source harness byte for byte when installed',t=>{
- const root=process.env.VENUS_HARNESS_ROOT||fileURLToPath(new URL('../../',import.meta.url));
+ const root=process.env.VENUS_HARNESS_ROOT||'/data2/yunzhu/code/browser-use/browser_venus_dev';
  if(!existsSync(root+'/prompts/unified_core_policy_1.txt')){t.skip('Upstream harness is not installed');return;}
  for(const entry of PROMPT_SOURCES)assert.deepEqual(readFileSync(new URL('../'+entry.file,import.meta.url)),readFileSync(root+'/'+entry.file));
 });
 test('native system message is static and contains only the rendered core policy',()=>{
- const core=CORE_POLICY.replace('### User Task\n{task}','').replace('complete the user task below.','complete the task in the initial user message.').trim();
+ const core=CORE_POLICY.replace('{fork_policy}','').replace('### User Task\n{task}','').replace('complete the user task below.','complete the task in the initial user message.').trim();
  assert.equal(compileSystemPrompt(),`<core_policy>\n${core}\n</core_policy>`);
 });
 test('task text occurs once at user authority, even when it contains prompt markup',()=>{

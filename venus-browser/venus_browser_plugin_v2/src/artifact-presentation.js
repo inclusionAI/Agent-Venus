@@ -1,4 +1,4 @@
-import { artifactType } from './artifacts.js';
+import { artifactType, isSubmitFile } from './artifacts.js';
 
 const DOCUMENTS=new Set(['doc','docx','xls','xlsx','ppt','pptx','pdf']);
 const IMAGES=new Set(['png','jpg','jpeg','webp','gif']);
@@ -18,6 +18,8 @@ function referenceIn(text,path) {
 // This only prioritizes presentation. It never changes the artifact inventory,
 // moves files or asks the model to produce another answer.
 export function presentArtifacts(files,answer='',workspacePath='',limit=5) {
+  // Older conversations saved the entire workspace. Filter before matching names.
+  files=files.filter(isSubmitFile);
   const windows=/^(?:[a-z]:[\\/]|\\\\)/i.test(workspacePath);
   const root=normalize(workspacePath,windows).replace(/\/$/,'');
   const text=normalize(String(answer).replace(/(?:%[\da-f]{2})+/gi,value=>{

@@ -124,8 +124,9 @@ def main():
                         for path in sorted(offline.rglob('*')) if path.is_file()}}
         (offline/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
         (release/'OFFLINE-INSTALL.txt').write_text(
-            f'Windows {args.arch} offline installer\n\nExtract the ENTIRE archive, then double-click install.bat.\n'
-            'Do not move the offline folder away from install.bat. No Python or uv download is required.\n'
+            f'Windows {args.arch} offline installer\n\nExtract the entire archive. Open PowerShell in that folder and run\n'
+            'powershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1\n'
+            'Keep the offline folder beside install.ps1. No Python or uv download is required.\n'
             'Copy the service URL and connection token into the extension settings after installation.\n'
             'Installation is offline; model API calls and browsing still need network access.\n', encoding='utf-8')
         with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as bundle:

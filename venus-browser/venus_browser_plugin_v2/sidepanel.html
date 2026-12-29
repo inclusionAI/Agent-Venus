@@ -62,11 +62,11 @@
         <div class="runtime-fields">
           <label class="field">
             <span>最大步数</span>
-            <input id="max-steps" type="number" min="1" max="500" step="1" value="15" inputmode="numeric">
+            <input id="max-steps" type="number" min="1" max="500" step="1" value="200" inputmode="numeric">
           </label>
           <label class="field">
             <span>Temperature</span>
-            <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.5" inputmode="decimal">
+            <input id="temperature" type="number" min="0" max="2" step="0.1" value="1.0" inputmode="decimal">
           </label>
         </div>
 
@@ -84,11 +84,11 @@
         </label>
         <p class="security-note">默认仅保存在当前浏览器会话。插件端无法提供服务端级别的密钥保密。</p>
 
-        <label class="field"><span>本地服务地址</span><input id="local-mcp-url" type="text" value="ws://127.0.0.1:38765/mcp"></label>
+        <label class="field"><span>本地服务地址</span><input id="local-mcp-url" type="text" placeholder="请粘贴启动服务时显示的完整地址"></label>
         <p class="security-note">请填写安装或启动终端显示的完整地址；端口被占用时服务会自动更换。</p>
         <label class="field"><span>本地服务连接密钥</span><input id="local-mcp-token" type="password" autocomplete="off" placeholder="启动服务后显示的 Connection token"></label>
         <p class="security-note">任务可以通过本地服务执行 Python 和命令，并读写本机文件。</p>
-        <label class="field"><span>模型上下文窗口（tokens）</span><input id="context-window" type="number" min="1" value="262144" placeholder="留空仅按步数压缩"></label>
+        <label class="field"><span>模型上下文窗口（tokens）</span><input id="context-window" type="number" min="1" value="262144" placeholder="留空仅按计划节点压缩"></label>
         <label class="field"><span>输出预算（tokens）</span><input id="context-output" type="number" min="1" value="16384"></label>
         <label class="field"><span>上下文预留（tokens）</span><input id="context-headroom" type="number" min="0" value="65536"></label>
         <div class="field">

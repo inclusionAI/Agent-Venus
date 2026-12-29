@@ -13,12 +13,16 @@ function aggregate(children) {
   return s.size === 1 && s.has('completed') ? 'completed' : s.size === 1 && s.has('pending') ? 'pending'
     : s.has('blocked') && [...s].every(x => ['blocked','completed'].includes(x)) ? 'blocked' : 'in_progress';
 }
+function mode(value='undecided') {
+  if(!['undecided','sequential'].includes(value))throw new Error('Invalid sequential plan execution_mode');
+  return value;
+}
 function node(spec, plan, depth = 0) {
   if (depth > 30 || plan.next_id > 2000) throw new Error('Plan is too large');
-  object(spec, ['task','children','status'], ['task']);
+  object(spec, ['task','children','status','execution_mode'], ['task']);
   if ('status' in spec && spec.status !== 'pending') throw new Error('New plan nodes must start pending; use update_plan after verification');
   if (spec.children !== undefined && !Array.isArray(spec.children)) throw new Error('children must be an array');
-  const n = {id:`n${plan.next_id++}`,task:text(spec.task,true),status:'pending',result:'',evidence:[],children:[]};
+  const n = {id:`n${plan.next_id++}`,task:text(spec.task,true),status:'pending',execution_mode:mode(spec.execution_mode),result:'',evidence:[],children:[]};
   n.children = (spec.children || []).map(c => node(c,plan,depth+1)); return n;
 }
 export function createPlan(spec, existing = null) {
@@ -31,7 +35,7 @@ export function planChanges(before,after) {
   function flatten(plan) {
     const nodes={};
     function visit(n,parent) {
-      nodes[n.id]={parent_id:parent,task:n.task,status:n.status,result:n.result,evidence:structuredClone(n.evidence),child_ids:n.children.map(c=>c.id)};
+      nodes[n.id]={parent_id:parent,task:n.task,status:n.status,execution_mode:mode(n.execution_mode),result:n.result,evidence:structuredClone(n.evidence),child_ids:n.children.map(c=>c.id)};
       n.children.forEach(child=>visit(child,n.id));
     }
     if(plan)visit(plan.root,null);return nodes;
@@ -50,9 +54,10 @@ export function planChanges(before,after) {
   if(removed.length)delta.removed=removed;
   return delta;
 }
-export function updatePlan(existing, operations) {
+export function updatePlan(existing, operations, experience='') {
   if (!existing) throw new Error('Create a plan first');
-  if (!Array.isArray(operations) || !operations.length) throw new Error('operations must be a nonempty array');
+  if (!Array.isArray(operations)) throw new Error('operations must be an array');
+  text(experience);
   const p = structuredClone(existing);
   const parentStatuses = new Map();
   function locate(id, n=p.root, ancestors=[]) {
@@ -63,10 +68,11 @@ export function updatePlan(existing, operations) {
   const invalidate = nodes => nodes.forEach(n => { n.result='';n.evidence=[]; });
   for (const op of operations) {
     if(op.op === 'update_node') {
-      object(op,['op','node_id','task','status','result','evidence'],['op','node_id']);
+      object(op,['op','node_id','task','status','result','evidence','execution_mode'],['op','node_id']);
       if(Object.keys(op).length===2)throw new Error('No update fields');
       const {n,ancestors}=find(op.node_id), changes={};
-      for(const k of ['task','status','result','evidence']) if(k in op) {
+      for(const k of ['task','status','result','evidence','execution_mode']) if(k in op) {
+        if(k==='execution_mode'){changes[k]=mode(op[k]);continue;}
         if(k==='status') {
           if(!statuses.includes(op[k]))throw new Error(`Invalid plan status: ${op[k]}`);
           // A parent status is an assertion about the final batch, not an override.
@@ -79,16 +85,16 @@ export function updatePlan(existing, operations) {
         } else changes[k]=text(op[k],k==='task');
       }
       if(Object.keys(changes).some(k=>JSON.stringify(changes[k])!==JSON.stringify(n[k]))) {
-        invalidate(ancestors);
+        if(Object.keys(changes).some(k=>k!=='execution_mode'&&JSON.stringify(changes[k])!==JSON.stringify(n[k])))invalidate(ancestors);
         const changedTask='task' in changes && changes.task!==n.task;
         if(changedTask || (n.status==='completed' && changes.status && changes.status!=='completed'))invalidate([n]);
         if(changedTask && !n.children.length)n.status='pending';
         Object.assign(n,changes);
       }
     } else if(op.op==='add_child') {
-      object(op,['op','parent_id','task','children','status'],['op','parent_id','task']);
+      object(op,['op','parent_id','task','children','status','execution_mode'],['op','parent_id','task']);
       const {n,ancestors}=find(op.parent_id);
-      n.children.push(node({task:op.task,...('children' in op ? {children:op.children}:{}),...('status' in op ? {status:op.status}:{})},p));invalidate([...ancestors,n]);
+      n.children.push(node({task:op.task,execution_mode:op.execution_mode,...('children' in op ? {children:op.children}:{}),...('status' in op ? {status:op.status}:{})},p));invalidate([...ancestors,n]);
     } else if(op.op==='remove_subtree') {
       object(op,['op','node_id','reason'],['op','node_id','reason']);text(op.reason,true);
       const {n,ancestors}=find(op.node_id), parent=ancestors.at(-1);
@@ -105,5 +111,5 @@ export function updatePlan(existing, operations) {
       throw new Error(`Parent node ${id} status conflict: requested ${requested}, but children derive ${found.n.status} after this batch. Update the child statuses or use ${found.n.status} for the parent`);
     }
   }
-  p.revision++;return p;
+  p.revision++;(p.experiences??=[]).push({revision:p.revision,experience});return p;
 }

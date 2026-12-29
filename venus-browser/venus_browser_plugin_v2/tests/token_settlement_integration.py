@@ -16,7 +16,13 @@ async def main():
     release_stream = asyncio.Event()
     async def model(request):
         calls.append(await request.json())
-        if len(calls) == 4:
+        if len(calls) == 6:
+            # A partial command from a length-limited SSE response must never run.
+            tool = {'index': 0, 'id': 'discarded', 'type': 'function',
+                    'function': {'name': 'command', 'arguments': '{"cmd":"partial-command'}}
+            chunk = {'choices': [{'index': 0, 'delta': {'tool_calls': [tool]}, 'finish_reason': 'length'}]}
+            return web.Response(text=f'data: {json.dumps(chunk)}\n\ndata: [DONE]\n\n', content_type='text/event-stream')
+        if len(calls) == 7:
             # Some providers send DONE without usage and keep the response open.
             stream = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
             await stream.prepare(request)
@@ -29,7 +35,7 @@ async def main():
         return web.json_response({
             'choices': [{'message': {'role': 'assistant', 'content': '<conclusion>Observed: test. Result: verified. Next: finish.</conclusion>',
                 'tool_calls': [{'id': f'finish-{len(calls)}', 'type': 'function', 'function': {'name': 'finished', 'arguments': '{"content":"结算验证完成"}'}}]},
-                'finish_reason': 'length' if len(calls) == 3 else 'tool_calls'}],
+                'finish_reason': 'length' if 3 <= len(calls) <= 5 else 'tool_calls'}],
             'usage': {'prompt_tokens': 8000, 'prompt_cache_hit_tokens': 6000, 'prompt_cache_miss_tokens': 2000, 'completion_tokens': 100}})
     app = web.Application()
     app.router.add_post('/v1/chat/completions', model)
@@ -46,7 +52,7 @@ async def main():
                 service.port = server.sockets[0].getsockname()[1]
                 async with async_playwright() as p:
                     browser = await p.chromium.launch_persistent_context(str(Path(tmp)/'profile'),
-                        executable_path=os.environ.get('VENUS_TEST_CHROME', None),
+                        executable_path=os.environ.get('VENUS_TEST_CHROME', '/home/yunzhu/.cache/ms-playwright/chromium-1187/chrome-linux/chrome'),
                         headless=True, viewport={'width': 480, 'height': 1050}, ignore_default_args=['--disable-extensions'],
                         args=[f'--disable-extensions-except={ROOT}', f'--load-extension={ROOT}', '--no-sandbox'])
                     try:
@@ -81,15 +87,20 @@ async def main():
                         await ready()
                         assert first == await panel.locator('.message.agent').last.inner_text()
                         second = await run_task(2, '.message.agent')
+                        assert calls[1]['messages'][1:]==[
+                            {'role':'user','content':'验证结算 1'},
+                            {'role':'assistant','content':'结算验证完成'},
+                            {'role':'user','content':'验证结算 2'}]
                         assert '会话累计\n输入（缓存命中）：12,000 token' in second, second
                         assert '输入（缓存未命中）：4,000 token' in second, second
                         assert '输出：200 token' in second, second
                         assert second.count('输入（缓存命中）：6,000 token') == 1, second
                         await panel.screenshot(path='/tmp/venus-token-settlement.png')
                         third = await run_task(3, '.message.error')
-                        assert '模型输出被截断' in third, third
-                        assert '会话累计\n输入（缓存命中）：18,000 token' in third, third
+                        assert '模型输出被截断' in third and '连续 3 次' in third, third
+                        assert '会话累计\n输入（缓存命中）：30,000 token' in third, third
                         assert '输出：300 token' in third, third
+                        assert '输出：500 token' in third, third
                         state = await panel.evaluate('''async()=>{
                             const {ConversationStore}=await import('./src/conversation-store.js');
                             const {store}=await import('./src/storage.js');
@@ -99,7 +110,7 @@ async def main():
                             return {cost:usageCost(state.totalUsage),usage:state.totalUsage};
                         }''')
                         assert f'¥{state["cost"]["minimum"]:.6f}' in third, third
-                        assert state['usage']['peak']['requests'] + state['usage']['offPeak']['requests'] == 3
+                        assert state['usage']['peak']['requests'] + state['usage']['offPeak']['requests'] == 5
                         await panel.locator('#clear-chat').evaluate('el=>el.click()')
                         await expect(panel.locator('#status-label')).to_have_text('新会话')
                         fourth = await asyncio.wait_for(run_task(4, '.message.agent'), timeout=5)
@@ -109,7 +120,11 @@ async def main():
                         assert 'DeepSeek Flash' not in fourth and '当前上下文 token' not in fourth, fourth
                         assert await panel.locator('.message.error').count() == 0
                         assert not errors, errors
-                        assert len(calls) == 4
+                        assert len(calls) == 7
+                        assert calls[5]['messages'][1:]==[{'role':'user','content':'验证结算 4'}]
+                        assert calls[6]['messages'][:-1] == calls[5]['messages']
+                        assert 'output limit' in calls[6]['messages'][-1]['content']
+                        assert 'partial-command' not in str(calls[6])
                         assert all(body.get('chat_template_kwargs') == {'thinking': True} for body in calls)
                         print('Settlement UI, reload, continuation, error billing and SSE without usage passed.', flush=True)
                     finally:

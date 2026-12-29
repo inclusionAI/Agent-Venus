@@ -37,12 +37,13 @@ test('Office history retains complete tool products until the context checkpoint
 
 test('Office paging arguments are exposed and corrupt/non-ZIP documents fail clearly',()=>{
   const definition=TOOL_DEFINITIONS.find(t=>t.function.name==='review_file').function;
-  assert.equal(definition.strict,false);
+  assert.equal(definition.strict,true);
   const schema=definition.parameters;
   validateValue({file_name:'report.docx'},schema);
   validateValue({file_name:'report.pptx',pages:[2],mode:'image'},schema);
   assert.throws(()=>validateValue({file_name:'report.pdf',pages:[0]},schema));
-  assert.throws(()=>validateValue({file_name:'report.docx',offset:2},schema));
+  validateValue({file_name:'report.txt',offset:2,limit:5,allow_large:true},schema);
+  assert.throws(()=>validateValue({file_name:'report.txt',offset:0},schema));
   assert.throws(()=>new OfficeZip(new Uint8Array(10)),/ZIP/);
   assert.throws(()=>new OfficeZip(new TextEncoder().encode('not an office archive'.repeat(5))),/ZIP/);
 });

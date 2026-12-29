@@ -1,6 +1,16 @@
+import { identifyEditor, insertEditorText } from './editor-input.js';
 import { pageDOM } from './page-dom.js';
 import { Snapshotter } from './snapshot.js';
 import { base64 } from './workspace.js';
+const interruptsDrag=new Set(['click','double_click','triple_click','long_press','scroll','type','hotkey',
+  'launch','tab_select','tab_close','press_back','upload','select_dropdown']);
+function viewportPoint(p,meta) {
+  if(!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||v<0||v>999))throw new Error('Expected normalized screenshot coordinates in [0, 999]');
+  return p.map((v,i)=>{
+    const dimension=i===0?meta.width:meta.height;
+    return Math.min(Math.floor(v/999*dimension),dimension-1);
+  });
+}
 export const delay=(ms,signal)=>new Promise((resolve,reject)=>{
   signal?.throwIfAborted();
   const abort=()=>{clearTimeout(t);reject(signal.reason);};
@@ -12,8 +22,15 @@ export class BrowserExecutor {
     Object.assign(this,{bridge,workspace,signal,local});this.children=new Map();this.refs=new Map();this.pageContexts=new Map();this.frameOrder=new Map();this.frameSequence=0;this.snapshotter=new Snapshotter(this);
     this.abortDownloads=()=>{if(this.downloadsStarted)bridge.request('downloads_stop',{},10000).catch(()=>{});};
     signal.addEventListener('abort',this.abortDownloads,{once:true});
+    this.abortDrag=()=>this.releaseDrag();
+    signal.addEventListener('abort',this.abortDrag,{once:true});
     this.remove=bridge.onEvent((event,p)=>{
       if(event!=='cdp_event')return;
+      if(this.heldDrag && this.heldDrag.sessionId===p.sessionId &&
+        ((p.method==='Page.frameNavigated'&&!p.params.frame.parentId) ||
+         (p.method==='Page.navigatedWithinDocument'&&p.params.frameId===this.heldDrag.targetId&&p.params.url!==this.heldDrag.url))) {
+        this.releaseDrag();
+      }
       const rootSession=[...this.children.values()].find(c=>c.sessionId===p.sessionId)?.rootSessionId||p.sessionId;
       if(p.method==='Page.frameAttached') {
         const key=`${rootSession}:${p.params.frameId}`;
@@ -36,7 +53,12 @@ export class BrowserExecutor {
       if(p.method==='Target.detachedFromTarget')for(const [id,c] of this.children)if(c.sessionId===p.params.sessionId)this.children.delete(id);
     });
   }
-  dispose(){this.remove();this.signal.removeEventListener('abort',this.abortDownloads);}
+  dispose(){
+    this.remove();
+    this.signal.removeEventListener('abort',this.abortDownloads);
+    this.signal.removeEventListener('abort',this.abortDrag);
+    return this.releaseDrag();
+  }
   check(){this.signal.throwIfAborted();this.operationSignal?.throwIfAborted();}
   async command(method,params={},sessionId=this.sessionId) {
     this.check();
@@ -49,6 +71,7 @@ export class BrowserExecutor {
   }
   async root(method,params={}) {return this.command(method,params,null);}
   async start(targetId) {
+    await this.releaseDrag();
     const result=await this.root('Target.attachToTarget',{targetId});this.sessionId=result.sessionId;this.targetId=targetId;
     await this.root('Target.activateTarget',{targetId});
     await this.enable();
@@ -115,6 +138,52 @@ export class BrowserExecutor {
       await delay(100,this.operationSignal||this.signal);
     }while(Date.now()<end);
     throw last;
+  }
+  releaseDrag(reportError=false) {
+    const held=this.heldDrag;
+    if(!held)return this.dragCleanup;
+    this.heldDrag=null;
+    const {x,y,sessionId}=held;
+    const method='Input.dispatchMouseEvent',params={type:'mouseReleased',x,y,button:'left',buttons:0,clickCount:1};
+    // The task may already be cancelled. Only the final button-up can bypass check().
+    const release=this.signal.aborted
+      ? this.bridge.request('harness_cdp',{message:{method,params,sessionId}},1500)
+      : this.command(method,params,sessionId);
+    this.dragCleanup=release.catch(()=>{});
+    return reportError?release:this.dragCleanup;
+  }
+  async drag({start,end,phase='end'}) {
+    try {
+      if(phase!=='dragging'&&phase!=='end')throw new Error("Drag phase must be 'dragging' or 'end'");
+      const previous=this.heldDrag;
+      const meta=await this.metadata();
+      if(previous && (previous!==this.heldDrag || previous.sessionId!==this.sessionId ||
+        previous.targetId!==this.targetId || previous.url!==meta.url))throw new Error('Drag page changed. Capture a fresh screenshot.');
+      const [x,y]=viewportPoint(start,meta),[ex,ey]=viewportPoint(end,meta);
+      const held=previous||{sessionId:this.sessionId,targetId:this.targetId,url:meta.url,x,y};
+      const send=params=>this.command('Input.dispatchMouseEvent',params,held.sessionId);
+      await send({type:'mouseMoved',x,y,button:previous?'left':'none',buttons:previous?1:0});
+      if(!previous) {
+        this.heldDrag=held;
+        await send({type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1});
+      }
+      for(let i=1;i<=10;i++) {
+        if(this.heldDrag!==held)throw new Error('Drag interrupted by page navigation.');
+        held.x=x+Math.floor((ex-x)*i/10);
+        held.y=y+Math.floor((ey-y)*i/10);
+        await send({type:'mouseMoved',x:held.x,y:held.y,button:'left',buttons:1});
+        await delay(20,this.signal);
+      }
+      if(this.heldDrag!==held)throw new Error('Drag interrupted by page navigation.');
+      if(phase==='end') {
+        await this.releaseDrag(true);
+        await delay(500,this.signal);
+      }
+      return {metadata:{executor_info:{start:[x,y],end:[ex,ey],phase}}};
+    } catch(error) {
+      await this.releaseDrag();
+      throw error;
+    }
   }
   async click(x,y,count=1,hold=0,session=this.sessionId) {
     if(!Number.isFinite(x)||!Number.isFinite(y))throw new Error('Invalid pointer coordinates');
@@ -223,12 +292,13 @@ export class BrowserExecutor {
     }
     throw new Error(`Unsupported API ${scope}.${method}`);
   }
-  runCode(code) {return this.local.tool('browser_code',{code},this.workspace.id,this.targetId);}
+  runCode(args) {return this.local.tool('browser_code',typeof args==='string'?{code:args}:args,this.workspace.id,this.targetId);}
   async tabs() {
     const {targetInfos}=await this.root('Target.getTargets');
     return targetInfos.map((tab,index)=>({...tab,index,active:tab.targetId===this.targetId}));
   }
   async select(index) {
+    await this.releaseDrag();
     const tabs=await this.tabs(),tab=tabs[index];if(!tab)throw new Error('Unknown task tab index');
     this.sessionId=(await this.root('Target.attachToTarget',{targetId:tab.targetId})).sessionId;this.targetId=tab.targetId;
     await this.root('Target.activateTarget',{targetId:tab.targetId});await this.enable();return this.metadata();
@@ -255,12 +325,14 @@ export class BrowserExecutor {
 
   async tool(name,args) {
     this.operationSignal=null;this.check();
+    if(this.heldDrag && interruptsDrag.has(name))await this.releaseDrag(true);
+    if(name==='drag')return this.drag(args);
     if(['snapshot','find_pattern','screenshot'].includes(name))return this.observation(name,args);
     if(name==='handle_dialog'){
       await this.bridge.request('harness_dialog',{args});
       return {products:[{type:'text',text:`Dialog ${args.id} ${args.accept?'accepted':'dismissed'}.`}]};
     }
-    if(name==='browser_code'){if((await this.bridge.request('dialog_status')).length)throw new Error('Handle the pending native dialog first');return this.runCode(args.code);}
+    if(name==='browser_code'){if((await this.bridge.request('dialog_status')).length)throw new Error('Handle the pending native dialog first');return this.runCode(args);}
     if(name==='command')return this.workspace.attachProductImages(await this.local.tool('command',args,this.workspace.id));
     if(name==='launch') {
       const {targetId}=await this.root('Target.createTarget',{url:args.url});return this.start(targetId);
@@ -271,7 +343,7 @@ export class BrowserExecutor {
       const {targetInfo}=await this.command('Target.getTargetInfo');
       await this.root('Target.closeTarget',{targetId:targetInfo.targetId});return this.select(0);
     }
-    if(name==='review_file')return this.workspace.review(args.file_name,args,this.signal);
+    if(name==='review_file')return this.workspace.review(args.file_name,args,this.largeReadTokens);
     if(name==='save_as_pdf') {
       const {data}=await this.command('Page.printToPDF',{printBackground:true});
       const saved=await this.workspace.write(args.filename,Uint8Array.from(atob(data),c=>c.charCodeAt(0)));
@@ -281,19 +353,22 @@ export class BrowserExecutor {
     }
     if(name==='press_back')return this.rpc({scope:'page',method:'goBack'});
     if(name==='wait')return delay(1000,this.signal);
-    if(name==='type')return this.command('Input.insertText',{text:args.content});
+    if(name==='type') {
+      if(/[\r\n]/.test(args.content)) {
+        const kind=await this.evaluate(`(${identifyEditor})()?.kind`);
+        if(kind) {
+          await this.evaluateInPage(`(${insertEditorText})(${identifyEditor},${JSON.stringify(kind)},${JSON.stringify(args.content)})`);
+          return {};
+        }
+      }
+      return this.command('Input.insertText',{text:args.content});
+    }
     if(name==='hotkey') {for(let i=0;i<Math.min(args.repeat||1,50);i++)await this.key(args.keys.join('+'));return true;}
     if(name==='select_dropdown') {
       return this.snapshotter.select(args.ref,args.val);
     }
     const meta=await this.metadata();
-    const point=p=>{
-      if(!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||v<0||v>999))throw new Error('Expected normalized screenshot coordinates in [0, 999]');
-      return p.map((v,i)=>{
-        const dimension=i===0?meta.width:meta.height;
-        return Math.min(Math.floor(v/999*dimension),dimension-1);
-      });
-    };
+    const point=p=>viewportPoint(p,meta);
     if(name==='upload'){
       await this.dom({op:'setInputFiles',point:point(args.point),args:[await this.files(args.filenames)]});
       return {products:[{type:'text',text:`Uploaded ${args.filenames.length} file(s).`}]};
@@ -309,12 +384,6 @@ export class BrowserExecutor {
         await this.command('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX,deltaY});
       }
       return;
-    }
-    if(name==='drag') {
-      const [x,y]=point(args.start),[ex,ey]=point(args.end);
-      await this.command('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
-      for(let i=1;i<=8;i++)await this.command('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+(ex-x)*i/8,y:y+(ey-y)*i/8,button:'left',buttons:1});
-      return this.command('Input.dispatchMouseEvent',{type:'mouseReleased',x:ex,y:ey,button:'left',clickCount:1});
     }
     throw new Error(`Unknown tool ${name}`);
   }

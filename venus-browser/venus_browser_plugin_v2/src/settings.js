@@ -1,7 +1,7 @@
 import { localEndpoint } from './local-mcp.js';
 import { DEFAULT_CONTEXT_WINDOW, DEFAULT_OUTPUT_TOKENS } from './context-budget.js';
-export const DEFAULT_MAX_STEPS = 15;
-export const DEFAULT_TEMPERATURE = 0.5;
+export const DEFAULT_MAX_STEPS = 200;
+export const DEFAULT_TEMPERATURE = 1.0;
 export function normalizeApiEndpoint(input) {
   const url = new URL(String(input || '').trim());
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('API URL 必须使用 HTTP/HTTPS');
@@ -23,35 +23,28 @@ export function normalizeTemperature(value = DEFAULT_TEMPERATURE) {
 // Host permissions already cover HTTP(S) model endpoints.
 export async function requestApiPermission(url) { normalizeApiEndpoint(url); return true; }
 export async function hasApiPermission(url) { normalizeApiEndpoint(url); return true; }
-async function loadModelDefaults() {
-  try {
-    const response = await fetch(chrome.runtime.getURL('config/model-defaults.local.json'), { cache: 'no-store' });
-    if (!response.ok) return {};
-    const data = await response.json();
-    return Object.fromEntries(['api_url', 'api_key', 'model'].map(key =>
-      [key, typeof data?.[key] === 'string' ? data[key].trim() : '']));
-  } catch { return {}; }
-}
+const DEFAULT_API_URL = 'https://venusapi.alipay.com/router/agent-venus-35ba3b/v1/chat/completions';
+const DEFAULT_MODEL = 'Agent-Venus-35BA3B';
+const DEFAULT_API_KEY = 'EMPTY';
 
 export async function loadSettings() {
-  const [local, session, defaults] = await Promise.all([
+  const [local, session] = await Promise.all([
     chrome.storage.local.get(['apiUrl', 'model', 'apiKey', 'rememberKey', 'maxSteps', 'temperature', 'saveActionScreenshots', 'localMcpUrl', 'localMcpToken', 'contextWindow', 'contextOutputTokens', 'contextHeadroomTokens']),
     chrome.storage.session.get(['apiKey']),
-    loadModelDefaults(),
   ]);
 
-  const apiUrl = local.apiUrl || defaults.api_url || '';
+  const apiUrl = local.apiUrl || DEFAULT_API_URL;
   // Never fill the configured default credential into a different saved endpoint.
   let sameEndpoint = false;
-  try { sameEndpoint = normalizeApiEndpoint(apiUrl) === normalizeApiEndpoint(defaults.api_url); } catch {}
+  try { sameEndpoint = normalizeApiEndpoint(apiUrl) === DEFAULT_API_URL; } catch {}
   return {
-    localMcpUrl: local.localMcpUrl || 'ws://127.0.0.1:38765/mcp', localMcpToken: local.localMcpToken || '',
+    localMcpUrl: local.localMcpUrl || '', localMcpToken: local.localMcpToken || '',
     // Older versions stored null by default. An explicitly cleared field now persists as ''.
     contextWindow: local.contextWindow === '' ? null : local.contextWindow ?? DEFAULT_CONTEXT_WINDOW,
     contextOutputTokens: local.contextOutputTokens ?? DEFAULT_OUTPUT_TOKENS, contextHeadroomTokens: local.contextHeadroomTokens ?? 65536,
-    apiUrl, model: local.model || defaults.model || '',
+    apiUrl, model: local.model || DEFAULT_MODEL,
     apiKey: [session.apiKey, local.apiKey].find(key => key && key !== '__runtime__')
-      || (sameEndpoint ? defaults.api_key : '') || '',
+      || (sameEndpoint ? DEFAULT_API_KEY : ''),
     rememberKey: Boolean(local.rememberKey),
     saveActionScreenshots: local.saveActionScreenshots === true,
     maxSteps: local.maxSteps || DEFAULT_MAX_STEPS,
@@ -60,7 +53,8 @@ export async function loadSettings() {
 }
 export async function saveSettings(settings) {
   const { contextWindow = DEFAULT_CONTEXT_WINDOW } = settings;
-  const result = { localMcpUrl: localEndpoint(settings.localMcpUrl), localMcpToken: String(settings.localMcpToken || '').trim(),
+  const address = String(settings.localMcpUrl || '').trim();
+  const result = { localMcpUrl: address ? localEndpoint(address) : '', localMcpToken: String(settings.localMcpToken || '').trim(),
     contextWindow: contextWindow === null || contextWindow === '' ? null : Number(contextWindow),
     contextOutputTokens: Number(settings.contextOutputTokens ?? DEFAULT_OUTPUT_TOKENS), contextHeadroomTokens: Number(settings.contextHeadroomTokens ?? 65536),
     apiUrl: normalizeApiEndpoint(settings.apiUrl), model: String(settings.model).trim(),

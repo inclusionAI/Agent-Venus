@@ -1,7 +1,7 @@
 /**
  * 使用示例：可在 Side Panel 或网页底部的页面助手输入任务，按 Ctrl/⌘ + Enter 或点击箭头运行。
  */
-import { AgentSession, AgentState } from "./src/agent-session.js";
+import { AgentSession, AgentState, isSkippedStep, skillStepSummary, visibleTranscript } from "./src/agent-session.js";
 import { BrowserBridge } from "./src/browser-bridge.js";
 import { createConversationScroller } from "./src/conversation-scroll.js";
 import { ConversationStore } from "./src/conversation-store.js";
@@ -11,6 +11,7 @@ import {
 } from "./src/config-validation.js";
 import { runtime } from "./src/runtime-client.js";
 import { formatTokenStatistics } from "./src/token-usage.js";
+import { renderSkillReview } from "./src/skill-review.js";
 import { renderArtifactCards } from "./src/artifact-cards.js";
 import {
   DEFAULT_MAX_STEPS,
@@ -124,7 +125,8 @@ async function initialize() {
   populateSettings(currentSettings);
   elements.settingsPanel.classList.toggle(
     "collapsed",
-    Boolean(currentSettings.apiUrl && currentSettings.model && currentSettings.apiKey),
+    Boolean(currentSettings.apiUrl && currentSettings.model && currentSettings.apiKey &&
+      currentSettings.localMcpUrl && currentSettings.localMcpToken),
   );
   currentConversation = await conversationStore.getOrCreateActiveConversation();
   await refreshConversationList();
@@ -348,6 +350,8 @@ async function runTask({ task: taskOverride = null, source = "sidepanel" } = {})
       }).catch(() => {});
       const draft = settingsFromForm();
       const missing = await validateRequiredConfiguration(draft);
+      if (!draft.localMcpUrl.trim()) missing.push("本地服务地址");
+      if (!draft.localMcpToken.trim()) missing.push("本地服务连接密钥");
       if (missing.length) {
         throw new Error(missingConfigurationMessage(missing));
       }
@@ -427,6 +431,7 @@ async function runTask({ task: taskOverride = null, source = "sidepanel" } = {})
             kind: "result",
             runId: entry.runId,
             step: entry.step,
+            ...(entry.action.name === "browser.snapshot" ? {rawAction: entry.rawAction} : {}),
             phase: entry.phase,
             result: entry.result,
           });
@@ -454,7 +459,7 @@ async function runTask({ task: taskOverride = null, source = "sidepanel" } = {})
           runId,
           artifacts, statistics,
         });
-        renderMessage(role, text, [], {artifacts, statistics, conversationId});
+        renderMessage(role, text, [], {artifacts, statistics, conversationId, runId});
         await browser.updateControl({
           mode: "complete",
           task,
@@ -484,7 +489,7 @@ async function runTask({ task: taskOverride = null, source = "sidepanel" } = {})
         runId,
         artifacts, statistics,
       }).catch(() => {});
-      renderMessage('error', errorText, [], {artifacts, statistics, conversationId});
+      renderMessage('error', errorText, [], {artifacts, statistics, conversationId, runId});
       await restoreControlComposer(error.message);
     } finally {
       stopControlHeartbeat();
@@ -530,6 +535,7 @@ async function stopTask(message = "用户已停止任务，浏览器控制已释
   elements.stopTask.disabled = true;
   stopControlHeartbeat();
   try {
+    const stoppedRunId=activeSession?.runId;
     await activeSession?.stop();
     const statistics = formatSessionTokenStatistics(activeSession);
     const artifacts = activeSession?.artifacts;
@@ -538,11 +544,11 @@ async function stopTask(message = "用户已停止任务，浏览器控制已释
       await conversationStore.appendEntry(currentConversation.id, {
         kind: "message",
         role: "system",
-        text,
+        text, runId:stoppedRunId, stopped:true,
         artifacts, statistics,
       });
     }
-    renderMessage("system", text, [], {artifacts, statistics, conversationId:currentConversation?.id});
+    renderMessage("system", text, [], {artifacts, statistics, conversationId:currentConversation?.id, runId:stoppedRunId, stopped:true});
     setStatus(AgentState.STOPPED, "已停止");
     await restoreControlComposer(text, 3_000);
     setTimeout(() => {
@@ -581,6 +587,19 @@ function renderStep(entry) {
   const batchStep = entry.harnessStep ?? String(entry.step).replace(/\.\d+$/, "");
   const stepKey = `${entry.runId ?? "legacy"}:${batchStep}`;
   let card = stepCards.get(stepKey);
+  if (isSkippedStep(entry)) {
+    // A legacy runtime can report a skip after showing the proposal.
+    if (card) {
+      const key = String(entry.step);
+      card.refs.calls.get(key)?.block.remove();
+      card.refs.calls.delete(key);
+      if (!card.refs.calls.size) {
+        card.remove();
+        stepCards.delete(stepKey);
+      }
+    }
+    return;
+  }
   if (!card) {
     card = document.createElement("article");
     card.className = "step-card";
@@ -624,7 +643,7 @@ function renderStep(entry) {
     result.className = "step-result hidden";
     block.append(header, action, result);
     card.refs.actions.append(block);
-    call = { action, page, phase, result };
+    call = { block, action, page, phase, result, name: entry.action?.name };
     card.refs.calls.set(String(entry.step), call);
   }
   if (entry.rawAction != null) call.action.textContent = entry.rawAction;
@@ -635,21 +654,19 @@ function renderStep(entry) {
     card.refs.think.classList.remove("hidden");
   }
 
-  if (["executed", "failed", "skipped", "terminal"].includes(entry.phase)) {
-    const skipped = entry.phase === "skipped" || entry.result?.status === "skipped"
-      || /^Not executed:/.test(entry.result?.error || "");
-    call.phase.textContent = skipped ? "未执行（本批次已中止）" : entry.phase === "terminal"
+  if (["executed", "failed", "terminal"].includes(entry.phase)) {
+    call.phase.textContent = entry.phase === "terminal"
       ? "已完成"
       : entry.phase === "failed"
         ? "执行失败"
         : "已执行";
     call.result.classList.remove("hidden");
-    call.result.textContent = compactJson(entry.result);
+    call.result.textContent = skillStepSummary(call.name, entry.result) ?? compactJson(entry.result);
   }
   scrollConversationToBottom();
 }
 
-function renderMessage(role, text, attachments = [], {artifacts, statistics, conversationId} = {}) {
+function renderMessage(role, text, attachments = [], {artifacts, statistics, conversationId, runId, stopped} = {}) {
   elements.emptyState.classList.add("hidden");
   const message = document.createElement("div");
   message.className = `message ${role}`;
@@ -665,6 +682,7 @@ function renderMessage(role, text, attachments = [], {artifacts, statistics, con
     usage.className = 'message-text message-statistics';
     usage.textContent = statistics;
     message.append(usage);
+    if(runId&&conversationId&&(role!=='system'||stopped))renderSkillReview(message,conversationId,runId);
   }
   const images = normalizeStoredImages(attachments);
   if (images.length) {
@@ -882,7 +900,7 @@ async function refreshConversationList() {
 
 async function restoreConversation(conversationId) {
   clearRenderedConversation();
-  const entries = await conversationStore.listEntries(conversationId);
+  const entries = visibleTranscript(await conversationStore.listEntries(conversationId));
   const hasWorkspaceNotice = entries.some((entry) => (
     entry.kind === "message"
     && entry.role === "system"
@@ -896,7 +914,7 @@ async function restoreConversation(conversationId) {
   }
   for (const entry of visibleEntries) {
     if (entry.kind === "message") {
-      renderMessage(entry.role, entry.text, entry.attachments, {artifacts:entry.artifacts, statistics:entry.statistics, conversationId});
+      renderMessage(entry.role, entry.text, entry.attachments, {artifacts:entry.artifacts, statistics:entry.statistics, conversationId, runId:entry.runId, stopped:entry.stopped});
     } else if (entry.kind === "step") {
       renderStep({ ...entry, phase: "proposed" });
     } else if (entry.kind === "result") {
@@ -987,6 +1005,12 @@ async function chooseWorkspace() {
 }
 
 async function refreshWorkspaceUi() {
+  if (!currentSettings.localMcpUrl || !currentSettings.localMcpToken) {
+    workspaceHandle = null;
+    elements.workspaceLabel.textContent = "本地服务尚未配置";
+    elements.workspaceLabel.title = "";
+    return;
+  }
   try {
     displayWorkspace(await runtime.request("workspace", { conversationId: currentConversation.id }));
   } catch {

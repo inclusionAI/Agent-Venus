@@ -51,7 +51,7 @@ async def main():
                 service.port = server.sockets[0].getsockname()[1]
                 async with async_playwright() as p:
                     browser = await p.chromium.launch_persistent_context(str(Path(tmp)/'profile'),
-                        executable_path=os.environ.get('VENUS_TEST_CHROME',None),
+                        executable_path=os.environ.get('VENUS_TEST_CHROME','/home/yunzhu/.cache/ms-playwright/chromium-1187/chrome-linux/chrome'),
                         headless=os.environ.get('VENUS_TEST_HEADED')!='1',ignore_default_args=['--disable-extensions'],
                         args=[f'--disable-extensions-except={ROOT}',f'--load-extension={ROOT}','--no-sandbox'])
                     try:
