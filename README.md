@@ -36,6 +36,8 @@
 
 - **2026-12-28** · Watch the [voice control demo](assets/llada-live-cua.mp4) with [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live) and Agent-Venus-35BA3B.
 - **2026-12-25** · The [CUA Skill](#computer-use) now includes desktop tool checks and a macOS click demo.
+- **2026-12-24** · The [Agent-Venus technical report](https://arxiv.org/abs/2612.39625) is now available on [arXiv](https://arxiv.org/pdf/2612.39625) and [HF daily paper](https://huggingface.co/papers/2612.39625).
+- **2026-12-23** · We released the [Agent-Venus-125BA6B](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B) and [Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) checkpoints on Hugging Face.
 
 ## 🌟 Meet Agent-Venus
 
